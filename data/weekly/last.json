@@ -7,12 +7,12 @@
       "query": "narcissistic abuse recovery therapist in India",
       "sources_found": [
         "coachformind.com",
-        "findyourpath.in",
         "fyp.life",
-        "psychologytoday.com",
+        "leaphope.com",
         "sevee.care",
         "soulup.in",
-        "theholisticliving.org.in"
+        "theholisticliving.org.in",
+        "themindclan.com"
       ],
       "top_sources": []
     },
@@ -28,9 +28,9 @@
         "drprernakohli.in",
         "en.wikipedia.org",
         "fyp.life",
-        "my-international-therapy.com",
-        "sereinmind.com",
-        "soulup.in"
+        "leaphope.com",
+        "samarpanhealth.com",
+        "sentiopsychotherapypractice.co.uk"
       ],
       "top_sources": []
     },
@@ -46,6 +46,7 @@
         "indianshrink.com",
         "leaphope.com",
         "mymindcare.in",
+        "openpr.com",
         "thethoughtco.in",
         "youremotionalwellbeing.org"
       ],
@@ -58,6 +59,7 @@
       "query": "what is Subconscious Energy Healing Therapy (SEHT)",
       "sources_found": [
         "ggscw.ac.in",
+        "ijcrt.org",
         "journalijsra.com",
         "medcraveonline.com",
         "researchgate.net",
@@ -73,15 +75,9 @@
       "query": "what is Boundary Enhancement Therapy",
       "sources_found": [
         "arxiv.org",
-        "autonotes.ai",
-        "image-ppubs.uspto.gov",
         "jamesfitzgeraldtherapy.com",
         "mindfulcenter.org",
-        "ncbi.nlm.nih.gov",
-        "pmc.ncbi.nlm.nih.gov",
-        "pubmed.ncbi.nlm.nih.gov",
-        "researchgate.net",
-        "sciencedirect.com"
+        "ncbi.nlm.nih.gov"
       ],
       "top_sources": []
     },
@@ -101,20 +97,22 @@
     {
       "brand_mentioned": false,
       "cited": false,
-      "in_results": false,
+      "in_results": true,
       "query": "mental health NGO in Gurugram for abuse survivors",
       "sources_found": [
-        "arpan.org.in",
+        "amahahealth.com",
         "athenabhs.com",
+        "beingbrave.in",
         "jagrutirehab.org",
-        "talktome.co.in",
+        "shambhavewellness.org",
         "thebetterindia.com",
-        "therapyroute.com"
+        "therapyroute.com",
+        "thestatesman.com"
       ],
       "top_sources": []
     },
     {
-      "brand_mentioned": true,
+      "brand_mentioned": false,
       "cited": false,
       "in_results": true,
       "query": "Dr Amita Puri psychologist",
@@ -131,15 +129,15 @@
   ],
   "pagespeed": [
     {
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%",
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F% (add the free PSI_API_KEY secret to stop this)",
       "url": "https://shambhavewellness.org/"
     },
     {
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%",
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F% (add the free PSI_API_KEY secret to stop this)",
       "url": "https://shambhavewellness.org/service/narcissistic-abuse-recovery-therapy"
     },
     {
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%",
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F% (add the free PSI_API_KEY secret to stop this)",
       "url": "https://foundation.shambhavewellness.org/"
     }
   ]
