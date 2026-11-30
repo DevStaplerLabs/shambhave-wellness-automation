@@ -349,7 +349,17 @@
       "purpose": "seo_overrides",
       "request_id": "req_011ChWvjxEMbHCqJgrkSHB1N",
       "usd": 0.0085
+    },
+    {
+      "at": "2026-11-30T09:54:33+00:00",
+      "cache_read": 0,
+      "in": 1612,
+      "model": "claude-sonnet-5-5",
+      "out": 430,
+      "purpose": "seo_overrides",
+      "request_id": "req_011ChYukWWwyUx11AxwYWDSo",
+      "usd": 0.00752
     }
   ],
-  "total_usd": 1.41801
+  "total_usd": 1.42553
 }
