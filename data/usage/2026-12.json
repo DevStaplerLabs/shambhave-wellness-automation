@@ -1,0 +1,15 @@
+{
+  "calls": [
+    {
+      "at": "2026-12-01T17:26:32+00:00",
+      "cache_read": 0,
+      "in": 1612,
+      "model": "claude-sonnet-5-5",
+      "out": 591,
+      "purpose": "seo_overrides",
+      "request_id": "req_011ChbQ2QuahagMFUMJVfEBQ",
+      "usd": 0.00913
+    }
+  ],
+  "total_usd": 0.00913
+}
