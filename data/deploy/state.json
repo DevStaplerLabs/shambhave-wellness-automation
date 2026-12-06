@@ -114,7 +114,21 @@
         "resources/views/layouts/ContactForm.blade.php",
         "resources/views/layouts/frontMaster.blade.php"
       ]
+    },
+    {
+      "at": "2026-12-06T13:37:09+00:00",
+      "deleted": [],
+      "roots": [
+        "/",
+        "/foundation.shambhavewellness.org"
+      ],
+      "sha": "739702d79b4ca42337bf867a615f136ef3d5cd28",
+      "skipped": [],
+      "uploaded": [
+        "resources/llms/foundation.txt",
+        "resources/llms/wellness.txt"
+      ]
     }
   ],
-  "last_sha": "34da282853a4fbd7aee7291010c4604067d52e50"
+  "last_sha": "739702d79b4ca42337bf867a615f136ef3d5cd28"
 }
