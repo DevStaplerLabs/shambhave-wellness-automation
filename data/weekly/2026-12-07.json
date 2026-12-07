@@ -1,0 +1,575 @@
+{
+  "ai_spend_month_usd": 0.3232,
+  "competitors_cited": [
+    {
+      "cited_in": 3,
+      "domain": "drprernakohli.in"
+    },
+    {
+      "cited_in": 3,
+      "domain": "leaphope.com"
+    },
+    {
+      "cited_in": 3,
+      "domain": "en.wikipedia.org"
+    },
+    {
+      "cited_in": 2,
+      "domain": "fyp.life"
+    },
+    {
+      "cited_in": 2,
+      "domain": "jagrutirehab.org"
+    },
+    {
+      "cited_in": 2,
+      "domain": "maargamindcare.com"
+    },
+    {
+      "cited_in": 2,
+      "domain": "coachformind.com"
+    },
+    {
+      "cited_in": 1,
+      "domain": "sevee.care"
+    }
+  ],
+  "content_drafts": [
+    {
+      "file": "2026-12-07-clinical-psychologist-counselling-psychologist-psychiatrist-india.md",
+      "site": "wellness",
+      "source": "topic plan",
+      "topic": "Clinical psychologist, counselling psychologist or psychiatrist: who to see in India"
+    }
+  ],
+  "fix_pipeline": {
+    "deploy": {
+      "deploys": 6,
+      "failed_sha": null,
+      "last": "2026-12-06T13:37:09+00:00",
+      "refused_sha": null
+    },
+    "last_pr": {
+      "day": "2026-11-27",
+      "link": "https://github.com/DevStaplerLabs/shambhave-wellness-backend/pull/6"
+    },
+    "overrides": {
+      "canonical": 20,
+      "description": 13,
+      "title": 17
+    }
+  },
+  "geo": [
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "narcissistic abuse recovery therapist in India",
+      "sources_found": [
+        "ashishsehgal.com",
+        "click2pro.com",
+        "drprernakohli.in",
+        "findyourpath.in",
+        "fyp.life",
+        "instagram.com",
+        "jagrutirehab.org",
+        "leaphope.com",
+        "mentalwellnesscentre.com",
+        "sevee.care"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": true,
+      "query": "clinical psychologist in Gurugram for narcissistic abuse",
+      "sources_found": [
+        "anniewright.com",
+        "anvayahealthcare.com",
+        "coachformind.com",
+        "compassionateminds.in",
+        "drprernakohli.in",
+        "en.wikipedia.org",
+        "fyp.life",
+        "leaphope.com",
+        "maargamindcare.com",
+        "mentalzon.com"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "online therapy for NRIs with an Indian psychologist",
+      "sources_found": [
+        "coachformind.com",
+        "drprernakohli.in",
+        "en.wikipedia.org",
+        "leaphope.com",
+        "mymindcare.in",
+        "nurturemind.in",
+        "roohmindcare.com",
+        "thethoughtco.in"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "what is Subconscious Energy Healing Therapy (SEHT)",
+      "sources_found": [
+        "ggscw.ac.in",
+        "journalijsra.com",
+        "medcraveonline.com",
+        "researchgate.net",
+        "wjarr.com",
+        "zenodo.org"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "what is Boundary Enhancement Therapy",
+      "sources_found": [
+        "arxiv.org",
+        "jamesfitzgeraldtherapy.com",
+        "mindfulcenter.org",
+        "ncbi.nlm.nih.gov"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "hypnotherapist in Gurgaon",
+      "sources_found": [
+        "hypnotherapygurgaon.com",
+        "justdial.com",
+        "practo.com",
+        "wellbeinghelp.com"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": true,
+      "cited": false,
+      "in_results": true,
+      "query": "mental health NGO in Gurugram for abuse survivors",
+      "sources_found": [
+        "beingbrave.in",
+        "jagrutirehab.org",
+        "maargamindcare.com",
+        "positivemindcare.com",
+        "shambhavewellness.org",
+        "thebetterindia.com",
+        "therapyroute.com",
+        "thestatesman.com"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": true,
+      "cited": false,
+      "in_results": true,
+      "query": "Dr Amita Puri psychologist",
+      "sources_found": [
+        "en.wikipedia.org",
+        "in.linkedin.com",
+        "linkedin.com",
+        "scholar.google.co.in",
+        "shambhavewellness.org",
+        "walnutpublication.com"
+      ],
+      "top_sources": []
+    }
+  ],
+  "geo_last_week": [
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "narcissistic abuse recovery therapist in India",
+      "sources_found": [
+        "coachformind.com",
+        "fyp.life",
+        "leaphope.com",
+        "sevee.care",
+        "soulup.in",
+        "theholisticliving.org.in",
+        "themindclan.com"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "clinical psychologist in Gurugram for narcissistic abuse",
+      "sources_found": [
+        "anniewright.com",
+        "coachformind.com",
+        "compassionateminds.in",
+        "drprernakohli.in",
+        "en.wikipedia.org",
+        "fyp.life",
+        "leaphope.com",
+        "samarpanhealth.com",
+        "sentiopsychotherapypractice.co.uk"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "online therapy for NRIs with an Indian psychologist",
+      "sources_found": [
+        "coachformind.com",
+        "drprernakohli.in",
+        "en.wikipedia.org",
+        "indianshrink.com",
+        "leaphope.com",
+        "mymindcare.in",
+        "openpr.com",
+        "thethoughtco.in",
+        "youremotionalwellbeing.org"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "what is Subconscious Energy Healing Therapy (SEHT)",
+      "sources_found": [
+        "ggscw.ac.in",
+        "ijcrt.org",
+        "journalijsra.com",
+        "medcraveonline.com",
+        "researchgate.net",
+        "wjarr.com",
+        "zenodo.org"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "what is Boundary Enhancement Therapy",
+      "sources_found": [
+        "arxiv.org",
+        "jamesfitzgeraldtherapy.com",
+        "mindfulcenter.org",
+        "ncbi.nlm.nih.gov"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": false,
+      "query": "hypnotherapist in Gurgaon",
+      "sources_found": [
+        "hypnotherapygurgaon.com",
+        "justdial.com",
+        "practo.com",
+        "wellbeinghelp.com"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": true,
+      "query": "mental health NGO in Gurugram for abuse survivors",
+      "sources_found": [
+        "amahahealth.com",
+        "athenabhs.com",
+        "beingbrave.in",
+        "jagrutirehab.org",
+        "shambhavewellness.org",
+        "thebetterindia.com",
+        "therapyroute.com",
+        "thestatesman.com"
+      ],
+      "top_sources": []
+    },
+    {
+      "brand_mentioned": false,
+      "cited": false,
+      "in_results": true,
+      "query": "Dr Amita Puri psychologist",
+      "sources_found": [
+        "en.wikipedia.org",
+        "in.linkedin.com",
+        "linkedin.com",
+        "scholar.google.co.in",
+        "shambhavewellness.org",
+        "walnutpublication.com"
+      ],
+      "top_sources": []
+    }
+  ],
+  "new_this_week": [],
+  "pagespeed": [
+    {
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F% (add the free PSI_API_KEY secret to stop this)",
+      "url": "https://shambhavewellness.org/"
+    },
+    {
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F% (add the free PSI_API_KEY secret to stop this)",
+      "url": "https://shambhavewellness.org/service/narcissistic-abuse-recovery-therapy"
+    },
+    {
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F% (add the free PSI_API_KEY secret to stop this)",
+      "url": "https://foundation.shambhavewellness.org/"
+    }
+  ],
+  "pagespeed_last_week": [
+    {
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F% (add the free PSI_API_KEY secret to stop this)",
+      "url": "https://shambhavewellness.org/"
+    },
+    {
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F% (add the free PSI_API_KEY secret to stop this)",
+      "url": "https://shambhavewellness.org/service/narcissistic-abuse-recovery-therapy"
+    },
+    {
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F% (add the free PSI_API_KEY secret to stop this)",
+      "url": "https://foundation.shambhavewellness.org/"
+    }
+  ],
+  "resolved_this_week": [],
+  "score_history": [
+    {
+      "Shambhave Wellness": 24,
+      "Shambhave Wellness Foundation": 0,
+      "week": "2026-11-20"
+    },
+    {
+      "Shambhave Wellness": 24,
+      "Shambhave Wellness Foundation": 0,
+      "week": "2026-11-23"
+    },
+    {
+      "Shambhave Wellness": 0,
+      "Shambhave Wellness Foundation": 46,
+      "week": "2026-11-30"
+    },
+    {
+      "Shambhave Wellness": 0,
+      "Shambhave Wellness Foundation": 46,
+      "week": "2026-12-07"
+    }
+  ],
+  "search_console": {
+    "skipped": "GSC_SERVICE_ACCOUNT_JSON not set"
+  },
+  "sites": [
+    {
+      "critical": 7,
+      "high": 21,
+      "low": 52,
+      "medium": 102,
+      "pages": 52,
+      "score": 0,
+      "score_prev": 0,
+      "site": "Shambhave Wellness"
+    },
+    {
+      "critical": 2,
+      "high": 0,
+      "low": 16,
+      "medium": 23,
+      "pages": 14,
+      "score": 46,
+      "score_prev": 46,
+      "site": "Shambhave Wellness Foundation"
+    }
+  ],
+  "top_open": [
+    {
+      "detail": "JSON-LD block 1 contains leaked PHP template code (types: ['MedicalClinic'])",
+      "rule": "schema_php_leak_0",
+      "severity": "critical",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/"
+    },
+    {
+      "detail": "JSON-LD block 1 contains leaked PHP template code (types: ['AboutPage'])",
+      "rule": "schema_php_leak_0",
+      "severity": "critical",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/about-us"
+    },
+    {
+      "detail": "JSON-LD block 1 contains leaked PHP template code (types: ['CollectionPage'])",
+      "rule": "schema_php_leak_0",
+      "severity": "critical",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/course"
+    },
+    {
+      "detail": "JSON-LD block 1 contains leaked PHP template code (types: ['CollectionPage'])",
+      "rule": "schema_php_leak_0",
+      "severity": "critical",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/service"
+    },
+    {
+      "detail": "JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList'])",
+      "rule": "schema_php_leak_1",
+      "severity": "critical",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/about-us"
+    },
+    {
+      "detail": "JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList'])",
+      "rule": "schema_php_leak_1",
+      "severity": "critical",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/course"
+    },
+    {
+      "detail": "JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList'])",
+      "rule": "schema_php_leak_1",
+      "severity": "critical",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/service"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/aba-therapy"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/adolescent-issues"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/anxiety-stress-management-therapy"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/corporate-training"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/dealing-with-depression-anxiety-stress"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/family-therapy"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/future-life-progression"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/gre-gmat-evidence-based-psychological-performance-enhancement-program"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/hypnotherapy-subconscious-mind-therapy"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/inner-child-healing"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/marriage-counseling"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/narcissistic-abuse-recovery-therapy"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/parenting-concerns"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/past-life-regression"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/personality-profiling-personal-growth-coaching"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/psycho-astro-therapy-pat"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/relationship-counseling"
+    },
+    {
+      "detail": "Loads with 200 instead of 301 to the /service/ URL",
+      "rule": "duplicate_url",
+      "severity": "high",
+      "site": "wellness",
+      "url": "https://shambhavewellness.org/relationship-marriage-counselling"
+    }
+  ],
+  "week_ending": "2026-12-07"
+}

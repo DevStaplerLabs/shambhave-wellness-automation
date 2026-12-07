@@ -59,7 +59,107 @@
       "purpose": "seo_overrides",
       "request_id": "req_011ChnAAULLFmdoyNwQA3yy4",
       "usd": 0.0075
+    },
+    {
+      "at": "2026-12-07T12:16:45+00:00",
+      "cache_read": 12449,
+      "in": 96,
+      "model": "claude-sonnet-5-5",
+      "out": 509,
+      "purpose": "geo_check",
+      "request_id": "req_011ChnMFUd7sQkQvMnRGaeVc",
+      "usd": 0.03603
+    },
+    {
+      "at": "2026-12-07T12:17:01+00:00",
+      "cache_read": 33307,
+      "in": 106,
+      "model": "claude-sonnet-5-5",
+      "out": 779,
+      "purpose": "geo_check",
+      "request_id": "req_011ChnMG3nufs8CGxwKWxgZx",
+      "usd": 0.03956
+    },
+    {
+      "at": "2026-12-07T12:17:09+00:00",
+      "cache_read": 18401,
+      "in": 98,
+      "model": "claude-sonnet-5-5",
+      "out": 487,
+      "purpose": "geo_check",
+      "request_id": "req_011ChnMHCY3Fzcq9detn5HB1",
+      "usd": 0.02316
+    },
+    {
+      "at": "2026-12-07T12:17:18+00:00",
+      "cache_read": 18398,
+      "in": 103,
+      "model": "claude-sonnet-5-5",
+      "out": 436,
+      "purpose": "geo_check",
+      "request_id": "req_011ChnMHpWFgkJcWTJF3CjeR",
+      "usd": 0.02253
+    },
+    {
+      "at": "2026-12-07T12:17:27+00:00",
+      "cache_read": 18371,
+      "in": 95,
+      "model": "claude-sonnet-5-5",
+      "out": 472,
+      "purpose": "geo_check",
+      "request_id": "req_011ChnMJTpLTsAep5Zc8wVa6",
+      "usd": 0.02289
+    },
+    {
+      "at": "2026-12-07T12:17:36+00:00",
+      "cache_read": 18394,
+      "in": 94,
+      "model": "claude-sonnet-5-5",
+      "out": 460,
+      "purpose": "geo_check",
+      "request_id": "req_011ChnMKAzLEPd9J1EGxo7SY",
+      "usd": 0.02223
+    },
+    {
+      "at": "2026-12-07T12:17:47+00:00",
+      "cache_read": 32922,
+      "in": 103,
+      "model": "claude-sonnet-5-5",
+      "out": 677,
+      "purpose": "geo_check",
+      "request_id": "req_011ChnMKnBf8sZebu177gXo8",
+      "usd": 0.03036
+    },
+    {
+      "at": "2026-12-07T12:17:54+00:00",
+      "cache_read": 18391,
+      "in": 93,
+      "model": "claude-sonnet-5-5",
+      "out": 429,
+      "purpose": "geo_check",
+      "request_id": "req_011ChnMLdR68QiV5gRVru4Z3",
+      "usd": 0.02162
+    },
+    {
+      "at": "2026-12-07T12:18:31+00:00",
+      "cache_read": 0,
+      "in": 2412,
+      "model": "claude-sonnet-5-5",
+      "out": 4946,
+      "purpose": "weekly_article",
+      "request_id": "req_011ChnMMAdJo97VZqbkKn3eF",
+      "usd": 0.05428
+    },
+    {
+      "at": "2026-12-07T12:18:40+00:00",
+      "cache_read": 0,
+      "in": 7505,
+      "model": "claude-haiku-5-5",
+      "out": 2124,
+      "purpose": "weekly_report",
+      "request_id": "req_011ChnMPsdh8QG5D6dMUPSjx",
+      "usd": 0.00181
     }
   ],
-  "total_usd": 0.04875
+  "total_usd": 0.32322
 }
