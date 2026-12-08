@@ -128,7 +128,30 @@
         "resources/llms/foundation.txt",
         "resources/llms/wellness.txt"
       ]
+    },
+    {
+      "at": "2026-12-08T18:41:25+00:00",
+      "deleted": [],
+      "roots": [
+        "/",
+        "/foundation.shambhavewellness.org"
+      ],
+      "sha": "87f0cdb7f36be9114cd8364b50a0ea1a80222594",
+      "skipped": [
+        "database/migrations/2026_12_08_000001_add_booking_mode_toggles_to_consultation_settings.php",
+        "tests/Feature/BookingModeToggleTest.php",
+        "tests/Feature/InternationalTimezoneBookingTest.php"
+      ],
+      "uploaded": [
+        "app/Http/Controllers/AppointmentAdminController.php",
+        "app/Http/Controllers/PaymentController.php",
+        "app/Http/Controllers/SlotBookingController.php",
+        "app/Models/ConsultationSettingModel.php",
+        "assets/css/front-master-late.css",
+        "resources/views/BackEndPanel/ConsultationSchedule.blade.php",
+        "resources/views/layouts/frontMaster.blade.php"
+      ]
     }
   ],
-  "last_sha": "739702d79b4ca42337bf867a615f136ef3d5cd28"
+  "last_sha": "87f0cdb7f36be9114cd8364b50a0ea1a80222594"
 }
