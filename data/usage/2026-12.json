@@ -159,7 +159,17 @@
       "purpose": "weekly_report",
       "request_id": "req_011ChnMPsdh8QG5D6dMUPSjx",
       "usd": 0.00181
+    },
+    {
+      "at": "2026-12-08T11:55:25+00:00",
+      "cache_read": 0,
+      "in": 1612,
+      "model": "claude-sonnet-5-5",
+      "out": 464,
+      "purpose": "seo_overrides",
+      "request_id": "req_011ChpDSPccwnHNQiUvME7bC",
+      "usd": 0.00786
     }
   ],
-  "total_usd": 0.32322
+  "total_usd": 0.33108
 }
