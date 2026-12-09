@@ -151,7 +151,36 @@
         "resources/views/BackEndPanel/ConsultationSchedule.blade.php",
         "resources/views/layouts/frontMaster.blade.php"
       ]
+    },
+    {
+      "at": "2026-12-09T04:51:50+00:00",
+      "deleted": [],
+      "roots": [
+        "/",
+        "/foundation.shambhavewellness.org"
+      ],
+      "sha": "3e2ad5b9e9c55e8f2728dc93548b94324b90fee7",
+      "skipped": [
+        "BackEndImage/PhotoImage/gallery-citizen-hospital.jpeg",
+        "BackEndImage/PhotoImage/gallery-mental-health-institute.jpeg",
+        "assets/img/gallery/gallery-citizen-hospital.jpeg",
+        "assets/img/gallery/gallery-mental-health-institute.jpeg",
+        "database/migrations/2026_10_01_234000_seed_gallery_photos_and_videos.php",
+        "database/migrations/2026_12_09_000001_remove_citizen_hospital_gallery_records.php",
+        "public/BackEndImage/OtherGalleryImage/gallery-citizen-hospital.jpeg",
+        "public/BackEndImage/OtherGalleryImage/gallery-mental-health-institute.jpeg",
+        "public/BackEndImage/PhotoImage/gallery-citizen-hospital.jpeg",
+        "public/BackEndImage/PhotoImage/gallery-mental-health-institute.jpeg",
+        "public/assets/img/gallery/gallery-citizen-hospital.jpeg",
+        "public/assets/img/gallery/gallery-mental-health-institute.jpeg"
+      ],
+      "uploaded": [
+        "resources/views/FrontEndPanel/AboutUs.blade.php",
+        "resources/views/FrontEndPanel/FoundationHome.blade.php",
+        "resources/views/FrontEndPanel/NGO.blade.php",
+        "resources/views/FrontEndPanel/Workshops.blade.php"
+      ]
     }
   ],
-  "last_sha": "87f0cdb7f36be9114cd8364b50a0ea1a80222594"
+  "last_sha": "3e2ad5b9e9c55e8f2728dc93548b94324b90fee7"
 }
