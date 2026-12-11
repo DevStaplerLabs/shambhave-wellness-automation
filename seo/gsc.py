@@ -35,6 +35,23 @@ def _query(token, prop, start, end, dims, limit=1000):
     return r.json().get("rows", [])
 
 
+def page_window(token, prop, page_url, start, end):
+    """Clicks, impressions, CTR and position for one page between two dates (used to judge a change)."""
+    r = requests.post(API.format(site=quote(prop, safe="")), timeout=60,
+                      headers={"Authorization": f"Bearer {token}"},
+                      json={"startDate": start.isoformat(), "endDate": end.isoformat(), "dimensions": ["page"],
+                            "dimensionFilterGroups": [{"filters": [
+                                {"dimension": "page", "operator": "equals", "expression": page_url}]}],
+                            "rowLimit": 10, "dataState": "final"})
+    r.raise_for_status()
+    return _totals(r.json().get("rows", []))
+
+
+def get_token():
+    """Search Console access token, or None when GSC_SERVICE_ACCOUNT_JSON is not set."""
+    return _token()
+
+
 def _totals(rows):
     clicks = sum(r["clicks"] for r in rows)
     imp = sum(r["impressions"] for r in rows)

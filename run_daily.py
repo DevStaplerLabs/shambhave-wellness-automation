@@ -8,7 +8,8 @@ import html
 from seo.ai import AI
 from seo.crawl import diff, run_audit, score
 from seo.generate import write_generated
-from seo.notify import send_email
+from seo.impact import issue_ages, nag_text
+from seo.notify import send_chat, send_email
 from seo.overrides import handled_rules, run_overrides, summary_md
 from seo.store import DATA, audit_on_or_before, load_config, today, write_json, write_text
 from seo.suggest import run_suggestions
@@ -53,6 +54,15 @@ def main():
         text = "\n".join(f"- {i['rule']}: {i['detail']} ({i['url']})" for i in critical)
         print(send_email(f"ALERT: {len(critical)} new critical issue(s) on Shambhave sites",
                          f"<p>New today ({day}):</p><ul>{items}</ul>", text, f"alert-{day}"))
+        print(send_chat("NEW critical SEO issue(s):\n" + text, f"alert-{day}"))
+
+    # Critical issues the bot cannot fix get a daily reminder until someone does.
+    try:
+        nag = nag_text(cfg, day, issue_ages(day, severities=("critical",)))
+    except Exception as e:
+        nag = f"Critical-issue reminder failed: {type(e).__name__}"
+    if nag:
+        print(send_chat(nag, f"nag-{day}"))
 
 
 if __name__ == "__main__":

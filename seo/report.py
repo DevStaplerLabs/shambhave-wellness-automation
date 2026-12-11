@@ -164,6 +164,14 @@ def render(cfg, facts, summary_md):
                   f"{ovn.get('canonical', 0)} canonicals</li>"
                   f"<li>Last website pull request: {e(str(pr['link'])) + ' (' + e(pr['day']) + ')' if pr else 'none yet (SITE_REPO_TOKEN secret missing?)'}</li>"
                   f"<li>Deploys: {e(dep_txt)}</li></ul>")
+    imp = facts.get("impact")
+    impact_block = ""
+    if isinstance(imp, dict) and "error" not in imp:
+        from .impact import chat_text
+        impact_block = ("<h2>Impact check: what worked, what the bot changed, what waits on people</h2>"
+                        f"<pre style=\"white-space:pre-wrap;font-size:13px\">{e(chat_text(cfg, imp))}</pre>")
+    elif isinstance(imp, dict):
+        impact_block = f"<h2>Impact check</h2><p>Failed this week: {e(imp['error'])}</p>"
     resolved = "".join(f"<li>{e(i['rule'])}: {e(i['url'])}</li>" for i in facts["resolved_this_week"]) or "<li>None this week</li>"
     new = "".join(f"<li><b>{e(i['severity'])}</b> {e(i['detail'])}: {e(i['url'])}</li>" for i in facts["new_this_week"]) or "<li>None</li>"
     css = ("body{font-family:Arial,sans-serif;color:#1d1d1d;max-width:760px;margin:auto}"
@@ -172,6 +180,7 @@ def render(cfg, facts, summary_md):
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>
 <h1>{e(cfg['report']['subject_prefix'])}</h1><p>Week ending {e(facts['week_ending'])}</p>
 {_md_safe(summary_md)}
+{impact_block}
 <h2>Site health</h2><table><tr><th>Site</th><th>Score (change)</th><th>Pages</th><th>Critical</th><th>High</th><th>Medium</th><th>Low</th></tr>{site_rows}</table>
 {hist_block}
 {pipe_block}

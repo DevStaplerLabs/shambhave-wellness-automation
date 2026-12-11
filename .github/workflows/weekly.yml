@@ -35,6 +35,9 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           REPORT_FROM: ${{ secrets.REPORT_FROM }}
           REPORT_TO: ${{ secrets.REPORT_TO }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_REPO_TOKEN: ${{ secrets.SITE_REPO_TOKEN }}   # read-only use here: lists open bot PRs
         run: python run_weekly.py
       - name: Save results
         run: |

@@ -22,6 +22,29 @@ def _send_resend(key, sender, to, subject, html, text):
     return f"Sent with Resend to {len(to)} recipient(s)"
 
 
+TELEGRAM_LIMIT = 4000  # Telegram allows 4096 characters per message
+
+
+def send_chat(text, tag):
+    """Short plain-text message to the team's Telegram chat (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID secrets).
+    Plain text only (no parse mode), so nothing in the message can be read as markup.
+    If Telegram is not set up, the message is saved to data/outbox/ and the email still carries the same facts."""
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if len(text) > TELEGRAM_LIMIT:
+        text = text[:TELEGRAM_LIMIT - 40].rsplit("\n", 1)[0] + "\n\n(cut short, full details in the email)"
+    if not (token and chat):
+        p = write_text(f"outbox/{tag}.txt", text)
+        return f"Telegram not configured, saved to {p.relative_to(p.parents[2])}"
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=30,
+                          json={"chat_id": chat, "text": text, "disable_web_page_preview": True})
+    except requests.RequestException as e:
+        return f"Telegram failed: {type(e).__name__}"  # never echo the URL: it contains the bot token
+    if r.status_code >= 300:
+        return f"Telegram error {r.status_code}"
+    return "Sent to Telegram"
+
+
 def send_email(subject, html, text, tag):
     host, user, pwd = os.environ.get("SMTP_HOST"), os.environ.get("SMTP_USER"), os.environ.get("SMTP_PASSWORD")
     to = [a.strip() for a in os.environ.get("REPORT_TO", "").split(",") if a.strip()]
