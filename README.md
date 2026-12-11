@@ -32,6 +32,24 @@ Technical fixes with a known answer (schema, redirects, exposed files) are writt
 | `data/weekly/<date>.html` | Copy of the weekly email |
 | `data/usage/<month>.json` | Every AI call with tokens and cost |
 
+## Impact check (every Monday, inside the weekly run)
+
+`seo/impact.py` answers "did any of this work?" and acts when nothing moves. No AI calls; all numbers come from code.
+
+| Part | What it does |
+| --- | --- |
+| Changes judged on results | Each title/description the bot put live is compared in Search Console: 28 days before it went live against 28 days starting a week after. **Improved:** kept. **No change or worse:** the page is queued for a rewrite with a clearly different angle (next daily run, through the usual PR that a human merges). After `max_retries` rewrites, a change that made things worse is removed so the admin panel's text returns. Needs Search Console. |
+| Site trend | Issues, Google clicks and impressions, and AI-search visibility over `stall_weeks`. Each site is marked improving, mixed, getting worse or no improvement. New critical issues outweigh small gains. |
+| Blockers | Critical issues left open, bot PRs waiting for review, unpublished article drafts, Search Console or PageSpeed not connected. When a site is not improving because of these, the message says so. |
+| New tactics for AI search | A question that has not cited us for `stall_weeks` weeks becomes a priority article topic (`data/content/priority.json`, at most `max_new_topics_per_week`). Searches for the clinic's own name are left out. Drafting pauses while `max_unpublished_drafts` drafts wait to be published. |
+
+Results go to Telegram (short message), into the weekly email (same text, near the top) and to
+`data/impact/<date>.json`. The daily run also sends a Telegram reminder for critical issues open
+`critical_nag_days` or longer, every day until they are fixed. Settings: `impact` in `config.yaml`.
+
+Telegram setup: create a bot with @BotFather, send it one message from the chat that should receive reports, then
+add two secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Without them, messages are saved to `data/outbox/`.
+
 ## Fix and deploy (second automation)
 
 1. **Daily, after the check:** `run_sitefix.py` makes small, known-safe code changes in the website repo and opens
@@ -86,7 +104,9 @@ Add these in GitHub: repo Settings > Secrets and variables > Actions > New repos
 | `REPORT_TO` | Who receives reports, comma separated |
 | `REPORT_FROM` | Optional, defaults to `SMTP_USER` |
 | `PSI_API_KEY` | Optional, free Google PageSpeed key for higher limits |
-| `GSC_SERVICE_ACCOUNT_JSON` | Optional but recommended. Full JSON key of a Google service account added to Search Console with "Restricted" access (see `seo/gsc.py`) |
+| `TELEGRAM_BOT_TOKEN` | Optional. Token from @BotFather for the weekly impact message and critical reminders |
+| `TELEGRAM_CHAT_ID` | Optional. The chat that receives them |
+| `GSC_SERVICE_ACCOUNT_JSON` | Optional but recommended (the impact check cannot judge changes without it). Full JSON key of a Google service account added to Search Console with "Restricted" access (see `seo/gsc.py`) |
 
 Then: Actions tab > "Daily SEO and GEO check" > Run workflow. Check the log, then run the weekly one once.
 

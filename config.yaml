@@ -14,6 +14,7 @@ sites:
     sitemap: https://foundation.shambhavewellness.org/sitemap.xml
     gsc_property: "https://foundation.shambhavewellness.org/"   # CONFIRM this property exists in Search Console
     brand_terms: ["Shambhave Wellness Foundation", "Shambhave Foundation"]
+    topic_words: ["ngo", "foundation", "volunteer", "non-profit", "nonprofit"]   # AI-search questions for this site
 
 # Facts used to generate correct schema and llms.txt. Only facts confirmed on the live site are filled in.
 # Anything marked CONFIRM must be checked with the clinic before the generated files are deployed.
@@ -116,8 +117,22 @@ ai:
     claude-sonnet-5-5: {input: 2.00, output: 10.00, cache_read: 0.20}
     claude-opus-5-5: {input: 4.00, output: 20.00, cache_read: 0.20}
 
+impact:
+  # Weekly impact check (seo/impact.py): did the bot's changes help, and what to change when nothing moves.
+  settle_days: 7          # give Google a week to re-crawl before measuring a change
+  window_days: 28         # compare 28 days before a change went live with 28 days after settling
+  min_change_pct: 10      # smaller moves count as "no change"
+  min_impressions: 30     # below this, too little data to judge a page
+  stall_weeks: 4          # site trend window; AI-search questions not cited this long become article topics
+  max_retries: 2          # new angles tried for a title/description that did not help, before it is left or removed
+  critical_nag_days: 3    # daily Telegram reminder for critical issues open this long
+  pr_wait_days: 3         # flag a bot pull request waiting this long for review
+  max_new_topics_per_week: 2   # uncited AI-search questions turned into priority article topics per week
+
 content:
-  # One article draft a week. Search Console demand comes first; otherwise the next topic below.
+  # One article draft a week. Priority topics from the impact check first, then Search Console demand,
+  # then the next topic below. Drafting pauses while this many drafts wait to be published.
+  max_unpublished_drafts: 3
   per_week: 1
   model: claude-sonnet-5-5           # switch to claude-opus-5-5 for higher quality drafts
   topics:

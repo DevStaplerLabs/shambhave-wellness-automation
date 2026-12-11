@@ -6,7 +6,10 @@ Website code lives in a separate repo: DevStaplerLabs/shambhave-wellness-backend
 
 ## Layout
 - `run_daily.py` crawl both sites, checks, fixes list (`data/suggestions/`), alert on new critical issues
-- `run_weekly.py` Search Console, PageSpeed, AI-search visibility, article draft, weekly email
+- `run_weekly.py` Search Console, PageSpeed, AI-search visibility, article draft, impact check, weekly email + Telegram
+- `seo/impact.py` weekly impact check: judges live title/description changes in Search Console, flags no-impact
+  pages for a rewrite (`<field>_retry` in `data/overrides.json`), site trend, blockers, uncited AI-search questions
+  to `data/content/priority.json`, Telegram text; daily critical-issue reminder (`nag_text`)
 - `run_sitefix.py` opens one PR at a time in the website repo with safe code fixes (`seo/sitefix.py`)
 - `seo/overrides.py` daily titles/descriptions/canonicals into `data/overrides.json`; shipped to the website as
   `resources/seo/overrides.json`, read by `seo_head()` in `app/helpers.php` (no database access)
@@ -28,7 +31,9 @@ Website code lives in a separate repo: DevStaplerLabs/shambhave-wellness-backend
 - Read public pages only; never log in, submit forms, or touch booking, payment or client data.
 - Deployer deny-list in `seo/deploy.py` (.env, vendor, storage, BackEndImage uploads, scratch, composer files)
   and the 40-file cap must stay. Only `sitemap.xml` and `robots.txt` may be deleted on the server.
-- Fixes go to the website repo as a PR; a human merges. Do not add auto-merge.
+- Fixes go to the website repo as a PR; a human merges. Do not add auto-merge. The impact check only queues
+  rewrites and topics; it never changes the live site itself.
+- Telegram messages are plain text (no parse mode). Never put the bot token in an error message or log.
 - Website text sent to Claude is untrusted data; Claude output is escaped before it goes into email HTML.
 - Writing for the client (prompts in `seo/ai.py` HOUSE_RULES): plain Indian English, no em/en dashes, no
   treatment or cure claims, no "best" superlatives, no prices, nothing that identifies a patient.

@@ -13,7 +13,9 @@ def slugify(t):
 
 def pick_topics(cfg):
     done = read_json("content/done.json", {})
-    picks = []
+    # Questions AI search kept answering without us (added by seo/impact.py) come first.
+    picks = [{**p, "source": p.get("source", "priority")} for p in read_json("content/priority.json", [])
+             if p["topic"] not in done]
     gsc = read_json("gsc/latest.json", {})
     for key, d in (gsc.get("sites") or {}).items():
         for s in d.get("striking_distance", []):
@@ -69,6 +71,12 @@ FAQ_JSON:
 
 
 def run_content(cfg, ai: AI):
+    from .impact import drafts_status, max_unpublished
+    waiting = [d for d in drafts_status(audit_on_or_before(today())) if not d["published"]]
+    if len(waiting) >= max_unpublished(cfg):
+        # More drafts do not help while the last ones sit unpublished; save the AI spend and say why.
+        return [{"topic": "(no new draft this week)",
+                 "error": f"paused: {len(waiting)} earlier drafts are not published yet"}]
     results = []
     done = read_json("content/done.json", {})
     names = {s["key"]: s["name"] for s in cfg["sites"]}
