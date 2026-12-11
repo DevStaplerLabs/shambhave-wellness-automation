@@ -1,0 +1,12 @@
+Shambhave Wellness | 9 critical SEO issue(s) still open (2026-12-11)
+
+- 18 days: JSON-LD block 1 contains leaked PHP template code (types: ['AboutPage']) (https://foundation.shambhavewellness.org/about-us)
+- 18 days: JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList']) (https://foundation.shambhavewellness.org/about-us)
+- 17 days: JSON-LD block 1 contains leaked PHP template code (types: ['MedicalClinic']) (https://shambhavewellness.org/)
+- 17 days: JSON-LD block 1 contains leaked PHP template code (types: ['AboutPage']) (https://shambhavewellness.org/about-us)
+- 17 days: JSON-LD block 1 contains leaked PHP template code (types: ['CollectionPage']) (https://shambhavewellness.org/course)
+- 17 days: JSON-LD block 1 contains leaked PHP template code (types: ['CollectionPage']) (https://shambhavewellness.org/service)
+- 17 days: JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList']) (https://shambhavewellness.org/about-us)
+- 17 days: JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList']) (https://shambhavewellness.org/course)
+
+The bot is not allowed to fix these itself. A developer needs to; see the daily fixes file.
