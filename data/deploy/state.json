@@ -180,7 +180,24 @@
         "resources/views/FrontEndPanel/NGO.blade.php",
         "resources/views/FrontEndPanel/Workshops.blade.php"
       ]
+    },
+    {
+      "at": "2026-12-11T23:40:31+00:00",
+      "deleted": [],
+      "roots": [
+        "/",
+        "/foundation.shambhavewellness.org"
+      ],
+      "sha": "39b522d2eab49102cf8d8e7428e305fc19fe9430",
+      "skipped": [
+        ".env.example"
+      ],
+      "uploaded": [
+        "config/app.php",
+        "resources/views/layouts/frontMaster.blade.php",
+        "routes/web.php"
+      ]
     }
   ],
-  "last_sha": "3e2ad5b9e9c55e8f2728dc93548b94324b90fee7"
+  "last_sha": "39b522d2eab49102cf8d8e7428e305fc19fe9430"
 }
