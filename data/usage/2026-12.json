@@ -229,7 +229,97 @@
       "purpose": "seo_overrides",
       "request_id": "req_011Ci1sVYHZeZVHcRQrREird",
       "usd": 0.00311
+    },
+    {
+      "at": "2026-12-14T18:10:10+00:00",
+      "cache_read": 12458,
+      "in": 96,
+      "model": "claude-sonnet-5-5",
+      "out": 465,
+      "purpose": "geo_check",
+      "request_id": "req_011Ci24rzVGqiGZQwRj7atXV",
+      "usd": 0.03528
+    },
+    {
+      "at": "2026-12-14T18:10:17+00:00",
+      "cache_read": 18414,
+      "in": 102,
+      "model": "claude-sonnet-5-5",
+      "out": 580,
+      "purpose": "geo_check",
+      "request_id": "req_011Ci24sZ84dMqT1xLnswozQ",
+      "usd": 0.02399
+    },
+    {
+      "at": "2026-12-14T18:10:24+00:00",
+      "cache_read": 18395,
+      "in": 98,
+      "model": "claude-sonnet-5-5",
+      "out": 535,
+      "purpose": "geo_check",
+      "request_id": "req_011Ci24t8U2D7mxEjUJe8V1f",
+      "usd": 0.02371
+    },
+    {
+      "at": "2026-12-14T18:10:31+00:00",
+      "cache_read": 18397,
+      "in": 103,
+      "model": "claude-sonnet-5-5",
+      "out": 481,
+      "purpose": "geo_check",
+      "request_id": "req_011Ci24tcj8a93axqLskbG55",
+      "usd": 0.023
+    },
+    {
+      "at": "2026-12-14T18:10:39+00:00",
+      "cache_read": 18362,
+      "in": 95,
+      "model": "claude-sonnet-5-5",
+      "out": 474,
+      "purpose": "geo_check",
+      "request_id": "req_011Ci24u8bEcZLPharkdE8ZP",
+      "usd": 0.02288
+    },
+    {
+      "at": "2026-12-14T18:10:45+00:00",
+      "cache_read": 18394,
+      "in": 94,
+      "model": "claude-sonnet-5-5",
+      "out": 453,
+      "purpose": "geo_check",
+      "request_id": "req_011Ci24ugvRT7prc6RftzecH",
+      "usd": 0.02216
+    },
+    {
+      "at": "2026-12-14T18:10:52+00:00",
+      "cache_read": 18401,
+      "in": 99,
+      "model": "claude-sonnet-5-5",
+      "out": 515,
+      "purpose": "geo_check",
+      "request_id": "req_011Ci24v8qeZuSXkZLNex1WZ",
+      "usd": 0.02319
+    },
+    {
+      "at": "2026-12-14T18:10:58+00:00",
+      "cache_read": 18379,
+      "in": 93,
+      "model": "claude-sonnet-5-5",
+      "out": 470,
+      "purpose": "geo_check",
+      "request_id": "req_011Ci24vh2QZHgkVWrz7BLWk",
+      "usd": 0.02198
+    },
+    {
+      "at": "2026-12-14T18:11:08+00:00",
+      "cache_read": 0,
+      "in": 8633,
+      "model": "claude-haiku-5-5",
+      "out": 1918,
+      "purpose": "weekly_report",
+      "request_id": "req_011Ci24wCwjc2oF6gthj43yF",
+      "usd": 0.00182
     }
   ],
-  "total_usd": 0.36199
+  "total_usd": 0.56
 }

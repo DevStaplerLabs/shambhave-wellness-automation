@@ -1,0 +1,21 @@
+Shambhave Wellness | SEO impact check | week ending 2026-12-14
+
+Shambhave Wellness: GETTING WORSE since 2026-11-20
+  - critical issues 0 to 7
+  = issues 180 to 183
+  = AI search: cited in 0 to 0, in sources for 2 to 3 of 8 questions
+Shambhave Wellness Foundation: IMPROVING since 2026-11-20
+  + issues 273 to 41
+
+30 live title/description changes cannot be judged until Search Console is connected.
+
+What the bot changed:
+  New priority article: "clinical psychologist in Gurugram for narcissistic abuse" (AI search: not cited for 5 weeks)
+  New priority article: "hypnotherapist in Gurgaon" (AI search: not cited for 5 weeks)
+
+Waiting on people (this is why nothing moved):
+  [developer] 9 critical issue(s) open for up to 21 days (schema_php_leak), for example https://foundation.shambhavewellness.org/about-us
+  [you] Bot pull request #8 waiting for review for 3 days: https://github.com/DevStaplerLabs/shambhave-wellness-backend/pull/8
+  [clinic] 4 article draft(s) written but not published (oldest 2026-11-20). Drafting pauses at 3.
+  [Sachin] Search Console not connected, so clicks and rankings cannot be judged (GSC_SERVICE_ACCOUNT_JSON secret)
+  [Sachin] PageSpeed hit Google's free limit (add the free PSI_API_KEY secret)

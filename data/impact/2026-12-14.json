@@ -1,0 +1,85 @@
+{
+  "actions": [],
+  "blockers": [
+    {
+      "what": "9 critical issue(s) open for up to 21 days (schema_php_leak), for example https://foundation.shambhavewellness.org/about-us",
+      "who": "developer"
+    },
+    {
+      "what": "Bot pull request #8 waiting for review for 3 days: https://github.com/DevStaplerLabs/shambhave-wellness-backend/pull/8",
+      "who": "you"
+    },
+    {
+      "what": "4 article draft(s) written but not published (oldest 2026-11-20). Drafting pauses at 3.",
+      "who": "clinic"
+    },
+    {
+      "what": "Search Console not connected, so clicks and rankings cannot be judged (GSC_SERVICE_ACCOUNT_JSON secret)",
+      "who": "Sachin"
+    },
+    {
+      "what": "PageSpeed hit Google's free limit (add the free PSI_API_KEY secret)",
+      "who": "Sachin"
+    }
+  ],
+  "changes_waiting_for_results": 30,
+  "changes_waiting_to_go_live": 1,
+  "day": "2026-12-14",
+  "drafts": {
+    "published": 0,
+    "written": 4
+  },
+  "geo_not_cited_weeks": {
+    "Dr Amita Puri psychologist": 5,
+    "clinical psychologist in Gurugram for narcissistic abuse": 5,
+    "hypnotherapist in Gurgaon": 5,
+    "mental health NGO in Gurugram for abuse survivors": 5,
+    "narcissistic abuse recovery therapist in India": 5,
+    "online therapy for NRIs with an Indian psychologist": 5,
+    "what is Boundary Enhancement Therapy": 5,
+    "what is Subconscious Energy Healing Therapy (SEHT)": 5
+  },
+  "new_topics": [
+    {
+      "added": "2026-12-14",
+      "site": "wellness",
+      "source": "AI search: not cited for 5 weeks",
+      "topic": "clinical psychologist in Gurugram for narcissistic abuse"
+    },
+    {
+      "added": "2026-12-14",
+      "site": "wellness",
+      "source": "AI search: not cited for 5 weeks",
+      "topic": "hypnotherapist in Gurgaon"
+    }
+  ],
+  "search_console_connected": false,
+  "trend": [
+    {
+      "flat": [
+        "issues 180 to 183",
+        "AI search: cited in 0 to 0, in sources for 2 to 3 of 8 questions"
+      ],
+      "improved": [],
+      "since": "2026-11-20",
+      "site": "Shambhave Wellness",
+      "stalled": true,
+      "status": "getting worse",
+      "worse": [
+        "critical issues 0 to 7"
+      ]
+    },
+    {
+      "flat": [],
+      "improved": [
+        "issues 273 to 41"
+      ],
+      "since": "2026-11-20",
+      "site": "Shambhave Wellness Foundation",
+      "stalled": false,
+      "status": "improving",
+      "worse": []
+    }
+  ],
+  "verdicts": []
+}
