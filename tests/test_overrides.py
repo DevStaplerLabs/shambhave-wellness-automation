@@ -8,6 +8,7 @@ import pytest
 import yaml
 
 from seo import overrides as ov
+from seo import store
 from seo.crawl import cross_site_issues
 from seo.sitefix import apply_fixes
 
@@ -28,6 +29,11 @@ def test_check_text_rules():
     t = "Personality Profiling, Growth Coaching | Shambhave Wellness"
     assert ov.check_text("title", t, LIM)
     assert ov.check_text("title", t, LIM, allowed_words="Personality Profiling & Personal Growth Coaching") == []
+
+
+@pytest.fixture(autouse=True)
+def _data(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "DATA", tmp_path / "data")
 
 
 def _site(key, pages, issues=None):
@@ -186,3 +192,18 @@ def test_pagespeed_retries_on_429(monkeypatch):
     monkeypatch.setattr(psi.requests, "get", lambda *a, **k: Resp(next(codes)))
     out = psi.run_pagespeed({"pagespeed": {"urls": ["https://x.org/"]}}, sleep=lambda s: None)
     assert out[0]["score"] == 50
+
+
+def test_text_held_back_three_times_is_left_for_a_person():
+    url = "https://foundation.shambhavewellness.org/projects"
+    pages = [{"url": url, "title": "Short", "h1": ["Projects"]},
+             {"url": url + "/x", "title": "Community Mental Health Projects | Shambhave Foundation"}]
+    audit = {"sites": [_site("foundation", pages, [{"rule": "title_length", "url": url, "severity": "medium", "detail": "short"}])]}
+    ai = FakeAI(json.dumps([{"url": url, "title": "Community Mental Health Projects | Shambhave Foundation"}]))
+    asked = []
+    real = ai.ask
+    ai.ask = lambda *a, **k: asked.append(a[3]) or real(*a, **k)
+    for _ in range(5):
+        ov.propose_copy(CFG, audit, {}, "2026-12-16", ai)
+    assert len(asked) == 3                                  # not paid for every day
+    assert "same as another title" in asked[1]              # and the second try is told why the first was refused

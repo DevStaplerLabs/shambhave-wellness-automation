@@ -1,6 +1,7 @@
 """Deterministic generators (no AI, no cost): llms.txt and a corrected JSON-LD schema pack per site.
 Output goes to data/generated/<site>/ for review, then you copy it into the website."""
 import json
+import re
 from urllib.parse import urlparse
 
 from .store import write_text
@@ -10,6 +11,7 @@ GROUPS = [("/service/", "Services"), ("/course/", "Courses and training"), ("/bl
 
 
 def _clean_title(t, brand):
+    t = re.sub(r"\bShambave\b", "Shambhave", t)   # old misspelling in two course titles
     for sep in (" | ", " - "):
         if sep in t and brand.lower() in t.split(sep)[-1].lower():
             t = sep.join(t.split(sep)[:-1])

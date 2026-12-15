@@ -39,13 +39,26 @@ Technical fixes with a known answer (schema, redirects, exposed files) are writt
 | Part | What it does |
 | --- | --- |
 | Changes judged on results | Each title/description the bot put live is compared in Search Console: 28 days before it went live against 28 days starting a week after. **Improved:** kept. **No change or worse:** the page is queued for a rewrite with a clearly different angle (next daily run, through the usual PR that a human merges). After `max_retries` rewrites, a change that made things worse is removed so the admin panel's text returns. Needs Search Console. |
-| Site trend | Issues, Google clicks and impressions, and AI-search visibility over `stall_weeks`. Each site is marked improving, mixed, getting worse or no improvement. New critical issues outweigh small gains. |
+| Site trend | Issues per page (so a change in page count does not look like a fix), Google clicks and impressions, and AI-search visibility over `stall_weeks`. Each site is marked improving, mixed, getting worse or no improvement. New critical issues outweigh small gains. |
 | Blockers | Critical issues left open, bot PRs waiting for review, unpublished article drafts, Search Console or PageSpeed not connected. When a site is not improving because of these, the message says so. |
-| New tactics for AI search | A question that has not cited us for `stall_weeks` weeks becomes a priority article topic (`data/content/priority.json`, at most `max_new_topics_per_week`). Searches for the clinic's own name are left out. Drafting pauses while `max_unpublished_drafts` drafts wait to be published. |
+| New tactics for AI search | A question that has not found us (not cited, not in the sources) for `stall_weeks` weeks goes to the FAQs of its own service page (`geo.service_pages`), or becomes a priority article topic when it has no page (`data/content/priority.json`, at most `max_new_topics_per_week`). Searches for the clinic's own name are left out. Drafting pauses while `max_unpublished_drafts` drafts wait to be published. |
 
 Results go to Telegram (short message), into the weekly email (same text, near the top) and to
-`data/impact/<date>.json`. The daily run also sends a Telegram reminder for critical issues open
-`critical_nag_days` or longer, every day until they are fixed. Settings: `impact` in `config.yaml`.
+`data/impact/<date>.json`. The daily run also reminds people about critical issues open
+`critical_nag_days` or longer and bot pull requests waiting `pr_wait_days` or longer: every day on Telegram, or by
+email every `nag_email_every_days` days when Telegram is not set up. Settings: `impact` in `config.yaml`.
+
+"Cited" in the AI-search table says "Not measured" when an answer came back with no citations for anyone. Every week
+before 15 Dec 2026 is in that state, so use "in sources" to compare with those weeks.
+
+## FAQs for service pages
+
+1. The daily run drafts FAQs for a few service pages (`seo/faqs.py`), checks them in code and stores them in
+   `data/faqs.json`. Facts the page does not state become questions for the clinic.
+2. Send `data/faq-review.md` to the clinic.
+3. Record the answer: `python run_faqs.py --approve <page URL> --by "<who at the clinic approved>"`, then commit
+   `data/faqs.json` and `data/faq-review.md`. Correct the wording in `data/faqs.json` first if they asked for changes.
+4. The next website pull request shows the approved FAQs on those pages with matching FAQPage schema.
 
 Telegram setup: create a bot with @BotFather, send it one message from the chat that should receive reports, then
 add two secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Without them, messages are saved to `data/outbox/`.
@@ -53,9 +66,11 @@ add two secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Without them, mess
 ## Fix and deploy (second automation)
 
 1. **Daily, after the check:** `run_sitefix.py` makes small, known-safe code changes in the website repo and opens
-   one pull request at a time (branch `seo-bot/<date>`): remove the static sitemap/robots files that hide the
+   one pull request (branch `seo-bot/<date>`). While it is open, later fixes are added to the same pull request, so
+   look at it again before merging if it has been open for some days. Fixes: remove the static sitemap/robots files that hide the
    per-domain ones, 301 www/http to https without www, per-domain llms.txt route, block build files in .htaccess,
-   twitter:card, and the page overrides below. PHP is syntax-checked.
+   twitter:card, `@context` in schema templates, one `/service/...` address per service, the loading image's alt
+   text, approved FAQs, and the page overrides below. PHP is syntax-checked.
    **Page overrides:** titles and descriptions live in the admin panel database, which the bot never touches. So the
    daily run writes new titles/descriptions (Claude, then checked in code for length, house rules, claims, prices
    and duplicates) and canonicals into `data/overrides.json`. The PR copies them to `resources/seo/overrides.json`
@@ -63,7 +78,8 @@ add two secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Without them, mess
    only. Foundation copies of clinic service/course pages get a canonical to the clinic URL. Remove a path from
    the file to undo. Settings: `overrides` and `cross_site` in `config.yaml`.
 2. **You review and click Merge.** That is the approval step.
-3. **Every 2 hours:** `run_deploy.py` uploads what was merged by FTP(S): backup first, only allowed files
+3. **Every 2 hours, and after each daily check** (GitHub often delays or skips scheduled runs; use "Run workflow"
+   on the deploy action when you do not want to wait)**:** `run_deploy.py` uploads what was merged by FTP(S): backup first, only allowed files
    (never `.env`, `vendor/`, `storage/`, uploads in `BackEndImage/`, `scratch/`, composer files), at most 40 files,
    clears Laravel's route/config cache when routes change, then loads key pages on both sites. If a page fails,
    the old files are put back automatically and you get a "ROLLED BACK" email. Backups are kept 30 days as

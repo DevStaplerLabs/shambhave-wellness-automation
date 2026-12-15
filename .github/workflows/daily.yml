@@ -36,6 +36,7 @@ jobs:
           REPORT_TO: ${{ secrets.REPORT_TO }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_REPO_TOKEN: ${{ secrets.SITE_REPO_TOKEN }}   # read only here: lists open bot pull requests
         run: python run_daily.py
       - name: Open a pull request with safe code fixes (website repo)
         env:

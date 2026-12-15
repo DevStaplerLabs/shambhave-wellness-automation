@@ -12,7 +12,7 @@ Runs inside run_weekly.py. Four parts:
 3. Blockers: things only a person can unblock (critical issues left open, a bot PR waiting for review,
    article drafts not published, Search Console or PageSpeed not connected). When a site is stalled because
    of a blocker, the message says so instead of pretending a new tactic will help.
-4. New tactics when a question in AI search has not cited us for `stall_weeks` weeks: the question becomes a
+4. New tactics when a question in AI search has not found us for `stall_weeks` weeks: the question becomes a
    priority article topic. Article drafting pauses while too many drafts wait to be published.
 
 Nothing here touches the live website. All numbers are computed in code; no AI calls.
@@ -24,11 +24,13 @@ from datetime import date, timedelta
 import requests
 
 from . import overrides as ov
+from .faqs import load as faqs_load
+from .faqs import waiting as faqs_waiting
 from .store import DATA, audit_on_or_before, list_dated, read_json, write_json
 
 DEFAULTS = {"settle_days": 7, "window_days": 28, "min_change_pct": 10, "min_impressions": 30,
             "stall_weeks": 4, "max_retries": 2, "critical_nag_days": 3, "pr_wait_days": 3,
-            "max_new_topics_per_week": 2}
+            "max_new_topics_per_week": 2, "nag_email_every_days": 3}
 GSC_LAG_DAYS = 3
 FIELDS = ("title", "description")
 STATE = "impact/state.json"
@@ -183,8 +185,9 @@ def _geo_counts(geo, site_key, first_site_key):
     rows = [g for g in geo or [] if "error" not in g]
     if site_key != first_site_key:
         return None  # AI-search questions target the main site's domain only
-    return {"cited": sum(bool(g.get("cited")) for g in rows), "in_results": sum(bool(g.get("in_results")) for g in rows),
-            "asked": len(rows)}
+    measured = any(g.get("citations_measured") or g.get("cited") for g in rows)
+    return {"cited": sum(bool(g.get("cited")) for g in rows) if measured else None,
+            "in_results": sum(bool(g.get("in_results")) for g in rows), "asked": len(rows)}
 
 
 def site_trend(cfg, day, sites_now, gsc, geo, history):
@@ -212,12 +215,11 @@ def site_trend(cfg, day, sites_now, gsc, geo, history):
             row["improved"].append(f"critical issues {t['critical']} to {r['critical']}")
         elif r["critical"] > t["critical"]:
             row["worse"].append(f"critical issues {t['critical']} to {r['critical']}")
-        if tot_then and (tot_then - tot_now) / tot_then >= 0.05:
-            row["improved"].append(f"issues {tot_then} to {tot_now}")
-        elif tot_then and (tot_now - tot_then) / tot_then >= 0.05:
-            row["worse"].append(f"issues {tot_then} to {tot_now}")
-        else:
-            row["flat"].append(f"issues {tot_then} to {tot_now}")
+        # Judged per page: a site that drops from 69 pages to 14 has fewer issues without anything being fixed.
+        pp_now, pp_then = tot_now / max(r.get("pages") or 1, 1), tot_then / max(t.get("pages") or 1, 1)
+        txt = f"issues {tot_then} to {tot_now} ({pp_then:.1f} to {pp_now:.1f} per page)"
+        change = (pp_now - pp_then) / pp_then if pp_then else (1.0 if pp_now else 0.0)
+        row["improved" if change <= -0.05 else "worse" if change >= 0.05 else "flat"].append(txt)
         g = ((gsc or {}).get("sites") or {}).get(key) or {}
         if g.get("now") and g.get("before"):
             for m in ("clicks", "impressions"):
@@ -228,10 +230,12 @@ def site_trend(cfg, day, sites_now, gsc, geo, history):
         now_geo, then_geo = _geo_counts(geo, key, first_key), _geo_counts(then.get("geo"), key, first_key)
         if now_geo and then_geo and now_geo["asked"]:
             # A citation counts 2, being among the sources 1. A move of 1 point is normal week-to-week noise.
-            a = now_geo["cited"] * 2 + now_geo["in_results"]
-            b = then_geo["cited"] * 2 + then_geo["in_results"]
-            txt = (f"AI search: cited in {then_geo['cited']} to {now_geo['cited']}, in sources for "
-                   f"{then_geo['in_results']} to {now_geo['in_results']} of {now_geo['asked']} questions")
+            # Citations count only when both weeks measured them; otherwise a repaired check would look like a gain.
+            both = now_geo["cited"] is not None and then_geo["cited"] is not None
+            a = (now_geo["cited"] * 2 if both else 0) + now_geo["in_results"]
+            b = (then_geo["cited"] * 2 if both else 0) + then_geo["in_results"]
+            txt = ("AI search: " + (f"cited in {then_geo['cited']} to {now_geo['cited']}, " if both else "")
+                   + f"in sources for {then_geo['in_results']} to {now_geo['in_results']} of {now_geo['asked']} questions")
             (row["improved"] if a - b >= 2 else row["worse"] if b - a >= 2 else row["flat"]).append(txt)
         critical_up = r["critical"] > t["critical"]
         row["status"] = ("getting worse" if row["worse"] and not row["improved"] else
@@ -244,6 +248,18 @@ def site_trend(cfg, day, sites_now, gsc, geo, history):
 
 
 # ---------- 3. blockers only a person can clear ----------
+
+def open_by_rule(audit):
+    """Open issues grouped by rule, biggest first, so an old problem stays in view every week."""
+    out = {}
+    for s in (audit or {}).get("sites", []):
+        n = {}
+        for i in s["issues"]:
+            r = re.sub(r"_\d+$", "", i["rule"])
+            n[r] = n.get(r, 0) + 1
+        out[s["name"]] = dict(sorted(n.items(), key=lambda x: (-x[1], x[0])))
+    return out
+
 
 def drafts_status(audit):
     """Article drafts in data/content/ and whether each is live on the site (matched by slug)."""
@@ -290,6 +306,10 @@ def blockers(cfg, day, ages, drafts, prs, gsc, psi):
     if waiting:
         out.append({"who": "clinic", "what": f"{len(waiting)} article draft(s) written but not published "
                     f"(oldest {waiting[0]['written']}). Drafting pauses at {max_unpublished(cfg)}."})
+    faqs = faqs_waiting(faqs_load())
+    if faqs:
+        out.append({"who": "clinic", "what": f"{len(faqs)} service page FAQ set(s) waiting for approval. Send "
+                    "data/faq-review.md, then record the answer with run_faqs.py"})
     if (gsc or {}).get("skipped") or (gsc or {}).get("error"):
         out.append({"who": "Sachin", "what": "Search Console not connected, so clicks and rankings cannot be judged "
                     "(GSC_SERVICE_ACCOUNT_JSON secret)"})
@@ -305,7 +325,7 @@ def max_unpublished(cfg):
 # ---------- 4. new tactics for AI search ----------
 
 def geo_streaks(history, geo_now):
-    """Weeks in a row, up to now, that each question did not cite us."""
+    """Weeks in a row, up to now, that each question did not find us: not cited and not among the sources."""
     weeks = [h.get("geo") or [] for _, h in history] + [geo_now or []]
     streak = {}
     for q in {g["query"] for g in geo_now or [] if "error" not in g}:
@@ -314,7 +334,7 @@ def geo_streaks(history, geo_now):
             row = next((g for g in w if g.get("query") == q and "error" not in g), None)
             if row is None:
                 continue  # no data that week (skipped or failed): does not break the run
-            if row.get("cited"):
+            if row.get("cited") or row.get("in_results"):
                 break
             n += 1
         streak[q] = n
@@ -331,8 +351,24 @@ def _query_site(cfg, q):
     return cfg["sites"][0]["key"]
 
 
+def _service_page(cfg, q):
+    return ((cfg.get("geo") or {}).get("service_pages") or {}).get(q)
+
+
+def faq_targets(cfg, streaks):
+    """{service page path: questions that did not find us}. seo/faqs.py answers these first when it drafts FAQs."""
+    out = {}
+    for q, n in sorted(streaks.items()):
+        if n >= settings(cfg)["stall_weeks"] and _service_page(cfg, q):
+            out.setdefault(_service_page(cfg, q), []).append(q)
+    write_json("content/faq_targets.json", out)
+    return out
+
+
 def promote_topics(cfg, streaks, day):
-    """Questions not cited for stall_weeks weeks become priority article topics (once each, a few a week).
+    """Questions that did not find us for stall_weeks weeks become priority article topics (once each, a few a week).
+    A question that already has its own service page (geo.service_pages in config.yaml) goes to that page's FAQs
+    instead, see faq_targets(): a second page on the same subject would compete with it.
     Searches for the clinic's own name are left out: an article does not fix those (the About page,
     schema and directory listings do), so they stay in the report instead."""
     s = settings(cfg)
@@ -344,10 +380,10 @@ def promote_topics(cfg, streaks, day):
     for q, n in sorted(streaks.items(), key=lambda x: (-x[1], x[0])):
         if len(added) >= s["max_new_topics_per_week"]:
             break
-        if n < s["stall_weeks"] or q.lower() in have or any(b in q.lower() for b in brands):
+        if n < s["stall_weeks"] or q.lower() in have or any(b in q.lower() for b in brands) or _service_page(cfg, q):
             continue
         item = {"site": _query_site(cfg, q), "topic": q, "added": day,
-                "source": f"AI search: not cited for {n} weeks"}
+                "source": f"AI search: did not find us for {n} weeks"}
         pri.append(item)
         added.append(item)
     if added:
@@ -372,6 +408,7 @@ def run_impact(cfg, day, sites_now, gsc, geo, psi, fetch=None):
     trend = site_trend(cfg, day, sites_now, gsc, geo, history)
     streaks = geo_streaks(history, geo)
     topics = promote_topics(cfg, streaks, day)
+    targets = faq_targets(cfg, streaks)
     audit = audit_on_or_before(day)
     drafts = drafts_status(audit)
     ages = issue_ages(day)
@@ -380,7 +417,7 @@ def run_impact(cfg, day, sites_now, gsc, geo, psi, fetch=None):
     pending = [c for c in changes if c["live"] and c["key"] not in state.get("judged", {})]
     report = {"day": day, "verdicts": [{k: v[k] for k in ("url", "field", "verdict", "before", "after")} for v in verdicts],
               "actions": actions, "trend": trend, "blockers": block, "new_topics": topics,
-              "geo_not_cited_weeks": streaks, "changes_waiting_to_go_live": len(waiting_live),
+              "geo_not_found_weeks": streaks, "faq_targets": targets, "open_by_rule": open_by_rule(audit), "changes_waiting_to_go_live": len(waiting_live),
               "changes_waiting_for_results": len(pending),
               "search_console_connected": bool((gsc or {}).get("sites")),
               "drafts": {"written": len(drafts), "published": sum(d["published"] for d in drafts)}}
@@ -434,6 +471,10 @@ def chat_text(cfg, rep):
     did += [f"  New priority article: \"{t['topic']}\" ({t['source']})" for t in rep["new_topics"]]
     if did:
         lines += ["", "What the bot changed:"] + did[:12]
+    if rep.get("open_by_rule"):
+        lines += ["", "Still open, by type:"]
+        lines += [f"  {site}: " + ", ".join(f"{r} {n}" for r, n in list(rules.items())[:6])
+                  for site, rules in rep["open_by_rule"].items() if rules]
     if rep["blockers"]:
         lines += ["", "Waiting on people" + (" (this is why nothing moved):" if stalled else ":")]
         lines += [f"  [{b['who']}] {b['what']}" for b in rep["blockers"]]
@@ -443,14 +484,17 @@ def chat_text(cfg, rep):
     return "\n".join(lines)
 
 
-def nag_text(cfg, day, ages):
-    """Daily reminder for critical issues left open too long, or None."""
+def nag_text(cfg, day, ages, prs=None):
+    """Reminder for critical issues left open too long, and for pull requests waiting to be merged. Or None."""
     s = settings(cfg)
     crit = sorted((a for a in ages.values() if a["severity"] == "critical" and a["days_open"] >= s["critical_nag_days"]),
                   key=lambda a: -a["days_open"])
-    if not crit:
+    late = [p for p in prs or [] if (_d(day) - _d(p["opened"])).days >= s["pr_wait_days"]]
+    if not crit and not late:
         return None
     lines = [f"{cfg['sites'][0]['name']} | {len(crit)} critical SEO issue(s) still open ({day})", ""]
+    lines += [f"- Waiting {(_d(day) - _d(p['opened'])).days} days for a person to merge it: {p['url']}" for p in late]
     lines += [f"- {a['days_open']} days: {a['detail'][:140]} ({a['url']})" for a in crit[:8]]
-    lines += ["", "The bot is not allowed to fix these itself. A developer needs to; see the daily fixes file."]
+    lines += ["", "Merge the open pull request first: it may already fix these. Anything left needs a developer; "
+                  "see data/suggestions/ in the automation repo."]
     return "\n".join(lines)

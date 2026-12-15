@@ -29,8 +29,10 @@ def run_geo(cfg, ai: AI):
     g = cfg["geo"]
     targets = [d.lower() for d in g["target_domains"]]
     brands = [b.lower() for s in cfg["sites"] for b in s["brand_terms"]]
-    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": g["max_searches_per_query"],
-              "user_location": {"type": "approximate", "country": "IN"}}]
+    # "direct": with this tool version searches otherwise run inside code execution, and the answers came back
+    # without any citations (0 of 40 from 20 Nov to 14 Dec 2026, for every site, not only ours).
+    tools = [{"type": "web_search_20260209", "name": "web_search", "allowed_callers": ["direct"],
+              "max_uses": g["max_searches_per_query"], "user_location": {"type": "approximate", "country": "IN"}}]
     results = []
     for q in g["queries"]:
         row = {"query": q}
@@ -41,7 +43,9 @@ def run_geo(cfg, ai: AI):
             else:
                 found, cited = _domains_in(resp)
                 hit = lambda ds: any(t == d or d.endswith("." + t) for d in ds for t in targets)
-                row.update({"in_results": hit(found), "cited": hit(cited),
+                # No citation to anyone means the check did not measure citations, not that we were left out.
+                row.update({"in_results": hit(found), "cited": hit(cited) if cited else None,
+                            "citations_measured": bool(cited),
                             "brand_mentioned": any(b in (text or "").lower() for b in brands),
                             "top_sources": sorted(cited)[:6],
                             "sources_found": sorted(found)[:10]})

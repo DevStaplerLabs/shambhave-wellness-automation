@@ -146,11 +146,11 @@ def test_issue_ages_and_daily_nag(data):
 
 
 def test_geo_streak_promotes_topic_once(data):
-    q = "hypnotherapist in Gurgaon"
+    q = "online therapy for NRIs with an Indian psychologist"
     hist = [(f"2026-11-{d}", {"geo": [{"query": q, "cited": False, "in_results": False}]}) for d in (16, 23, 30)]
-    now = [{"query": q, "cited": False, "in_results": True}, {"query": "other", "cited": True, "in_results": True}]
+    now = [{"query": q, "cited": None, "in_results": False}, {"query": "other", "cited": None, "in_results": True}]
     st = impact.geo_streaks(hist, now)
-    assert st == {q: 4, "other": 0}
+    assert st == {q: 4, "other": 0}      # being among the sources counts as found, even when citations are not measured
     added = impact.promote_topics(CFG, st, "2026-12-07")
     assert [t["topic"] for t in added] == [q]
     assert impact.promote_topics(CFG, st, "2026-12-14") == []
@@ -159,9 +159,11 @@ def test_geo_streak_promotes_topic_once(data):
 
 def test_topic_promotion_skips_brand_searches_caps_and_routes(data):
     st = {"Dr Amita Puri psychologist": 6, "mental health NGO in Gurugram for abuse survivors": 6,
-          "hypnotherapist in Gurgaon": 5, "what is Boundary Enhancement Therapy": 5}
+          "online therapy for NRIs with an Indian psychologist": 5, "what is Boundary Enhancement Therapy": 5,
+          "hypnotherapist in Gurgaon": 9}     # has its own service page, so it goes to that page's FAQs
     added = impact.promote_topics(CFG, st, "2026-12-14")
-    assert [t["topic"] for t in added] == ["mental health NGO in Gurugram for abuse survivors", "hypnotherapist in Gurgaon"]
+    assert [t["topic"] for t in added] == ["mental health NGO in Gurugram for abuse survivors",
+                                          "online therapy for NRIs with an Indian psychologist"]
     assert added[0]["site"] == "foundation" and added[1]["site"] == "wellness"
     assert [t["topic"] for t in impact.promote_topics(CFG, st, "2026-12-21")] == ["what is Boundary Enhancement Therapy"]
 
@@ -215,3 +217,39 @@ def test_send_chat_without_telegram_saves_to_outbox(data):
     long = "line\n" * 2000
     notify.send_chat(long, "long")
     assert len((data / "outbox/long.txt").read_text(encoding="utf-8")) <= notify.TELEGRAM_LIMIT
+
+
+def test_questions_with_a_service_page_go_to_its_faqs(data):
+    t = impact.faq_targets(CFG, {"hypnotherapist in Gurgaon": 5, "what is Boundary Enhancement Therapy": 5,
+                                 "narcissistic abuse recovery therapist in India": 2})
+    assert t == {"/service/hypnotherapy-subconscious-mind-therapy": ["hypnotherapist in Gurgaon"]}
+
+
+def test_trend_is_judged_per_page_and_ignores_unmeasured_citations(data):
+    row = lambda pages, med: [{"site": "Shambhave Wellness", "critical": 0, "high": 0, "medium": med, "low": 0,
+                               "pages": pages, "score": 0}]
+    geo = lambda cited, ok: [{"query": "q", "cited": cited, "in_results": True, **({"citations_measured": True} if ok else {})}]
+    # Fewer issues only because there are fewer pages: not an improvement.
+    hist = [("2026-11-09", {"sites": row(60, 240), "geo": geo(False, False)})]
+    t = impact.site_trend(CFG, "2026-12-07", row(15, 60), {}, geo(True, True), hist)[0]
+    assert not t["improved"] and "4.0 to 4.0 per page" in t["flat"][0]
+    # Last month's check measured no citations, so this month's first real number is not a gain.
+    assert "cited" not in t["flat"][1]
+
+
+def test_reminder_lists_waiting_pull_requests(data):
+    prs = [{"number": 8, "url": "https://example.test/pull/8", "opened": "2026-12-11"}]
+    assert "pull/8" in impact.nag_text(CFG, "2026-12-15", {}, prs)
+    assert impact.nag_text(CFG, "2026-12-12", {}, prs) is None
+
+
+def test_reminder_is_emailed_every_few_days_without_telegram(data, monkeypatch):
+    from seo import notify
+    sent = []
+    monkeypatch.setattr(notify, "send_email", lambda subject, page, text, tag: sent.append((tag, page)) or "Sent to 1 recipient(s)")
+    for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
+        monkeypatch.delenv(k, raising=False)
+    for day in ("2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"):
+        notify.send_reminder("s", "open <b>issue</b>", day)
+    assert [t for t, _ in sent] == ["nag-2026-12-15", "nag-2026-12-18"]
+    assert "&lt;b&gt;" in sent[0][1]

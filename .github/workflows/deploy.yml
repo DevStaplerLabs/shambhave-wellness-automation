@@ -2,7 +2,10 @@ name: Deploy merged website changes (FTP)
 
 on:
   schedule:
-    - cron: "23 */2 * * *"   # every 2 hours
+    - cron: "23 */2 * * *"   # every 2 hours, but GitHub often skips or delays these
+  workflow_run:              # so also deploy after every daily check
+    workflows: ["Daily SEO and GEO check"]
+    types: [completed]
   workflow_dispatch: {}
 
 permissions:
