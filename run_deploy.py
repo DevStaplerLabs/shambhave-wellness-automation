@@ -33,7 +33,7 @@ def sync_branches(url, token, head):
     reviewed, merged code. A conflict is reported and the branch is left alone."""
     out = []
     for br in [b.strip() for b in os.environ.get("SYNC_BRANCHES", "foundation").split(",") if b.strip()]:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             repo = os.path.join(tmp, "sync")
             if git(tmp, "clone", "-q", "--filter=blob:none", "--no-checkout", "--branch", br, url, repo,
                    check=False).returncode:
@@ -84,7 +84,7 @@ def main():
     max_files = int(os.environ.get("DEPLOY_MAX_FILES") or 40)
     state = read_json("deploy/state.json", {"history": []})
 
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         repo = os.path.join(tmp, "site")
         r = git(tmp, "clone", "--depth", "60", "--branch", BASE, url, repo, check=False)
         if r.returncode:

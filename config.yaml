@@ -103,6 +103,20 @@ geo:
     - "mental health NGO in Gurugram for abuse survivors"
     - "Dr Amita Puri psychologist"
   max_searches_per_query: 2
+  # Questions that already have their own service page. When AI search does not find us for `stall_weeks` weeks,
+  # these go into that page's FAQs instead of a new article.
+  service_pages:
+    "narcissistic abuse recovery therapist in India": /service/narcissistic-abuse-recovery-therapy
+    "clinical psychologist in Gurugram for narcissistic abuse": /service/narcissistic-abuse-recovery-therapy
+    "what is Subconscious Energy Healing Therapy (SEHT)": /service/subconscious-energy-healing-therapy-seht
+    "hypnotherapist in Gurgaon": /service/hypnotherapy-subconscious-mind-therapy
+
+faqs:
+  # FAQs for service pages, see seo/faqs.py. Drafts wait in data/faqs.json and data/faq-review.md.
+  # Nothing reaches the website until the clinic approves it and run_faqs.py records who did.
+  enabled: true
+  max_pages_per_day: 3
+  per_page: 4
 
 ai:
   # Models are chosen for low cost. Change here if you want higher quality.
@@ -123,11 +137,12 @@ impact:
   window_days: 28         # compare 28 days before a change went live with 28 days after settling
   min_change_pct: 10      # smaller moves count as "no change"
   min_impressions: 30     # below this, too little data to judge a page
-  stall_weeks: 4          # site trend window; AI-search questions not cited this long become article topics
+  stall_weeks: 4          # site trend window; AI-search questions that do not find us this long become topics
   max_retries: 2          # new angles tried for a title/description that did not help, before it is left or removed
-  critical_nag_days: 3    # daily Telegram reminder for critical issues open this long
+  critical_nag_days: 3    # reminder for critical issues open this long (Telegram daily, else email)
+  nag_email_every_days: 3 # how often that reminder is emailed when Telegram is not set up
   pr_wait_days: 3         # flag a bot pull request waiting this long for review
-  max_new_topics_per_week: 2   # uncited AI-search questions turned into priority article topics per week
+  max_new_topics_per_week: 2   # unanswered AI-search questions turned into priority article topics per week
 
 content:
   # One article draft a week. Priority topics from the impact check first, then Search Console demand,

@@ -7,9 +7,10 @@ import html
 
 from seo.ai import AI
 from seo.crawl import diff, run_audit, score
+from seo.faqs import draft_faqs
 from seo.generate import write_generated
-from seo.impact import issue_ages, nag_text
-from seo.notify import send_chat, send_email
+from seo.impact import issue_ages, nag_text, open_bot_prs, settings
+from seo.notify import send_chat, send_email, send_reminder
 from seo.overrides import handled_rules, run_overrides, summary_md
 from seo.store import DATA, audit_on_or_before, load_config, today, write_json, write_text
 from seo.suggest import run_suggestions
@@ -30,6 +31,9 @@ def main():
     ai = AI(cfg, enabled=not args.no_ai)
     ov = run_overrides(cfg, audit, day, ai)
     skip = handled_rules() if (cfg.get("overrides") or {}).get("enabled", True) else set()
+    if (cfg.get("faqs") or {}).get("enabled", True):
+        skip = skip | {"faq_schema_missing"}  # drafted into data/faqs.json for the clinic to approve
+    faq = draft_faqs(cfg, audit, day, ai)
     md, n_static, n_ai = run_suggestions(cfg, audit, day, ai, skip_rules=skip)
     ov_md = summary_md(ov)
     if ov_md:
@@ -45,7 +49,8 @@ def main():
     print(f"[{day}] {summary}. New: {len(d['new'])}, resolved: {len(d['resolved'])}. "
           f"Fixes written: {n_static} rule based, {n_ai} by AI. Queued for the website: "
           f"{len(ov['queued'])} titles/descriptions, {len(ov['canonicals'])} canonicals "
-          f"({len(ov['rejected'])} held back). AI spend this month: ${ai.spent()}")
+          f"({len(ov['rejected'])} held back). "
+          f"FAQ drafts for the clinic: {len(faq['drafted'])} new. AI spend this month: ${ai.spent()}")
 
     critical = [i for i in d["new"] if i["severity"] == "critical"]
     if critical:
@@ -56,13 +61,17 @@ def main():
                          f"<p>New today ({day}):</p><ul>{items}</ul>", text, f"alert-{day}"))
         print(send_chat("NEW critical SEO issue(s):\n" + text, f"alert-{day}"))
 
-    # Critical issues the bot cannot fix get a daily reminder until someone does.
+    # Critical issues and unmerged pull requests get a reminder until someone acts.
     try:
-        nag = nag_text(cfg, day, issue_ages(day, severities=("critical",)))
+        nag = nag_text(cfg, day, issue_ages(day, severities=("critical",)), open_bot_prs())
     except Exception as e:
         nag = f"Critical-issue reminder failed: {type(e).__name__}"
     if nag:
-        print(send_chat(nag, f"nag-{day}"))
+        try:
+            print(send_reminder(f"Shambhave SEO: waiting for a person ({day})", nag, day,
+                                settings(cfg)["nag_email_every_days"]))
+        except Exception as e:  # a mail problem must not stop the website fixes that run after this
+            print(f"Reminder not sent: {type(e).__name__}")
 
 
 if __name__ == "__main__":

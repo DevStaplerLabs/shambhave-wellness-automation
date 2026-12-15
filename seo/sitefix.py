@@ -224,6 +224,16 @@ def fix_host_redirects(repo, rules):
                    "follows redirects, so a redirect loop would fail it and roll back."}
 
 
+def follow_redirects(overrides, web):
+    """When the site now redirects a path (Route::redirect('/project', '/projects', 301)), its text moves with it."""
+    out = {h: dict(paths) for h, paths in overrides.items()}
+    for old, new in re.findall(r"^Route::redirect\('(/[^'{]+)', '(/[^'{]+)', 301\);", web, re.M):
+        for paths in out.values():
+            if old in paths and new not in paths:
+                paths[new] = paths.pop(old)
+    return out
+
+
 def fix_seo_overrides(repo, overrides):
     """Install the overrides helper (once) and sync resources/seo/overrides.json with data/overrides.json."""
     if not overrides:
@@ -248,6 +258,9 @@ def fix_seo_overrides(repo, overrides):
         layout.write_text(lt.replace("@yield('headtags')", HEAD_HOOK, 1), encoding="utf-8")
         changed.append("resources/views/layouts/frontMaster.blade.php")
         notes.append("frontMaster passes the page head through `seo_head()`")
+    routes = repo / "routes/web.php"
+    if routes.exists():
+        overrides = follow_redirects(overrides, routes.read_text(encoding="utf-8"))
     target = repo / OVERRIDES_PATH
     new = json.dumps(overrides, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
     old = target.read_text(encoding="utf-8") if target.exists() else ""
@@ -295,12 +308,189 @@ def fix_twitter_card(repo, rules):
             "why": "X/Twitter, Slack and some messaging apps use it; it falls back to the existing og: tags."}
 
 
-def apply_fixes(repo_dir, issues, generated_dir, overrides=None):
+# ---------- fixes in the page templates ----------
+
+# Parts of a Blade file where "@context" is already safe: Laravel does not read directives inside these.
+BLADE_SAFE = re.compile(r"@verbatim\b.*?@endverbatim\b|@php\b(?!\s*\().*?@endphp\b|<\?php.*?(?:\?>|\Z)|\{\{--.*?--\}\}", re.S)
+
+
+def escape_context(text):
+    """"@context" is also a Laravel directive, so a plain one in a template prints PHP code into the page.
+    "@@context" prints as "@context"."""
+    out, pos = [], 0
+    esc = lambda t: re.sub(r"(?<![@\w])@context\b", "@@context", t)
+    for m in BLADE_SAFE.finditer(text):
+        out += [esc(text[pos:m.start()]), m.group(0)]
+        pos = m.end()
+    return "".join(out + [esc(text[pos:])])
+
+
+def _edit(path, fn):
+    """Apply fn to a file's text without changing its line endings. Returns True when it changed."""
+    old = path.read_bytes().decode("utf-8")
+    new = fn(old)
+    if new == old:
+        return False
+    path.write_bytes(new.encode("utf-8"))
+    return True
+
+
+def _public_views(repo):
+    return [p for d in ("FrontEndPanel", "layouts") for p in sorted((repo / "resources/views" / d).rglob("*.blade.php"))]
+
+
+def fix_schema_leak(repo, rules):
+    if "schema_php_leak" not in rules:
+        return None
+    files = [p.relative_to(repo).as_posix() for p in _public_views(repo) if _edit(p, escape_context)]
+    if not files:
+        return None
+    return {"id": "schema_php_leak", "files": files, "deleted": [],
+            "title": f"Make the schema readable again ({len(files)} templates)",
+            "why": "Laravel reads `@context` in a template as its own command and prints PHP code into the schema, so "
+                   "Google and AI assistants cannot read it. `@@context` prints the right text."}
+
+
+SERVICE_ROUTE_OLD = "Route::get('/{ServiceNameURL}', [ServiceController::class, 'BindServiceDataForFrontEnd']);"
+SERVICE_ROUTE_NEW = """Route::get('/{{ServiceNameURL}}', function ($slug) {{
+    // One address per service: /aba-therapy goes to /service/aba-therapy ({mark})
+    try {{
+        $service = \\App\\Models\\ServiceModel::where('ServiceNameURL', $slug)->value('ServiceNameURL');
+    }} catch (\\Throwable $e) {{
+        $service = null;
+    }}
+    if ($service) {{
+        $query = request()->getQueryString();
+        return redirect('/service/' . rawurlencode($service) . ($query ? '?' . $query : ''), 301);
+    }}
+    return app()->make(ServiceController::class)->BindServiceDataForFrontEnd($slug);
+}});""".format(mark=MARK)
+
+
+def service_links(text):
+    """Links built as /{slug} become /service/{slug}, the address in the sitemap and the canonical tag."""
+    text = re.sub(r"""(["'])/(\{\{\s*\$\w+->ServiceNameURL\s*\}\})""", r"\1/service/\2", text)
+    return re.sub(r"url\('/' \. (\$\w+->ServiceNameURL)\)", r"url('/service/' . \1)", text)
+
+
+def fix_service_urls(repo, rules):
+    """Each service loads at two addresses, and the site links to the one that is not in the sitemap."""
+    if not rules & {"duplicate_url", "orphan_page"}:
+        return None
+    web = repo / "routes/web.php"
+    old = web.read_bytes()
+    if SERVICE_ROUTE_OLD.encode() not in old and SERVICE_ROUTE_NEW.encode() not in old.replace(b"\r\n", b"\n"):
+        return None  # the route was rewritten by hand; leave the links alone too
+    changed = []
+    if _edit(web, lambda t: t.replace(SERVICE_ROUTE_OLD, SERVICE_ROUTE_NEW.replace("\n", "\r\n" if "\r\n" in t else "\n"), 1)):
+        if not _php_ok(web):
+            web.write_bytes(old)
+            return None
+        changed.append("routes/web.php")
+    changed += [p.relative_to(repo).as_posix() for p in _public_views(repo) if _edit(p, service_links)]
+    if not changed:
+        return None
+    return {"id": "service_urls", "files": changed, "deleted": [],
+            "title": "One address per service page, with the site's own links pointing at it",
+            "why": "Every service opens at both `/aba-therapy` and `/service/aba-therapy`. The sitemap lists the second, "
+                   "but the cards and menus link to the first, so Google sees duplicates and 21 pages nothing links to. "
+                   "Links now use `/service/...` and the short address redirects (301) to it. Old links keep working."}
+
+
+def fix_preloader_alt(repo, rules):
+    if "preloader_text" not in rules:
+        return None
+    p = repo / "resources/views/layouts/frontMaster.blade.php"
+    if not p.exists() or not _edit(p, lambda t: re.sub(r'(<img\b[^>]*?\balt=")[^"]*Please wait[^"]*(")', r"\1\2", t, flags=re.I)):
+        return None
+    return {"id": "preloader_text", "files": ["resources/views/layouts/frontMaster.blade.php"], "deleted": [],
+            "title": "Stop every page starting with \"Please wait...\"",
+            "why": "The loading logo's alt text is the first text on every page, so search and AI tools read it before the "
+                   "content. The image is decoration, so an empty alt is correct."}
+
+
+FAQS_PATH = "resources/seo/faqs.json"
+FAQ_PARTIAL_PATH = "resources/views/layouts/SeoFaqs.blade.php"
+FAQ_INCLUDE = "@include('layouts.SeoFaqs')"
+FAQ_PARTIAL = r"""{{-- FAQs approved by the clinic, from resources/seo/faqs.json (StaplerLabs SEO bot). Shows nothing for other pages. --}}
+@php
+    $seoFaqs = [];
+    try {
+        $seoFaqFile = resource_path('seo/faqs.json');
+        $seoFaqAll = is_file($seoFaqFile) ? (json_decode((string) file_get_contents($seoFaqFile), true) ?: []) : [];
+        $seoFaqHost = preg_replace('/^www\./', '', strtolower((string) request()->getHost()));
+        $seoFaqs = $seoFaqAll[$seoFaqHost]['/' . trim((string) request()->path(), '/')] ?? [];
+    } catch (\Throwable $e) {
+        $seoFaqs = [];
+    }
+    $seoFaqSchema = [
+        '@' . 'context' => 'https://schema.org',
+        '@' . 'type' => 'FAQPage',
+        'mainEntity' => array_map(function ($f) {
+            return ['@' . 'type' => 'Question', 'name' => $f['q'],
+                'acceptedAnswer' => ['@' . 'type' => 'Answer', 'text' => $f['a']]];
+        }, $seoFaqs),
+    ];
+@endphp
+@if (count($seoFaqs))
+    <section class="seo-faqs" style="padding: 50px 0;">
+        <div class="container">
+            <div class="heading">
+                <h2>Frequently asked questions</h2>
+            </div>
+            <div style="max-width: 860px; margin: 24px auto 0;">
+                @foreach ($seoFaqs as $f)
+                    <details style="border-bottom: 1px solid #DCE6DE; padding: 16px 4px;" @if ($loop->first) open @endif>
+                        <summary style="cursor: pointer; font-weight: 600; color: #3C6745;">{{ $f['q'] }}</summary>
+                        <p style="margin: 10px 0 0;">{{ $f['a'] }}</p>
+                    </details>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    <script type="application/ld+json">{!! json_encode($seoFaqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endif
+"""
+
+
+def fix_faqs(repo, faqs):
+    """Show approved FAQs on service pages with matching schema. `faqs` comes from seo/faqs.py export()."""
+    page = repo / "resources/views/FrontEndPanel/ServiceDetail.blade.php"
+    target, partial = repo / FAQS_PATH, repo / FAQ_PARTIAL_PATH
+    if not page.exists() or (not faqs and not target.exists()):
+        return None
+    changed = []
+    text = page.read_bytes().decode("utf-8")
+    if FAQ_INCLUDE not in text:
+        start = text.find("@section('content')")
+        end = text.find("@endsection", start)
+        if start < 0 or end < 0:
+            return None
+        nl = "\r\n" if "\r\n" in text else "\n"
+        page.write_bytes((text[:end] + "    " + FAQ_INCLUDE + nl + text[end:]).encode("utf-8"))
+        changed.append("resources/views/FrontEndPanel/ServiceDetail.blade.php")
+    for path, new in ((partial, FAQ_PARTIAL), (target, json.dumps(faqs, indent=1, ensure_ascii=False, sort_keys=True) + "\n")):
+        if not path.exists() or path.read_bytes().decode("utf-8").replace("\r\n", "\n") != new:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(new.encode("utf-8"))
+            changed.append(path.relative_to(repo).as_posix())
+    if not changed:
+        return None
+    pages = [f"- `{h}{p}`: {len(f)} questions" for h, ps in faqs.items() for p, f in ps.items()]
+    return {"id": "service_faqs", "files": changed, "deleted": [],
+            "title": f"FAQs approved by the clinic ({len(pages)} pages)",
+            "why": "Questions and answers shown on the page, with matching FAQPage schema. Only wording the clinic has "
+                   "approved is included (data/faqs.json in the automation repo).\n\n" + "\n".join(pages)}
+
+
+def apply_fixes(repo_dir, issues, generated_dir, overrides=None, faqs=None):
     repo = Path(repo_dir)
     rules = _rules(issues)
     out = []
     for fn in (lambda: fix_static_sitemap_robots(repo, rules), lambda: fix_host_redirects(repo, rules),
                lambda: fix_htaccess_block(repo, rules), lambda: fix_twitter_card(repo, rules),
+               lambda: fix_schema_leak(repo, rules), lambda: fix_service_urls(repo, rules),
+               lambda: fix_preloader_alt(repo, rules), lambda: fix_faqs(repo, faqs or {}),
                lambda: fix_llms(repo, rules, generated_dir), lambda: fix_seo_overrides(repo, overrides)):
         try:
             r = fn()

@@ -8,16 +8,17 @@ Website code lives in a separate repo: DevStaplerLabs/shambhave-wellness-backend
 - `run_daily.py` crawl both sites, checks, fixes list (`data/suggestions/`), alert on new critical issues
 - `run_weekly.py` Search Console, PageSpeed, AI-search visibility, article draft, impact check, weekly email + Telegram
 - `seo/impact.py` weekly impact check: judges live title/description changes in Search Console, flags no-impact
-  pages for a rewrite (`<field>_retry` in `data/overrides.json`), site trend, blockers, uncited AI-search questions
-  to `data/content/priority.json`, Telegram text; daily critical-issue reminder (`nag_text`)
-- `run_sitefix.py` opens one PR at a time in the website repo with safe code fixes (`seo/sitefix.py`)
+  pages for a rewrite (`<field>_retry` in `data/overrides.json`), site trend per page, blockers, AI-search questions that
+  do not find us to service page FAQs or `data/content/priority.json`, Telegram text; reminder (`nag_text`)
+- `run_sitefix.py` keeps one PR in the website repo with safe code fixes (`seo/sitefix.py`); adds to it while it is open
+- `seo/faqs.py` + `run_faqs.py` service page FAQs: draft, clinic approval, export (`data/faqs.json`)
 - `seo/overrides.py` daily titles/descriptions/canonicals into `data/overrides.json`; shipped to the website as
   `resources/seo/overrides.json`, read by `seo_head()` in `app/helpers.php` (no database access)
 - `run_deploy.py` deploys merged website changes by FTP: backup, upload, live check, rollback (`seo/deploy.py`).
   FTP roots: `/` (clinic) and `/foundation.shambhavewellness.org`. Once main is live it merges main into the
   `foundation` branch (cPanel's foundation repo deploys from it; it differs from main only in `.cpanel.yml`)
 - `seo/` modules; `config.yaml` sites, queries, models, budget, entity facts; `data/` run history (committed by Actions)
-- `.github/workflows/` daily 06:47 IST, weekly Monday 08:11 IST, deploy every 2 hours
+- `.github/workflows/` daily 06:47 IST, weekly Monday 08:11 IST, deploy every 2 hours and after the daily run
 
 ## Commands
 - Tests: `python -m pytest -q tests/`
@@ -39,4 +40,5 @@ Website code lives in a separate repo: DevStaplerLabs/shambhave-wellness-backend
   treatment or cure claims, no "best" superlatives, no prices, nothing that identifies a patient.
 - Keep AI cost low: rule-based fixes stay in code; Claude only for copy. Monthly cap in `config.yaml`.
 - Every AI title/description passes `check_text()` in `seo/overrides.py` before it is queued. Keep those checks.
+- FAQs are health content: only entries a named person at the clinic approved may be exported. Keep that gate.
 - Items marked CONFIRM in `config.yaml` need the clinic's confirmation before generated files go live.
