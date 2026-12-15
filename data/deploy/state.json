@@ -210,7 +210,32 @@
       "uploaded": [
         "resources/views/FrontEndPanel/components/foundation-donation-drawer.blade.php"
       ]
+    },
+    {
+      "at": "2026-12-15T11:34:08+00:00",
+      "deleted": [],
+      "roots": [
+        "/",
+        "/foundation.shambhavewellness.org"
+      ],
+      "sha": "2b97af9f3f569754e25028e4fa51faae2b6a133a",
+      "skipped": [
+        "assets/img/team/12.png",
+        "assets/img/team/12.webp",
+        "database/migrations/2026_12_14_000001_remove_dr_swati_sindhu_from_team.php",
+        "public/BackEndImage/TeamImage/12.webp",
+        "public/assets/img/team/12.png",
+        "public/assets/img/team/12.webp"
+      ],
+      "uploaded": [
+        "app/Http/Controllers/TeamController.php",
+        "app/Models/TeamModel.php",
+        "resources/views/FrontEndPanel/AboutUs.wellness.blade.php",
+        "resources/views/FrontEndPanel/index.blade.php",
+        "resources/views/layouts/frontMaster.blade.php",
+        "routes/web.php"
+      ]
     }
   ],
-  "last_sha": "fb6f9e51eaab9adabf6a9c379c9829d1e55c04a6"
+  "last_sha": "2b97af9f3f569754e25028e4fa51faae2b6a133a"
 }
