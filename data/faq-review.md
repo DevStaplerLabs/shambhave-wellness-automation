@@ -1,6 +1,6 @@
 # FAQs waiting for the clinic's approval
 
-8 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
+11 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
 
 ## https://shambhavewellness.org/service/aba-therapy
 
@@ -47,6 +47,76 @@ Open points for the clinic:
 
 - [ ] Is adolescent counselling confidential? How information is shared with parents, and any limits to confidentiality, is ____.
 - [ ] Do parents take part in the counselling? Whether parents join sessions, and in what format, is ____.
+
+## https://shambhavewellness.org/service/anxiety-stress-management-therapy
+
+**What does anxiety and stress management therapy at Shambhave Wellness cover?**
+
+It covers anxiety, chronic stress, panic attacks, overthinking and emotional overwhelm. The page describes patterns such as generalized anxiety and rumination, panic attacks with physical surges, and high functioning anxiety with burnout. Sessions are with a clinical psychology practice led by Dr. Amita Puri in Gurugram.
+
+**Which approaches are used in anxiety therapy?**
+
+The therapy combines Cognitive Behavioral Therapy (CBT), Polyvagal Theory and somatic grounding. The page also mentions guided relaxation therapies. In simple terms, the work looks at anxious thought patterns and also at how the body responds to stress, so clients can learn practical strategies for calming the mind.
+
+**Can therapy help me understand my panic attacks?**
+
+Yes, panic attacks are one of the patterns this service addresses. The page describes work on acute physical episodes such as palpitations, breathlessness, dizziness and intense dread. Therapy looks at how these episodes build and what the body is doing, and teaches grounding skills. Individual outcomes differ, so a first consultation is the place to discuss your situation.
+
+**Are anxiety therapy sessions online or in person, and how long are they?**
+
+Sessions are available in person in Gurugram and online for clients in India and NRIs abroad. You can call the clinic or use the Book an appointment option to ask.
+
+Open points for the clinic:
+
+- [ ] Are anxiety therapy sessions online or in person, and how long are they? The length of each session is ____.
+- [ ] Are anxiety therapy sessions online or in person, and how long are they? The number of sessions usually needed is ____.
+
+## https://shambhavewellness.org/service/corporate-training
+
+**What topics do the corporate training programs cover?**
+
+The programs cover emotional intelligence, stress management, workplace wellbeing, communication skills and leadership development. The page also lists areas such as executive burnout, psychological safety in teams and somatic stress techniques. The training draws on psychological insights and practical strategies for organisations that want to look after their people.
+
+**Who delivers the corporate training?**
+
+The training is delivered by Dr. Amita Puri at Shambhave Wellness. The page describes her approach as bringing together neuroscience, clinical psychology and leadership dynamics. For details of her qualifications and experience with organisations, please see the About Us page or ask the clinic directly.
+
+**Is the training meant for leaders or for whole teams?**
+
+The page speaks to both. It describes work on resilience and burnout at leadership level, and on psychological safety within teams. Which format suits a particular organisation depends on its needs.
+
+**Is corporate training held on site or online, and how long does it run?**
+
+The page does not state where corporate training is held. You can use the Contact Us page or call the clinic to discuss your requirements.
+
+Open points for the clinic:
+
+- [ ] Is the training meant for leaders or for whole teams? The group sizes and levels of staff that a single program can include are ____.
+- [ ] Is corporate training held on site or online, and how long does it run? Whether it runs at your workplace, at the clinic or online is ____.
+- [ ] Is corporate training held on site or online, and how long does it run? The length of a program and the number of sessions is ____.
+
+## https://shambhavewellness.org/service/dealing-with-depression-anxiety-stress
+
+**What does therapy for depression, anxiety and stress involve?**
+
+It involves working on depression, anxiety and chronic stress together, since the page describes them as often feeding one another. The approach is led by Dr. Amita Puri and uses evidence based therapies. It addresses thought patterns, the body's stress response and sleep, rather than treating each concern in isolation.
+
+**Why are depression, anxiety and stress addressed together?**
+
+The page explains that they often form a cycle. High anxiety keeps the nervous system on alert, and over time exhaustion can lead to withdrawal and emotional numbness. Because the concerns can overlap, therapy looks at the whole pattern. A clinician can help you see how they connect in your own case.
+
+**What areas do the sessions work on?**
+
+The page lists four areas. These are interrupting automatic negative thoughts, calming the body's stress response, restoring sleep and daytime energy, and gentle behavioural activation. That last area means reconnecting with interests and activities that matter to you. The exact plan is set with the clinician after an assessment.
+
+**Can I attend online, and how long are sessions?**
+
+Sessions are available in person in Gurugram and online for clients in India and NRIs abroad. You can call the clinic or use the Book an appointment option to ask.
+
+Open points for the clinic:
+
+- [ ] Can I attend online, and how long are sessions? The length of a session is ____.
+- [ ] Can I attend online, and how long are sessions? How often sessions are held is ____.
 
 ## https://shambhavewellness.org/service/hypnotherapy-subconscious-mind-therapy
 
