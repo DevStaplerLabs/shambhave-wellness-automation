@@ -1,6 +1,6 @@
 # FAQs waiting for the clinic's approval
 
-11 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
+14 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
 
 ## https://shambhavewellness.org/service/aba-therapy
 
@@ -117,6 +117,73 @@ Open points for the clinic:
 
 - [ ] Can I attend online, and how long are sessions? The length of a session is ____.
 - [ ] Can I attend online, and how long are sessions? How often sessions are held is ____.
+
+## https://shambhavewellness.org/service/family-therapy
+
+**What is family therapy?**
+
+Family therapy is counselling in which the family is treated as an interconnected emotional system. Our family therapists facilitate neutral and emotionally safe conversations. The work looks at communication, conflict and the bonds between members, rather than placing the focus on one person alone.
+
+**Who needs to attend family therapy sessions?**
+
+Family therapy looks at the family as a system, so it usually involves more than one member. Structured dialogue is used so that every member is heard without interruption.
+
+**What happens in a family therapy session?**
+
+Sessions use structured conversations where each member is heard without interruption or defensive replies. The therapist keeps the dialogue neutral and safe. Themes can include blame placed on one person, inherited family patterns and boundaries between members.
+
+**Can family therapy be done online?**
+
+Shambhave Wellness offers sessions in person in Gurugram and online for families in India and NRIs abroad. This can help when members live in different cities or countries.
+
+Open points for the clinic:
+
+- [ ] Who needs to attend family therapy sessions? Which members should attend the first session is ____.
+- [ ] What happens in a family therapy session? The session length is ____.
+- [ ] Can family therapy be done online? Whether all members can join one session from separate locations is ____.
+
+## https://shambhavewellness.org/service/future-life-progression
+
+**What kinds of decisions can it be used for?**
+
+The page mentions crossroads in career, relationships and personal purpose. In a session, you may look at how different choices could unfold over horizons such as 5 or 10 years. It is used as a way to reflect on a decision before making it.
+
+**What happens in a Future Life Progression session?**
+
+A session uses guided hypnotherapy to visualise possible futures linked to a decision you face. It can include mapping timelines, imagining a future self who offers perspective, and noting the habits and boundaries needed in the present.
+
+**Is Future Life Progression available online?**
+
+Shambhave Wellness offers sessions in person in Gurugram and online for clients in India and NRIs, and lists Online Therapy (International) as a service.
+
+Open points for the clinic:
+
+- [ ] What happens in a Future Life Progression session? The length of a session is ____.
+- [ ] Is Future Life Progression available online? Whether this particular technique is offered online as well as in person is ____.
+
+## https://shambhavewellness.org/service/gre-gmat-evidence-based-psychological-performance-enhancement-program
+
+**What is the GRE and GMAT psychological performance program?**
+
+It is an evidence based psychological program for people preparing for the GRE or GMAT. It focuses on psychological factors that may affect exam performance, such as performance anxiety, stress, fear of failure, self doubt, concentration difficulties and emotional regulation. It sits alongside your academic preparation.
+
+**Who is this program meant for?**
+
+It is meant for candidates preparing for high stakes exams whose performance may be affected by anxiety, stress or self doubt, even when academic preparation is strong. The page does not list an age range.
+
+**What areas does the program cover?**
+
+The program covers performance anxiety and stress, fear of failure and self doubt, attention and concentration during long examinations, and emotional regulation and perfectionism. Each area is approached as a psychological factor that may interfere with how a candidate performs on the day of the test.
+
+**How many sessions does the program have, and can it be done online?**
+
+Shambhave Wellness holds sessions in person in Gurugram and online for candidates in India and NRIs.
+
+Open points for the clinic:
+
+- [ ] Who is this program meant for? The eligible age range is ____.
+- [ ] How many sessions does the program have, and can it be done online? The number of sessions and the total duration of this program are ____.
+- [ ] How many sessions does the program have, and can it be done online? Whether the full program can be completed online is also ____.
 
 ## https://shambhavewellness.org/service/hypnotherapy-subconscious-mind-therapy
 

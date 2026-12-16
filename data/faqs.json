@@ -141,6 +141,88 @@
       "source": "daily run",
       "status": "draft"
     },
+    "/service/family-therapy": {
+      "answers": [],
+      "ask_clinic": [
+        "Who needs to attend family therapy sessions? Which members should attend the first session is ____.",
+        "What happens in a family therapy session? The session length is ____.",
+        "Can family therapy be done online? Whether all members can join one session from separate locations is ____."
+      ],
+      "drafted": "2026-12-16",
+      "faqs": [
+        {
+          "a": "Family therapy is counselling in which the family is treated as an interconnected emotional system. Our family therapists facilitate neutral and emotionally safe conversations. The work looks at communication, conflict and the bonds between members, rather than placing the focus on one person alone.",
+          "q": "What is family therapy?"
+        },
+        {
+          "a": "Family therapy looks at the family as a system, so it usually involves more than one member. Structured dialogue is used so that every member is heard without interruption.",
+          "q": "Who needs to attend family therapy sessions?"
+        },
+        {
+          "a": "Sessions use structured conversations where each member is heard without interruption or defensive replies. The therapist keeps the dialogue neutral and safe. Themes can include blame placed on one person, inherited family patterns and boundaries between members.",
+          "q": "What happens in a family therapy session?"
+        },
+        {
+          "a": "Shambhave Wellness offers sessions in person in Gurugram and online for families in India and NRIs abroad. This can help when members live in different cities or countries.",
+          "q": "Can family therapy be done online?"
+        }
+      ],
+      "source": "daily run",
+      "status": "draft"
+    },
+    "/service/future-life-progression": {
+      "answers": [],
+      "ask_clinic": [
+        "What happens in a Future Life Progression session? The length of a session is ____.",
+        "Is Future Life Progression available online? Whether this particular technique is offered online as well as in person is ____."
+      ],
+      "drafted": "2026-12-16",
+      "faqs": [
+        {
+          "a": "The page mentions crossroads in career, relationships and personal purpose. In a session, you may look at how different choices could unfold over horizons such as 5 or 10 years. It is used as a way to reflect on a decision before making it.",
+          "q": "What kinds of decisions can it be used for?"
+        },
+        {
+          "a": "A session uses guided hypnotherapy to visualise possible futures linked to a decision you face. It can include mapping timelines, imagining a future self who offers perspective, and noting the habits and boundaries needed in the present.",
+          "q": "What happens in a Future Life Progression session?"
+        },
+        {
+          "a": "Shambhave Wellness offers sessions in person in Gurugram and online for clients in India and NRIs, and lists Online Therapy (International) as a service.",
+          "q": "Is Future Life Progression available online?"
+        }
+      ],
+      "source": "daily run",
+      "status": "draft"
+    },
+    "/service/gre-gmat-evidence-based-psychological-performance-enhancement-program": {
+      "answers": [],
+      "ask_clinic": [
+        "Who is this program meant for? The eligible age range is ____.",
+        "How many sessions does the program have, and can it be done online? The number of sessions and the total duration of this program are ____.",
+        "How many sessions does the program have, and can it be done online? Whether the full program can be completed online is also ____."
+      ],
+      "drafted": "2026-12-16",
+      "faqs": [
+        {
+          "a": "It is an evidence based psychological program for people preparing for the GRE or GMAT. It focuses on psychological factors that may affect exam performance, such as performance anxiety, stress, fear of failure, self doubt, concentration difficulties and emotional regulation. It sits alongside your academic preparation.",
+          "q": "What is the GRE and GMAT psychological performance program?"
+        },
+        {
+          "a": "It is meant for candidates preparing for high stakes exams whose performance may be affected by anxiety, stress or self doubt, even when academic preparation is strong. The page does not list an age range.",
+          "q": "Who is this program meant for?"
+        },
+        {
+          "a": "The program covers performance anxiety and stress, fear of failure and self doubt, attention and concentration during long examinations, and emotional regulation and perfectionism. Each area is approached as a psychological factor that may interfere with how a candidate performs on the day of the test.",
+          "q": "What areas does the program cover?"
+        },
+        {
+          "a": "Shambhave Wellness holds sessions in person in Gurugram and online for candidates in India and NRIs.",
+          "q": "How many sessions does the program have, and can it be done online?"
+        }
+      ],
+      "source": "daily run",
+      "status": "draft"
+    },
     "/service/hypnotherapy-subconscious-mind-therapy": {
       "answers": [],
       "ask_clinic": [
