@@ -1,6 +1,6 @@
 # FAQs waiting for the clinic's approval
 
-14 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
+17 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
 
 ## https://shambhavewellness.org/service/aba-therapy
 
@@ -271,6 +271,75 @@ Call +91 9315311334 or use the Book an appointment button on the website. The cl
 Open points for the clinic:
 
 - [ ] How do I book, and is online therapy available? Whether this specific service is available online, and the usual session length, are ____.
+
+## https://shambhavewellness.org/service/parenting-concerns
+
+**What does parenting support involve?**
+
+Parenting support is a set of sessions that help parents understand their children's needs and balance discipline with love. Senior clinical psychologists at Shambhave Wellness use an attachment informed approach. Parents work on regulating their own responses, setting firm and loving boundaries, and building mutual respect with their children.
+
+**Which parenting concerns can I bring to a session?**
+
+You can bring concerns such as behavioural challenges, teenage rebellion, academic pressure, sensory tantrums and screen time. The service also covers power struggles, reactive anger and social media boundaries for children and teens. Sessions look at what is happening between you and your child, and at how your own reactions play a part.
+
+**Will the sessions also look at my own reactions as a parent?**
+
+Yes, the service includes a focus on the parent's own triggers. It describes recognising how your childhood conditioning shapes reactive anger towards your children. It also covers regulating your own nervous system. The stated aim is to move from shouting and punitive cycles towards consistent, respectful boundaries.
+
+**Can I attend online, and what age of child does this cover?**
+
+Yes, Shambhave Wellness offers sessions in person in Gurugram and online, for families in India and NRIs. Please check these details with the clinic when you book.
+
+Open points for the clinic:
+
+- [ ] Can I attend online, and what age of child does this cover? The age range of children this service covers is ____.
+- [ ] Can I attend online, and what age of child does this cover? The length of each session is ____.
+
+## https://shambhavewellness.org/service/past-life-regression
+
+**What is Past Life Regression?**
+
+Past Life Regression is described by the practice as a hypnotherapeutic modality that works with transpersonal and subconscious memory states. It is led by Dr. Amita Puri at Shambhave Wellness. The practice says it is conducted in an ethically grounded, supportive setting that focuses on conscious integration, emotional release and present life clarity.
+
+**What themes are explored in these sessions?**
+
+The practice lists themes such as recurring relationship patterns, unexplained attachments, fears of heights, water, confinement or abandonment, and psychosomatic tension. It also lists retrieving earlier memory states and gaining clarity on present life purpose. These are the areas the service describes. It does not promise any particular outcome.
+
+**Who conducts the sessions and how are they paced?**
+
+Dr. Amita Puri leads Past Life Regression at Shambhave Wellness. The practice describes the setting as ethically grounded and supportive, with guided movement through memory states. You can ask Dr. Puri these questions before you book.
+
+**Is Past Life Regression available online, and how long is a session?**
+
+Shambhave Wellness offers sessions in person in Gurugram and online for India and NRIs. The clinic can confirm both when you enquire.
+
+Open points for the clinic:
+
+- [ ] Who conducts the sessions and how are they paced? How each session is paced and what consent steps are used is ____.
+- [ ] Is Past Life Regression available online, and how long is a session? Whether Past Life Regression specifically is available online is ____.
+- [ ] Is Past Life Regression available online, and how long is a session? The length of a session and the number of sessions usually planned are ____.
+
+## https://shambhavewellness.org/service/personality-profiling-personal-growth-coaching
+
+**What is personality profiling?**
+
+Personality profiling is a service that helps individuals understand their strengths, emotional patterns, decision making style and behavioural tendencies. At Shambhave Wellness it is offered together with personal development coaching. The practice says it supports career clarity, leadership development and improved relationships, alongside better self understanding.
+
+**Who might consider personality profiling and coaching?**
+
+People who want to understand how they think, decide and relate to others may consider it. The service describes uses such as career clarity, leadership development and improving relationships. It is a way to look at your own patterns more closely. It is not presented as a diagnosis or a treatment.
+
+**What does the Self Worth and Confidence program cover?**
+
+The Self Worth and Confidence program looks at a harsh inner critic, imposter syndrome and self doubt, people pleasing, and expressing boundaries assertively. The practice describes low self worth as often linked to conditioned self doubt, internalised criticism or past invalidation. Sessions work with these patterns using a supportive, self compassionate approach.
+
+**How does a session work, and can I do it online?**
+
+Shambhave Wellness offers sessions in person in Gurugram and online, for clients in India and NRIs. Please ask the clinic about these details when you book your appointment.
+
+Open points for the clinic:
+
+- [ ] How does a session work, and can I do it online? The assessment tools used, the length of each session and the number of sessions are ____.
 
 ## https://shambhavewellness.org/service/relationship-counseling
 
