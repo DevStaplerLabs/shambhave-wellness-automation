@@ -284,7 +284,23 @@
         "resources/views/layouts/frontMaster.blade.php",
         "routes/web.php"
       ]
+    },
+    {
+      "at": "2026-12-18T09:44:10+00:00",
+      "deleted": [],
+      "roots": [
+        "/",
+        "/foundation.shambhavewellness.org"
+      ],
+      "sha": "e4699221fd8fb915adc509018d37f9d2bdaa2185",
+      "skipped": [],
+      "uploaded": [
+        "assets/css/front-master.css",
+        "resources/views/FrontEndPanel/AboutUsFoundation.blade.php",
+        "resources/views/layouts/frontMaster.blade.php",
+        "routes/web.php"
+      ]
     }
   ],
-  "last_sha": "4b5296f742703bb938096b20eb0ea3ada4a93773"
+  "last_sha": "e4699221fd8fb915adc509018d37f9d2bdaa2185"
 }
