@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-18T06:36:02+00:00",
+  "run_at": "2026-12-18T08:47:18+00:00",
   "sites": [
     {
       "facts": {
@@ -9,62 +9,6 @@
         "robots_txt": "User-agent: *\nAllow: /\n\n# Admin and Internal Disallows\nDisallow: /shambave-wellness-admin/\nDisallow: /shambave-wellness-ngo-admin/\nDisallow: /foundation-admin/\nDisallow: /student/\nDisallow: /payment/\nDisallow: /api/\nDisallow: /clear_cache.php\nDisallow: /cdn-cgi/\n\nSitemap: https://shambhavewellness.org/sitemap.xml\n"
       },
       "issues": [
-        {
-          "detail": "JSON-LD block 1 contains leaked PHP template code (types: ['MedicalClinic'])",
-          "id": "wellness|schema_php_leak_0|https://shambhavewellness.org/",
-          "rule": "schema_php_leak_0",
-          "severity": "critical",
-          "site": "wellness",
-          "url": "https://shambhavewellness.org/"
-        },
-        {
-          "detail": "JSON-LD block 1 contains leaked PHP template code (types: ['AboutPage'])",
-          "id": "wellness|schema_php_leak_0|https://shambhavewellness.org/about-us",
-          "rule": "schema_php_leak_0",
-          "severity": "critical",
-          "site": "wellness",
-          "url": "https://shambhavewellness.org/about-us"
-        },
-        {
-          "detail": "JSON-LD block 1 contains leaked PHP template code (types: ['CollectionPage'])",
-          "id": "wellness|schema_php_leak_0|https://shambhavewellness.org/course",
-          "rule": "schema_php_leak_0",
-          "severity": "critical",
-          "site": "wellness",
-          "url": "https://shambhavewellness.org/course"
-        },
-        {
-          "detail": "JSON-LD block 1 contains leaked PHP template code (types: ['CollectionPage'])",
-          "id": "wellness|schema_php_leak_0|https://shambhavewellness.org/service",
-          "rule": "schema_php_leak_0",
-          "severity": "critical",
-          "site": "wellness",
-          "url": "https://shambhavewellness.org/service"
-        },
-        {
-          "detail": "JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList'])",
-          "id": "wellness|schema_php_leak_1|https://shambhavewellness.org/about-us",
-          "rule": "schema_php_leak_1",
-          "severity": "critical",
-          "site": "wellness",
-          "url": "https://shambhavewellness.org/about-us"
-        },
-        {
-          "detail": "JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList'])",
-          "id": "wellness|schema_php_leak_1|https://shambhavewellness.org/course",
-          "rule": "schema_php_leak_1",
-          "severity": "critical",
-          "site": "wellness",
-          "url": "https://shambhavewellness.org/course"
-        },
-        {
-          "detail": "JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList'])",
-          "id": "wellness|schema_php_leak_1|https://shambhavewellness.org/service",
-          "rule": "schema_php_leak_1",
-          "severity": "critical",
-          "site": "wellness",
-          "url": "https://shambhavewellness.org/service"
-        },
         {
           "detail": "Loads with 200 instead of 301 to the /service/ URL",
           "id": "wellness|duplicate_url|https://shambhavewellness.org/aba-therapy",
@@ -402,7 +346,7 @@
           "url": "https://shambhavewellness.org/service/trauma-healing-inner-child-therapy"
         },
         {
-          "detail": "HTML is 517.3 KB",
+          "detail": "HTML is 517.2 KB",
           "id": "wellness|html_heavy|https://shambhavewellness.org/",
           "rule": "html_heavy",
           "severity": "medium",
@@ -410,7 +354,7 @@
           "url": "https://shambhavewellness.org/"
         },
         {
-          "detail": "HTML is 407.7 KB",
+          "detail": "HTML is 407.4 KB",
           "id": "wellness|html_heavy|https://shambhavewellness.org/service",
           "rule": "html_heavy",
           "severity": "medium",
@@ -1464,6 +1408,22 @@
           "severity": "low",
           "site": "wellness",
           "url": "https://shambhavewellness.org/workshops"
+        },
+        {
+          "detail": "Title is 61 chars: Foundational Wellness & Healing Programs | Shambhave Wellness",
+          "id": "wellness|title_length|https://shambhavewellness.org/course/foundational-wellness-healing-programs",
+          "rule": "title_length",
+          "severity": "low",
+          "site": "wellness",
+          "url": "https://shambhavewellness.org/course/foundational-wellness-healing-programs"
+        },
+        {
+          "detail": "Title is 61 chars: Youth, Parenting & Relationship Training | Shambhave Wellness",
+          "id": "wellness|title_length|https://shambhavewellness.org/course/youth-parenting-relationship-training",
+          "rule": "title_length",
+          "severity": "low",
+          "site": "wellness",
+          "url": "https://shambhavewellness.org/course/youth-parenting-relationship-training"
         }
       ],
       "name": "Shambhave Wellness",
@@ -1475,10 +1435,10 @@
           "final_url": "https://shambhavewellness.org/",
           "first_text": "Clinical Psychologist in Gurugram | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships P",
           "h1": [
-            "Dr. Amita Puri • Best Clinical Psychologist in Gurgaon & Narcissistic Abuse Recovery Expert"
+            "Dr. Amita Puri Clinical Psychologist in Gurgaon and Online"
           ],
           "h2_count": 10,
-          "html_kb": 517.3,
+          "html_kb": 517.2,
           "img_no_alt": 0,
           "img_no_size": 84,
           "img_srcs": [
@@ -1550,8 +1510,8 @@
           ],
           "jsonld": [
             {
-              "has_context": false,
-              "php_leak": true,
+              "has_context": true,
+              "php_leak": false,
               "types": [
                 "MedicalClinic"
               ],
@@ -1585,18 +1545,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 1053,
+          "ms": 876,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Clinical Psychologist in Gurugram | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Clinical Psychologist in Gurugram | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book GLOBAL CLINICAL AUTHORITY • 24+ NATIONS GLOBAL AUTHORITY • 24+ NATIONS MASTER HEALER Dr. Amita Puri • Best Clinical Psychologist in Gurgaon & Narcissistic Abuse Recovery Expert Internationally Acclaimed Clinical Psychologist, Gold Medalist & Master Healer in Various Modalities Specializing in: Narcissistic Abuse Recovery 30+ Years Clinical Mastery 5 Lakh+ Lives Restored 21 Integrative Modalities Global Clinical Reach Trusted across 24+ countries worldwide Narcissistic Abuse Recovery Specialist Trauma bonds & relational recovery Somatic Trauma Resolution Subconscious cellular blockages healing Proprietary Modalities Creator of SEHT, PAT, and BET therapies Celebrated Author Acclaimed published books on healing Couple Counselling Expert Intimacy, trust & conflict resolution CONSULT WITH DR. AMITA PURI A Healthier You, A Brighter Tomorrow ✦ INDIA’S LEADING ✦ Couple Counselling Specialist 30+ Years Clinical Mastery ROOT CAUSE RECOVERY • FLAGSHIP CLINICAL INITIATIVE ROOT CAUSE RECOVERY • CLINICAL INITIATIVE 1:1 DIAGNOSTIC YOU’VE TRIED THERAPY • SELF-HELP • TALK THERAPY If nothing has fully worked, It’s not because you’re broken — it’s because Nobody Has Healed The Root. A focused 1:1 clinical diagnostic session with Dr. Amita Puri to uncover and rewire the s",
+          "text_sample": "Clinical Psychologist in Gurugram | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book GLOBAL CLINICAL AUTHORITY • 24+ NATIONS GLOBAL AUTHORITY • 24+ NATIONS MASTER HEALER Dr. Amita Puri Clinical Psychologist in Gurgaon and Online Internationally Acclaimed Clinical Psychologist, Gold Medalist & Master Healer in Various Modalities Specializing in: Narcissistic Abuse Recovery 30+ Years Clinical Mastery 5 Lakh+ Lives Restored 21 Integrative Modalities Global Clinical Reach Trusted across 24+ countries worldwide Narcissistic Abuse Recovery Specialist Trauma bonds & relational recovery Somatic Trauma Resolution Subconscious cellular blockages healing Proprietary Modalities Creator of SEHT, PAT, and BET therapies Celebrated Author Acclaimed published books on healing Couple Counselling Expert Intimacy, trust & conflict resolution CONSULT WITH DR. AMITA PURI A Healthier You, A Brighter Tomorrow ✦ INDIA’S LEADING ✦ Couple Counselling Specialist 30+ Years Clinical Mastery ROOT CAUSE RECOVERY • FLAGSHIP CLINICAL INITIATIVE ROOT CAUSE RECOVERY • CLINICAL INITIATIVE 1:1 DIAGNOSTIC YOU’VE TRIED THERAPY • SELF-HELP • TALK THERAPY If nothing has fully worked, It’s not because you’re broken — it’s because Nobody Has Healed The Root. A focused 1:1 clinical diagnostic session with Dr. Amita Puri to uncover and rewire the subconscious trauma blueprint gove",
           "title": "Clinical Psychologist in Gurugram | Shambhave Wellness",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/",
-          "words": 2451,
+          "words": 2446,
           "x_robots": ""
         },
         {
@@ -1605,10 +1565,10 @@
           "final_url": "https://shambhavewellness.org/about-us",
           "first_text": "About Dr. Amita Puri, Therapist | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Pub",
           "h1": [
-            "About Us"
+            "About Dr. Amita Puri and Shambhave Wellness"
           ],
           "h2_count": 6,
-          "html_kb": 236.3,
+          "html_kb": 236.1,
           "img_no_alt": 0,
           "img_no_size": 76,
           "img_srcs": [
@@ -1680,16 +1640,16 @@
           ],
           "jsonld": [
             {
-              "has_context": false,
-              "php_leak": true,
+              "has_context": true,
+              "php_leak": false,
               "types": [
                 "AboutPage"
               ],
               "valid_json": true
             },
             {
-              "has_context": false,
-              "php_leak": true,
+              "has_context": true,
+              "php_leak": false,
               "types": [
                 "BreadcrumbList"
               ],
@@ -1723,18 +1683,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 498,
+          "ms": 467,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "About Dr. Amita Puri, Therapist | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "About Dr. Amita Puri, Therapist | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book About Us Shambhave Wellness – Integrating Clinical Psychology and Subconscious Healing for Lasting Emotional\n                    Freedom. our story Founder: Dr. Amita Puri Shambhave Wellness was founded to bring deeper awareness, compassionate care,\n                            and transformative healing to mental health and emotional wellbeing. Led by Dr. Amita\n                                Puri —internationally recognized Clinical Psychologist, Psychotherapist, and\n                            Hypnotherapist with over 30 years of experience, the platform integrates clinical psychology\n                            with innovative approaches such as Subconscious Energy Healing Therapy (SEHT) , Psycho-Astro Therapy (PAT) , and Boundary Enhancement Therapy\n                                (BET) . With a special focus on narcissistic abuse recovery , anxiety , trauma , and relationship challenges , Shambhave Wellness helps\n                            individuals build emotional boundaries, resilience, and lasting inner transformation. Read More Shambhave Wellness Shambhave Wellness is a holistic mental health and emotional wellbeing platform dedicated to helping\n                    individuals understand, restore, and sustain balance, clarity, and inner stren",
+          "text_sample": "About Dr. Amita Puri, Therapist | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book About Dr. Amita Puri and Shambhave Wellness Shambhave Wellness – Integrating Clinical Psychology and Subconscious Healing for Lasting Emotional\n                    Freedom. our story Founder: Dr. Amita Puri Shambhave Wellness was founded to bring deeper awareness, compassionate care,\n                            and transformative healing to mental health and emotional wellbeing. Led by Dr. Amita\n                                Puri —internationally recognized Clinical Psychologist, Psychotherapist, and\n                            Hypnotherapist with over 30 years of experience, the platform integrates clinical psychology\n                            with innovative approaches such as Subconscious Energy Healing Therapy (SEHT) , Psycho-Astro Therapy (PAT) , and Boundary Enhancement Therapy\n                                (BET) . With a special focus on narcissistic abuse recovery , anxiety , trauma , and relationship challenges , Shambhave Wellness helps\n                            individuals build emotional boundaries, resilience, and lasting inner transformation. Read More Shambhave Wellness Shambhave Wellness is a holistic mental health and emotional wellbeing platform dedicated to helping\n                    individuals understand, restore, and sustai",
           "title": "About Dr. Amita Puri, Therapist | Shambhave Wellness",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/about-us",
-          "words": 1278,
+          "words": 1283,
           "x_robots": ""
         },
         {
@@ -1743,16 +1703,16 @@
           "final_url": "https://shambhavewellness.org/service",
           "first_text": "Mental Health Services Gurgaon | Online Counselling India +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internship",
           "h1": [
-            "Our Services"
+            "Therapy and Counselling Services in Gurgaon and Online"
           ],
           "h2_count": 3,
-          "html_kb": 407.7,
+          "html_kb": 407.4,
           "img_no_alt": 0,
           "img_no_size": 55,
           "img_srcs": [
             "https://shambhavewellness.org/assets/img/logo.svg",
             "https://shambhavewellness.org/assets/img/logo.svg",
-            "https://shambhavewellness.org/assets/img/banner/service-listing-banner.webp?v=1797575501",
+            "https://shambhavewellness.org/assets/img/banner/service-listing-banner.webp?v=1797583377",
             "https://shambhavewellness.org/BackEndImage/ServiceImage/marriage-counseling.jpg",
             "https://shambhavewellness.org/BackEndImage/ServiceImage/past-life-regression.jpg",
             "https://shambhavewellness.org/BackEndImage/ServiceImage/corporate-training.jpg",
@@ -1832,16 +1792,16 @@
           ],
           "jsonld": [
             {
-              "has_context": false,
-              "php_leak": true,
+              "has_context": true,
+              "php_leak": false,
               "types": [
                 "CollectionPage"
               ],
               "valid_json": true
             },
             {
-              "has_context": false,
-              "php_leak": true,
+              "has_context": true,
+              "php_leak": false,
               "types": [
                 "BreadcrumbList"
               ],
@@ -1875,18 +1835,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 810,
+          "ms": 672,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Mental Health Services Gurgaon | Online Counselling India",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Mental Health Services Gurgaon | Online Counselling India +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Our Services Empowering lives through integrative clinical psychology, trauma recovery, and subsidized community care. 21 Therapeutic Modalities 100% Confidential Sanctuary Dignified Subsidized Community Care Mind•Body Integrative Science & Soul ✦ Featured Programs Showcase Transformative Therapeutic Modalities Slide through our specialized healing pathways designed for individuals, couples, and underserved communities. All Modalities 21 Clinical Psychology Trauma & Recovery Community & Subsidized Holistic & Retreats ✦ Trauma & Relationships 1-on-1 Consultation Marriage Counseling ₹4,000 / session Couples &amp; Relational Psychotherapy Every intimate relationship encounters friction, but when communication dissolves into crit... Book Session Details Quick View ✦ Clinical Psychology 1-on-1 Consultation Past Life Regression ₹4,000 / session Transpersonal &amp; Subconscious Modality Past Life Regression (PLR) is an advanced hypnotherapeutic modality accessing soul-level... Book Session Details Quick View ✦ Clinical Psychology 1-on-1 Consultation Corporate Training ₹4,000 / session Executive Resilience &amp; Organizational Wellness High-velocity corporate environments often generate chronic autonomic dysregula... Book Session Details Quick View ✦ Clinic",
+          "text_sample": "Mental Health Services Gurgaon | Online Counselling India +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Therapy and Counselling Services in Gurgaon and Online Empowering lives through integrative clinical psychology, trauma recovery, and subsidized community care. 21 Therapeutic Modalities 100% Confidential Sanctuary Dignified Subsidized Community Care Mind•Body Integrative Science & Soul ✦ Featured Programs Showcase Transformative Therapeutic Modalities Slide through our specialized healing pathways designed for individuals, couples, and underserved communities. All Modalities 21 Clinical Psychology Trauma & Recovery Community & Subsidized Holistic & Retreats ✦ Trauma & Relationships 1-on-1 Consultation Marriage Counseling ₹4,000 / session Couples &amp; Relational Psychotherapy Every intimate relationship encounters friction, but when communication dissolves into crit... Book Session Details Quick View ✦ Clinical Psychology 1-on-1 Consultation Past Life Regression ₹4,000 / session Transpersonal &amp; Subconscious Modality Past Life Regression (PLR) is an advanced hypnotherapeutic modality accessing soul-level... Book Session Details Quick View ✦ Clinical Psychology 1-on-1 Consultation Corporate Training ₹4,000 / session Executive Resilience &amp; Organizational Wellness High-velocity corporate environments often generate chronic autonomic dysregula..",
           "title": "Mental Health Services Gurgaon | Online Counselling India",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/service",
-          "words": 2259,
+          "words": 2265,
           "x_robots": ""
         },
         {
@@ -1895,10 +1855,10 @@
           "final_url": "https://shambhavewellness.org/course",
           "first_text": "Psychology, Healing & Therapy Certification Courses +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publ",
           "h1": [
-            "Courses"
+            "Psychology and Healing Certification Courses"
           ],
           "h2_count": 0,
-          "html_kb": 168.4,
+          "html_kb": 168.2,
           "img_no_alt": 0,
           "img_no_size": 26,
           "img_srcs": [
@@ -1977,16 +1937,16 @@
           ],
           "jsonld": [
             {
-              "has_context": false,
-              "php_leak": true,
+              "has_context": true,
+              "php_leak": false,
               "types": [
                 "CollectionPage"
               ],
               "valid_json": true
             },
             {
-              "has_context": false,
-              "php_leak": true,
+              "has_context": true,
+              "php_leak": false,
               "types": [
                 "BreadcrumbList"
               ],
@@ -2020,18 +1980,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 483,
+          "ms": 432,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Psychology, Healing & Therapy Certification Courses",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Psychology, Healing & Therapy Certification Courses +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Courses Guided programs designed to support emotional balance, self-awareness, and inner growth. Boundary Enhancement Therapy View Details Enroll Now Astrology, Numerology & PsychoSpiritual Studies View Details Enroll Now Narcissism in Clinical Practice View Details Enroll Now Youth, Parenting & Relationship Training View Details Enroll Now Integrative Somatic Trauma Therapy View Details Enroll Now Foundational Wellness & Healing Programs View Details Enroll Now Psychodiagnosis: The Masterclass in Clinical Assessment View Details Enroll Now Dark Psychology & Behavioral Manipulation View Details Enroll Now Personality Disorders: Advanced Clinical Study View Details Enroll Now Clinical Hypnotherapy Certification View Details Enroll Now Regression Therapy (Inner Child & Past Life) View Details Enroll Now SEHT – Subconscious Energy Healing Therapy View Details Enroll Now Advanced Energy Healing & Chakra Science View Details Enroll Now Psycho-Astro Therapy (PAT) Certification View Details Enroll Now Clinical Care Desk • Quick Response Prefer Consultation via WhatsApp? Have questions about Dr. Amita Puri's methodologies or want direct coordination before booking? Message our clinical care coordinator directly on WhatsApp. Chat on WhatsApp 100% Confidential • Ty",
+          "text_sample": "Psychology, Healing & Therapy Certification Courses +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Psychology and Healing Certification Courses Guided programs designed to support emotional balance, self-awareness, and inner growth. Boundary Enhancement Therapy View Details Enroll Now Astrology, Numerology & PsychoSpiritual Studies View Details Enroll Now Narcissism in Clinical Practice View Details Enroll Now Youth, Parenting & Relationship Training View Details Enroll Now Integrative Somatic Trauma Therapy View Details Enroll Now Foundational Wellness & Healing Programs View Details Enroll Now Psychodiagnosis: The Masterclass in Clinical Assessment View Details Enroll Now Dark Psychology & Behavioral Manipulation View Details Enroll Now Personality Disorders: Advanced Clinical Study View Details Enroll Now Clinical Hypnotherapy Certification View Details Enroll Now Regression Therapy (Inner Child & Past Life) View Details Enroll Now SEHT – Subconscious Energy Healing Therapy View Details Enroll Now Advanced Energy Healing & Chakra Science View Details Enroll Now Psycho-Astro Therapy (PAT) Certification View Details Enroll Now Clinical Care Desk • Quick Response Prefer Consultation via WhatsApp? Have questions about Dr. Amita Puri's methodologies or want direct coordination before booking? Message our clinical care coordinator directly on WhatsApp. Ch",
           "title": "Psychology, Healing & Therapy Certification Courses",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/course",
-          "words": 656,
+          "words": 660,
           "x_robots": ""
         },
         {
@@ -2040,10 +2000,10 @@
           "final_url": "https://shambhavewellness.org/blogs",
           "first_text": "Shambhave Wellness Blogs | Mental Health & Healing Insights +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internsh",
           "h1": [
-            "Blogs"
+            "Mental Health and Wellbeing Blog"
           ],
           "h2_count": 0,
-          "html_kb": 150.6,
+          "html_kb": 152.1,
           "img_no_alt": 0,
           "img_no_size": 15,
           "img_srcs": [
@@ -2089,6 +2049,14 @@
               "has_context": true,
               "php_leak": false,
               "types": [
+                "Blog"
+              ],
+              "valid_json": true
+            },
+            {
+              "has_context": true,
+              "php_leak": false,
+              "types": [
                 "WebSite"
               ],
               "valid_json": true
@@ -2113,18 +2081,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 762,
+          "ms": 663,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Shambhave Wellness Blogs | Mental Health & Healing Insights",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Shambhave Wellness Blogs | Mental Health & Healing Insights +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Blogs Insights, knowledge, and inspiration to support your journey towards holistic well-being. 28 Jan 2026 Why Mental Health and Emotional Wellbeing Matter More Than Ever 28 Jan 2026 Understanding the Mind-Body Connection: The Foundation of Holistic Healing 28 Jan 2026 Narcissistic Abuse Recovery: Healing from Emotional Manipulation and Reclaiming Your Life Clinical Care Desk • Quick Response Prefer Consultation via WhatsApp? Have questions about Dr. Amita Puri's methodologies or want direct coordination before booking? Message our clinical care coordinator directly on WhatsApp. Chat on WhatsApp 100% Confidential • Typically replies in mins Book an appointment About Us Online Therapy (International) Services Internships Membership Publications Courses Offered Workshops FAQs Blogs Client Login Contact Us © Shambhave Wellness, All rights reserved. Privacy Policy Terms of Use Book an Appointment Home About us Online Therapy (International) Services Internship Publications Courses Offered Workshops Blogs Membership Contact Us My Account +91 9315311334 Book Consultation Free Enquiry Clinical Direction Dr. Amita Puri, PhD Internationally Acclaimed Clinical Psychologist Book Your Consultation Begin your healing journey. Reserve your private 1-on-1 consu",
+          "text_sample": "Shambhave Wellness Blogs | Mental Health & Healing Insights +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Mental Health and Wellbeing Blog Insights, knowledge, and inspiration to support your journey towards holistic well-being. 28 Jan 2026 Why Mental Health and Emotional Wellbeing Matter More Than Ever 28 Jan 2026 Understanding the Mind-Body Connection: The Foundation of Holistic Healing 28 Jan 2026 Narcissistic Abuse Recovery: Healing from Emotional Manipulation and Reclaiming Your Life Clinical Care Desk • Quick Response Prefer Consultation via WhatsApp? Have questions about Dr. Amita Puri's methodologies or want direct coordination before booking? Message our clinical care coordinator directly on WhatsApp. Chat on WhatsApp 100% Confidential • Typically replies in mins Book an appointment About Us Online Therapy (International) Services Internships Membership Publications Courses Offered Workshops FAQs Blogs Client Login Contact Us © Shambhave Wellness, All rights reserved. Privacy Policy Terms of Use Book an Appointment Home About us Online Therapy (International) Services Internship Publications Courses Offered Workshops Blogs Membership Contact Us My Account +91 9315311334 Book Consultation Free Enquiry Clinical Direction Dr. Amita Puri, PhD Internationally Acclaimed Clinical Psychologist Book Your Consultation Begin your healing journey. Reserv",
           "title": "Shambhave Wellness Blogs | Mental Health & Healing Insights",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/blogs",
-          "words": 574,
+          "words": 578,
           "x_robots": ""
         },
         {
@@ -2230,7 +2198,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 775,
+          "ms": 651,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Online Therapy for NRIs | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -2250,10 +2218,10 @@
           "final_url": "https://shambhavewellness.org/workshops",
           "first_text": "Wellness Workshops & Professional Training Programs +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publ",
           "h1": [
-            "Workshops"
+            "Mental Health and Wellbeing Workshops"
           ],
           "h2_count": 3,
-          "html_kb": 240.6,
+          "html_kb": 240.7,
           "img_no_alt": 0,
           "img_no_size": 79,
           "img_srcs": [
@@ -2376,18 +2344,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 765,
+          "ms": 685,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Wellness Workshops & Professional Training Programs",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Wellness Workshops & Professional Training Programs +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Workshops Through our collaboration we bring you a unique blend of psychological expertise, spiritual wisdom, and\n                    energy healing practices. Shambhave Wellness\n                    Services Clinical Psychology & Psychotherapy Clinical Hypnotherapy Regression Therapy (Past Life & Future Life Progression) Subconscious Energy Healing Therapy (SEHT) Sound Healing Therapy Psycho Astro Therapy (PAT) Inner Child Healing & Play Therapy Premarital & Relationship Therapy Relationship & Marriage Counselling Family & Adolescent Counselling Depression, Anxiety & Trauma Care Parenting Guidance Services Marriage Counseling Marriage counselling at Shambhave Wellness helps couples resolve relationship conflicts, improve communication, and rebuild emotional trust. Using professional psychotherapy, personality profiling, and compatibility assessment, we guide couples to overcome misunderstandings, manage stress, and create healthier, stable, and fulfilling marital relationships. Past Life Regression We help individuals discover their unique personality traits, strengths, and growth areas, offering deep insights that support self awareness, decision making, and personal development Corporate Training Shambhave Wellness offers corporate training programs foc",
+          "text_sample": "Wellness Workshops & Professional Training Programs +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Mental Health and Wellbeing Workshops Through our collaboration we bring you a unique blend of psychological expertise, spiritual wisdom, and\n                    energy healing practices. Shambhave Wellness\n                    Services Clinical Psychology & Psychotherapy Clinical Hypnotherapy Regression Therapy (Past Life & Future Life Progression) Subconscious Energy Healing Therapy (SEHT) Sound Healing Therapy Psycho Astro Therapy (PAT) Inner Child Healing & Play Therapy Premarital & Relationship Therapy Relationship & Marriage Counselling Family & Adolescent Counselling Depression, Anxiety & Trauma Care Parenting Guidance Services Marriage Counseling Marriage counselling at Shambhave Wellness helps couples resolve relationship conflicts, improve communication, and rebuild emotional trust. Using professional psychotherapy, personality profiling, and compatibility assessment, we guide couples to overcome misunderstandings, manage stress, and create healthier, stable, and fulfilling marital relationships. Past Life Regression We help individuals discover their unique personality traits, strengths, and growth areas, offering deep insights that support self awareness, decision making, and personal development Corporate Training Shambhave Wellness offers cor",
           "title": "Wellness Workshops & Professional Training Programs",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/workshops",
-          "words": 1461,
+          "words": 1465,
           "x_robots": ""
         },
         {
@@ -2396,10 +2364,10 @@
           "final_url": "https://shambhavewellness.org/publications",
           "first_text": "Publications, Research & Insights by Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships ",
           "h1": [
-            "Publications"
+            "Research and Publications"
           ],
           "h2_count": 2,
-          "html_kb": 171.2,
+          "html_kb": 173.6,
           "img_no_alt": 0,
           "img_no_size": 18,
           "img_srcs": [
@@ -2445,6 +2413,14 @@
               "has_context": true,
               "php_leak": false,
               "types": [
+                "CollectionPage"
+              ],
+              "valid_json": true
+            },
+            {
+              "has_context": true,
+              "php_leak": false,
+              "types": [
                 "WebSite"
               ],
               "valid_json": true
@@ -2469,18 +2445,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 761,
+          "ms": 665,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Publications, Research & Insights by Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Publications, Research & Insights by Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Publications Pioneer International Publications exploring psychotherapy, trauma recovery, and holistic mental\n                wellbeing. International Bestsellers The Power of Three Psychotherapy, Hypnotherapy, and Subconscious Energy Healing Therapy (SEHT) for Sure Success Buy Now Narcissism Navigated- Harnessing AI for Personal Growth Buy Now Stars, Psyche and AI: Exploring Psycho-Astrotherapy Buy Now Inner Child Healing- A Path To Wholeness Buy Now Soul Surgery-Subconscious Energy Healing Therapy with Past Life Regression Buy Now Boundaries Enhancement Therapy Toolkit Buy Now Paper Research and Publication Advancing Integrative Mental Health Through Evidence, Innovation & Insight At Shambhave Wellness Clinic, research is not an adjunct — it is the foundation of ethical,\n                    effective, and future-ready mental health care. Our Research & Publications division is dedicated to\n                    advancing psychological science, integrative healing, AI-assisted assessment, and holistic\n                    therapeutic models, grounded in clinical experience and peer-reviewed scholarship. Our work bridges classical psychology, contemporary psychiatry, subconscious and energy-based\n                    therapies, and emerging technologies s",
+          "text_sample": "Publications, Research & Insights by Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Research and Publications Pioneer International Publications exploring psychotherapy, trauma recovery, and holistic mental\n                wellbeing. International Bestsellers The Power of Three Psychotherapy, Hypnotherapy, and Subconscious Energy Healing Therapy (SEHT) for Sure Success Buy Now Narcissism Navigated- Harnessing AI for Personal Growth Buy Now Stars, Psyche and AI: Exploring Psycho-Astrotherapy Buy Now Inner Child Healing- A Path To Wholeness Buy Now Soul Surgery-Subconscious Energy Healing Therapy with Past Life Regression Buy Now Boundaries Enhancement Therapy Toolkit Buy Now Paper Research and Publication Advancing Integrative Mental Health Through Evidence, Innovation & Insight At Shambhave Wellness Clinic, research is not an adjunct — it is the foundation of ethical,\n                    effective, and future-ready mental health care. Our Research & Publications division is dedicated to\n                    advancing psychological science, integrative healing, AI-assisted assessment, and holistic\n                    therapeutic models, grounded in clinical experience and peer-reviewed scholarship. Our work bridges classical psychology, contemporary psychiatry, subconscious and energy-based\n                    therapies, and emerging t",
           "title": "Publications, Research & Insights by Shambhave Wellness",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/publications",
-          "words": 2167,
+          "words": 2169,
           "x_robots": ""
         },
         {
@@ -2563,7 +2539,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 755,
+          "ms": 657,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Podcasts & Healing Conversations | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -2669,7 +2645,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 748,
+          "ms": 645,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Internship Programs for Psychology & Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -2689,10 +2665,10 @@
           "final_url": "https://shambhavewellness.org/contact-us",
           "first_text": "Contact Shambhave Wellness | Book a Consultation +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publica",
           "h1": [
-            "Contact Us"
+            "Contact Shambhave Wellness, Gurgaon"
           ],
           "h2_count": 1,
-          "html_kb": 158.4,
+          "html_kb": 158.5,
           "img_no_alt": 0,
           "img_no_size": 17,
           "img_srcs": [
@@ -2761,18 +2737,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 464,
+          "ms": 420,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Contact Shambhave Wellness | Book a Consultation",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Contact Shambhave Wellness | Book a Consultation +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Contact Us Connect with us in a safe, supportive space designed for healing and clarity. Email Shambhavewellness@gmail.com Address Orchid Petals, Sector 49, Gurugram, Haryana 122018, India Get Direction Phone No. +91 9315311334 Whatsapp Our Approach to Healing At Shambhave Wellness, we believe that true healing happens when we understand the root causes of\n                        emotional pain, subconscious patterns, and relationship dynamics that influence our thoughts,\n                        behaviours, and life experiences. Our therapeutic philosophy integrates clinical psychology with deeper subconscious and holistic\n                        healing approaches, allowing individuals to move beyond symptom management and experience lasting\n                        emotional transformation. Under the leadership of Dr. Amita Puri – internationally recognized Clinical\n                        Psychologist, pioneering Psychotherapist, and Clinical Hypnotherapist, Shambhave Wellness follows an\n                        integrative model that focuses on understanding, healing, and empowering the individual. Understanding the Mind and Subconscious Patterns Human behaviour is shaped not only by conscious thoughts but also by subconscious beliefs, emotional\n          ",
+          "text_sample": "Contact Shambhave Wellness | Book a Consultation +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Contact Shambhave Wellness, Gurgaon Connect with us in a safe, supportive space designed for healing and clarity. Email Shambhavewellness@gmail.com Address Orchid Petals, Sector 49, Gurugram, Haryana 122018, India Get Direction Phone No. +91 9315311334 Whatsapp Our Approach to Healing At Shambhave Wellness, we believe that true healing happens when we understand the root causes of\n                        emotional pain, subconscious patterns, and relationship dynamics that influence our thoughts,\n                        behaviours, and life experiences. Our therapeutic philosophy integrates clinical psychology with deeper subconscious and holistic\n                        healing approaches, allowing individuals to move beyond symptom management and experience lasting\n                        emotional transformation. Under the leadership of Dr. Amita Puri – internationally recognized Clinical\n                        Psychologist, pioneering Psychotherapist, and Clinical Hypnotherapist, Shambhave Wellness follows an\n                        integrative model that focuses on understanding, healing, and empowering the individual. Understanding the Mind and Subconscious Patterns Human behaviour is shaped not only by conscious thoughts but also by subconscious beli",
           "title": "Contact Shambhave Wellness | Book a Consultation",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/contact-us",
-          "words": 910,
+          "words": 912,
           "x_robots": ""
         },
         {
@@ -2856,7 +2832,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 725,
+          "ms": 650,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "FAQs | Therapy & Counseling by Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -2942,7 +2918,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 743,
+          "ms": 676,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Terms & Conditions | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -3028,7 +3004,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 740,
+          "ms": 643,
           "og_image": "https://shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Privacy Policy | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -3149,7 +3125,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 746,
+          "ms": 667,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/marriage-counseling-banner.jpg",
           "og_title": "Marriage Counselling Gurgaon | Online Marriage Therapy",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -3270,7 +3246,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 750,
+          "ms": 659,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/past-life-regression-banner.jpg",
           "og_title": "Past Life Regression Therapy for Emotional Healing",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -3391,7 +3367,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 779,
+          "ms": 662,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/corporate-training-banner.jpg",
           "og_title": "Corporate Training Programs for Workplace Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -3512,7 +3488,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 741,
+          "ms": 657,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/future-life-progression-banner.jpg",
           "og_title": "Future Life Progression Therapy & Personal Growth",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -3633,7 +3609,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 743,
+          "ms": 651,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/anxiety-stress-management-therapy-banner.jpg",
           "og_title": "Anxiety Counselling Gurgaon | Stress Management Therapy",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -3754,7 +3730,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 742,
+          "ms": 646,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/narcissistic-abuse-recovery-therapy-banner.jpg",
           "og_title": "Narcissistic Abuse Recovery Therapy | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -3875,7 +3851,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 763,
+          "ms": 677,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/subconscious-energy-healing-therapy-seht-banner.jpg",
           "og_title": "SEHT Therapy | Subconscious Energy Healing Therapy",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -3996,7 +3972,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 764,
+          "ms": 685,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/hypnotherapy-subconscious-mind-therapy-banner.jpg",
           "og_title": "Clinical Hypnotherapy Gurgaon | Hypnotherapist India",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -4117,7 +4093,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 800,
+          "ms": 670,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/relationship-marriage-counselling-banner.jpg",
           "og_title": "Relationship & Marriage Counselling | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -4238,7 +4214,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 743,
+          "ms": 670,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/personality-profiling-personal-growth-coaching-banner.jpg",
           "og_title": "Personality Assessment India | Growth Coaching Program",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -4359,7 +4335,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 737,
+          "ms": 647,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/trauma-healing-inner-child-therapy-banner.jpg",
           "og_title": "Trauma Recovery Therapy | Relationship Trauma Therapist",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -4480,7 +4456,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 747,
+          "ms": 652,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/psycho-astro-therapy-pat-banner.jpg",
           "og_title": "Psycho Astro Therapy (PAT) for Life Clarity",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -4601,7 +4577,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 747,
+          "ms": 659,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/inner-child-healing-banner.jpg",
           "og_title": "Inner Child Healing Therapy for Emotional Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -4722,7 +4698,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 755,
+          "ms": 422,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/aba-therapy-banner.jpg",
           "og_title": "ABA Therapy for Behavioral Development & Support",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -4843,7 +4819,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 749,
+          "ms": 660,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/sound-healing-therapy-banner.jpg",
           "og_title": "Sound Healing Therapy for Mind & Body Balance",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -4964,7 +4940,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 746,
+          "ms": 664,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/relationship-counseling-banner.jpg",
           "og_title": "Relationship Counselling Gurgaon | Couples Therapy Online",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -5085,7 +5061,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 747,
+          "ms": 664,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/parenting-concerns-banner.jpg",
           "og_title": "Child Psychologist Gurgaon | Parenting Support Services",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -5206,7 +5182,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 743,
+          "ms": 671,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/dealing-with-depression-anxiety-stress-banner.jpg",
           "og_title": "Depression Counselling Gurgaon | Online Therapy Support",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -5327,7 +5303,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 745,
+          "ms": 666,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/adolescent-issues-banner.jpg",
           "og_title": "Teen & Adolescent Counselling | Child Psychologist Gurgaon",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -5448,7 +5424,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 733,
+          "ms": 676,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/family-therapy-banner.jpg",
           "og_title": "Family Therapy Gurgaon | Family Counselling Services",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -5571,7 +5547,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 751,
+          "ms": 662,
           "og_image": "https://shambhavewellness.org/BackEndImage/ServiceImage/gmat-banner.jpg",
           "og_title": "GRE & GMAT Psychological Performance Enhancement Program",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -5698,7 +5674,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 761,
+          "ms": 648,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/astrology-numerology-psychospiritual-studies-banner.png",
           "og_title": "Astrology and Numerology Studies | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -5716,7 +5692,7 @@
           "canonical": "https://shambhavewellness.org/course/youth-parenting-relationship-training",
           "description": "A specialized program providing evidence-based frameworks to navigate the complexities of modern child-rearing, screen addiction, and adolescent psychology.",
           "final_url": "https://shambhavewellness.org/course/youth-parenting-relationship-training",
-          "first_text": "Youth, Parenting & Relationship Training | Shambave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Interns",
+          "first_text": "Youth, Parenting & Relationship Training | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Intern",
           "h1": [
             "Youth, Parenting & Relationship Training"
           ],
@@ -5825,15 +5801,15 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 769,
+          "ms": 654,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/youth-parenting-relationship-training-banner.png",
-          "og_title": "Youth, Parenting & Relationship Training | Shambave Wellness",
+          "og_title": "Youth, Parenting & Relationship Training | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Youth, Parenting & Relationship Training | Shambave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Youth, Parenting & Relationship Training A specialized program providing evidence-based frameworks to navigate the complexities of modern child-rearing, screen addiction, and adolescent psychology. 6-Month Professional Course Online + Offline Specialized Certification • Family Dynamics Youth Parenting & Relationship Training Youth Parenting & Relationship Training is a 6-month specialized program aimed at counselors, educators, and family therapists. It provides evidence-based frameworks to navigate the complexities of modern child-rearing and adolescent psychology. Equip yourself to guide parents through behavioral issues, screen addiction, teenage rebellion, and family restructuring. Learn to foster secure attachments, emotional intelligence, and resilient family systems in an increasingly chaotic world. Programme At A Glance Duration 6 Months Format Hybrid Curriculum 12 Modules Immersion 60+ Hours Methodology Family Systems Credential Parenting Coach The 7-Stage Conscious Parenting Model Linear Arc A developmental roadmap for transitioning families from conflict to deep connection: 1 OBSERVATION → 2 DE-ESCALATION → 3 VALIDATION → 4 BOUNDARIES → 5 CONNECTION → 6 AUTONOMY → 7 HARMONY 12-Module Comprehensive Curriculum Overview Module 01 Attachme",
-          "title": "Youth, Parenting & Relationship Training | Shambave Wellness",
+          "text_sample": "Youth, Parenting & Relationship Training | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Youth, Parenting & Relationship Training A specialized program providing evidence-based frameworks to navigate the complexities of modern child-rearing, screen addiction, and adolescent psychology. 6-Month Professional Course Online + Offline Specialized Certification • Family Dynamics Youth Parenting & Relationship Training Youth Parenting & Relationship Training is a 6-month specialized program aimed at counselors, educators, and family therapists. It provides evidence-based frameworks to navigate the complexities of modern child-rearing and adolescent psychology. Equip yourself to guide parents through behavioral issues, screen addiction, teenage rebellion, and family restructuring. Learn to foster secure attachments, emotional intelligence, and resilient family systems in an increasingly chaotic world. Programme At A Glance Duration 6 Months Format Hybrid Curriculum 12 Modules Immersion 60+ Hours Methodology Family Systems Credential Parenting Coach The 7-Stage Conscious Parenting Model Linear Arc A developmental roadmap for transitioning families from conflict to deep connection: 1 OBSERVATION → 2 DE-ESCALATION → 3 VALIDATION → 4 BOUNDARIES → 5 CONNECTION → 6 AUTONOMY → 7 HARMONY 12-Module Comprehensive Curriculum Overview Module 01 Attachm",
+          "title": "Youth, Parenting & Relationship Training | Shambhave Wellness",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/course/youth-parenting-relationship-training",
           "words": 1034,
@@ -5843,7 +5819,7 @@
           "canonical": "https://shambhavewellness.org/course/foundational-wellness-healing-programs",
           "description": "Provides a comprehensive blueprint for holistic well-being, integrating nutrition, somatic practices, sleep hygiene, and stress physiology.",
           "final_url": "https://shambhavewellness.org/course/foundational-wellness-healing-programs",
-          "first_text": "Foundational Wellness & Healing Programs | Shambave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Interns",
+          "first_text": "Foundational Wellness & Healing Programs | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Intern",
           "h1": [
             "Foundational Wellness & Healing Programs"
           ],
@@ -5952,15 +5928,15 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 736,
+          "ms": 666,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/foundational-wellness-healing-programs-banner.png",
-          "og_title": "Foundational Wellness & Healing Programs | Shambave Wellness",
+          "og_title": "Foundational Wellness & Healing Programs | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Foundational Wellness & Healing Programs | Shambave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Foundational Wellness & Healing Programs Provides a comprehensive blueprint for holistic well-being, integrating nutrition, somatic practices, sleep hygiene, and stress physiology. 6-Month Professional Course Online + Offline Core Certification • Holistic Health Foundational Wellness Healing Programs Foundational Wellness Healing Programs provides a comprehensive blueprint for holistic well-being. This 6-month foundational course integrates nutrition, somatic practices, sleep hygiene, and stress physiology to build unbreakable health foundations. Ideal for aspiring wellness coaches and therapists, this program emphasizes root-cause healing. Learn to guide clients through sustainable lifestyle interventions that resolve chronic inflammation, adrenal fatigue, and mental fog. Programme At A Glance Duration 6 Months Format Hybrid Curriculum 12 Modules Immersion 60+ Hours Methodology Lifestyle Design Credential Wellness Coach The 7-Stage Wellness Optimization Arc Linear Arc A holistic roadmap for transitioning clients from burnout to sustained systemic vitality: 1 AUDIT → 2 DETOX → 3 NOURISH → 4 MOVEMENT → 5 REST → 6 MINDSET → 7 VITALITY 12-Module Comprehensive Curriculum Overview Module 01 The Holistic Health Paradigm Understanding the mind-body-spir",
-          "title": "Foundational Wellness & Healing Programs | Shambave Wellness",
+          "text_sample": "Foundational Wellness & Healing Programs | Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Online Therapy (International) Services Internships Publications Courses Offered Workshops Blogs Contact Us Sign In Book Foundational Wellness & Healing Programs Provides a comprehensive blueprint for holistic well-being, integrating nutrition, somatic practices, sleep hygiene, and stress physiology. 6-Month Professional Course Online + Offline Core Certification • Holistic Health Foundational Wellness Healing Programs Foundational Wellness Healing Programs provides a comprehensive blueprint for holistic well-being. This 6-month foundational course integrates nutrition, somatic practices, sleep hygiene, and stress physiology to build unbreakable health foundations. Ideal for aspiring wellness coaches and therapists, this program emphasizes root-cause healing. Learn to guide clients through sustainable lifestyle interventions that resolve chronic inflammation, adrenal fatigue, and mental fog. Programme At A Glance Duration 6 Months Format Hybrid Curriculum 12 Modules Immersion 60+ Hours Methodology Lifestyle Design Credential Wellness Coach The 7-Stage Wellness Optimization Arc Linear Arc A holistic roadmap for transitioning clients from burnout to sustained systemic vitality: 1 AUDIT → 2 DETOX → 3 NOURISH → 4 MOVEMENT → 5 REST → 6 MINDSET → 7 VITALITY 12-Module Comprehensive Curriculum Overview Module 01 The Holistic Health Paradigm Understanding the mind-body-spi",
+          "title": "Foundational Wellness & Healing Programs | Shambhave Wellness",
           "twitter_card": "summary_large_image",
           "url": "https://shambhavewellness.org/course/foundational-wellness-healing-programs",
           "words": 1031,
@@ -6079,7 +6055,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 752,
+          "ms": 666,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/psychodiagnosis-the-masterclass-in-clinical-assessment-banner.jpg",
           "og_title": "Psychodiagnosis Masterclass in Clinical Assessment",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -6206,7 +6182,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 746,
+          "ms": 649,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/dark-psychology-behavioral-manipulation-banner.jpg",
           "og_title": "Dark Psychology & Behavioral Manipulation Course",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -6333,7 +6309,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 755,
+          "ms": 663,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/personality-disorders-advanced-clinical-study-banner.jpg",
           "og_title": "Advanced Clinical Study of Personality Disorders",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -6460,7 +6436,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 803,
+          "ms": 669,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/clinical-hypnotherapy-certification-banner.jpg",
           "og_title": "Clinical Hypnotherapy Certification Training Course",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -6587,7 +6563,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 815,
+          "ms": 651,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/regression-therapy-inner-child-past-life-banner.jpg",
           "og_title": "Regression Therapy Certification | Inner Child Healing",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -6714,7 +6690,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 767,
+          "ms": 654,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/seht-subconscious-energy-healing-therapy-banner.jpg",
           "og_title": "SEHT Certification | Subconscious Energy Healing",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -6841,7 +6817,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 785,
+          "ms": 677,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/advanced-energy-healing-chakra-science-banner.jpg",
           "og_title": "Advanced Energy Healing & Chakra Science Course",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -6968,7 +6944,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 804,
+          "ms": 669,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/psycho-astro-therapy-pat-certification-banner.jpg",
           "og_title": "Psycho Astro Therapy (PAT) Certification Course",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -7097,7 +7073,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 813,
+          "ms": 675,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/boundary-enhancement-therapy-banner.jpg",
           "og_title": "Boundary Enhancement Therapy | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -7226,7 +7202,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 769,
+          "ms": 683,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/narcissism-in-clinical-practice-banner.jpg",
           "og_title": "Narcissism in Clinical Practice | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -7355,7 +7331,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 743,
+          "ms": 679,
           "og_image": "https://shambhavewellness.org/BackEndImage/CourseImage/integrative-somatic-trauma-therapy-banner.jpg",
           "og_title": "Integrative Somatic Trauma Therapy | Shambhave Wellness",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -7465,7 +7441,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 485,
+          "ms": 434,
           "og_image": "https://shambhavewellness.org/BackEndImage/BlogImage/narcissistic-abuse-recovery-and-healing-banner.png",
           "og_title": "Narcissistic Abuse Recovery & Emotional Healing Guide",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -7575,7 +7551,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 755,
+          "ms": 650,
           "og_image": "https://shambhavewellness.org/BackEndImage/BlogImage/understanding-the-mind-body-connection-banner.png",
           "og_title": "Understanding the Mind-Body Connection for Healing",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -7685,7 +7661,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 742,
+          "ms": 643,
           "og_image": "https://shambhavewellness.org/BackEndImage/BlogImage/why-mental-health-and-emotional-wellbeing-matter-banner.png",
           "og_title": "Why Mental Health & Emotional Wellbeing Matter Today",
           "preloader_alt": "Shambhave Wellness, Please wait...",
@@ -7711,23 +7687,7 @@
       },
       "issues": [
         {
-          "detail": "JSON-LD block 1 contains leaked PHP template code (types: ['AboutPage'])",
-          "id": "foundation|schema_php_leak_0|https://foundation.shambhavewellness.org/about-us",
-          "rule": "schema_php_leak_0",
-          "severity": "critical",
-          "site": "foundation",
-          "url": "https://foundation.shambhavewellness.org/about-us"
-        },
-        {
-          "detail": "JSON-LD block 2 contains leaked PHP template code (types: ['BreadcrumbList'])",
-          "id": "foundation|schema_php_leak_1|https://foundation.shambhavewellness.org/about-us",
-          "rule": "schema_php_leak_1",
-          "severity": "critical",
-          "site": "foundation",
-          "url": "https://foundation.shambhavewellness.org/about-us"
-        },
-        {
-          "detail": "HTML is 353.3 KB",
+          "detail": "HTML is 353.4 KB",
           "id": "foundation|html_heavy|https://foundation.shambhavewellness.org/",
           "rule": "html_heavy",
           "severity": "medium",
@@ -7781,22 +7741,6 @@
           "severity": "medium",
           "site": "foundation",
           "url": "https://foundation.shambhavewellness.org/ngo"
-        },
-        {
-          "detail": "In the sitemap but no other page links to it",
-          "id": "foundation|orphan_page|https://foundation.shambhavewellness.org/projects",
-          "rule": "orphan_page",
-          "severity": "medium",
-          "site": "foundation",
-          "url": "https://foundation.shambhavewellness.org/projects"
-        },
-        {
-          "detail": "In the sitemap but no other page links to it",
-          "id": "foundation|orphan_page|https://foundation.shambhavewellness.org/volunteers",
-          "rule": "orphan_page",
-          "severity": "medium",
-          "site": "foundation",
-          "url": "https://foundation.shambhavewellness.org/volunteers"
         },
         {
           "detail": "Preloader text can appear in search snippets: Shambhave Wellness Foundation, Please wait...",
@@ -8029,14 +7973,6 @@
           "severity": "low",
           "site": "foundation",
           "url": "https://foundation.shambhavewellness.org/project/mental-health-outreach-for-senior-women"
-        },
-        {
-          "detail": "Title is 72 chars: Our Social Impact Projects & Initiatives | Shambhave Wellness Foundation",
-          "id": "foundation|title_length|https://foundation.shambhavewellness.org/projects",
-          "rule": "title_length",
-          "severity": "low",
-          "site": "foundation",
-          "url": "https://foundation.shambhavewellness.org/projects"
         }
       ],
       "name": "Shambhave Wellness Foundation",
@@ -8048,10 +7984,10 @@
           "final_url": "https://foundation.shambhavewellness.org/",
           "first_text": "Community Mental Health Care | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Mem",
           "h1": [
-            "Foundation"
+            "Shambhave Wellness Foundation"
           ],
           "h2_count": 9,
-          "html_kb": 353.3,
+          "html_kb": 353.4,
           "img_no_alt": 0,
           "img_no_size": 72,
           "img_srcs": [
@@ -8110,12 +8046,12 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -8137,18 +8073,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 1036,
+          "ms": 904,
           "og_image": "https://foundation.shambhavewellness.org/OGImage/shambhave-wellness-foundation.png",
           "og_title": "Community Mental Health Care | Shambhave Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Community Mental Health Care | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Foundation Shambhave Wellness Foundation is a non-profit organization dedicated to\n                            nurturing the\n                            social, emotional, and mental well-being of senior citizens and women, especially those who\n                            are unable to access mental health support due to financial constraints. Empower Lives Shambhave Wellness Foundation is a pioneering platform dedicated to holistic healing,\n                                integrating the depth of modern psychology with the wisdom of ancient Vedic sciences. Led by Dr. Amita Puri, a world-renowned clinical psychologist and widely recognized as one of\n                                India’s first clinical psychologists to innovate beyond conventional frameworks, the\n                                foundation brings a unique, transformative approach to mental and emotional wellbeing. Dr. Puri is the pioneer of Subconscious Energy Healing Therapy (SEHT) and has also developed\n                                powerful therapeutic modalities such as: BET (Boundaries Enhancement Therapy) Psycho Astro Therapy (PAT). Her work bridges the gap between science and energy-based healing, offering deep and lasting\n                                transformation. In collaboration wi",
+          "text_sample": "Community Mental Health Care | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Shambhave Wellness Foundation Shambhave Wellness Foundation is a non-profit organization dedicated to\n                            nurturing the\n                            social, emotional, and mental well-being of senior citizens and women, especially those who\n                            are unable to access mental health support due to financial constraints. Empower Lives Shambhave Wellness Foundation is a pioneering platform dedicated to holistic healing,\n                                integrating the depth of modern psychology with the wisdom of ancient Vedic sciences. Led by Dr. Amita Puri, a world-renowned clinical psychologist and widely recognized as one of\n                                India’s first clinical psychologists to innovate beyond conventional frameworks, the\n                                foundation brings a unique, transformative approach to mental and emotional wellbeing. Dr. Puri is the pioneer of Subconscious Energy Healing Therapy (SEHT) and has also developed\n                                powerful therapeutic modalities such as: BET (Boundaries Enhancement Therapy) Psycho Astro Therapy (PAT). Her work bridges the gap between science and energy-based healing, offering deep and lasting\n                                transformation. ",
           "title": "Community Mental Health Care | Shambhave Foundation",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/",
-          "words": 2062,
+          "words": 2064,
           "x_robots": ""
         },
         {
@@ -8157,10 +8093,10 @@
           "final_url": "https://foundation.shambhavewellness.org/about-us",
           "first_text": "Mission and Advisory Board | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membe",
           "h1": [
-            "About Us"
+            "About Shambhave Wellness Foundation"
           ],
           "h2_count": 5,
-          "html_kb": 245.1,
+          "html_kb": 244.8,
           "img_no_alt": 0,
           "img_no_size": 73,
           "img_srcs": [
@@ -8215,25 +8151,25 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
-              "has_context": false,
-              "php_leak": true,
+              "has_context": true,
+              "php_leak": false,
               "types": [
                 "AboutPage"
               ],
               "valid_json": true
             },
             {
-              "has_context": false,
-              "php_leak": true,
+              "has_context": true,
+              "php_leak": false,
               "types": [
                 "BreadcrumbList"
               ],
@@ -8258,27 +8194,27 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 765,
+          "ms": 669,
           "og_image": "https://foundation.shambhavewellness.org/OGImage/shambhave-wellness-foundation.png",
           "og_title": "Mission and Advisory Board | Shambhave Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Mission and Advisory Board | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In About Us Shambhave Wellness – Integrating Clinical Psychology and Subconscious Healing for Lasting Emotional\n                    Freedom. our story Founder: Dr. Amita Puri Shambhave Wellness was founded to bring deeper awareness, compassionate care,\n                            and transformative healing to mental health and emotional wellbeing. Led by Dr. Amita\n                                Puri —internationally recognized Clinical Psychologist, Psychotherapist, and\n                            Hypnotherapist with over 30 years of experience, the platform integrates clinical psychology\n                            with innovative approaches such as Subconscious Energy Healing Therapy (SEHT) , Psycho-Astro Therapy (PAT) , and Boundary Enhancement Therapy\n                                (BET) . With a special focus on narcissistic abuse recovery , anxiety , trauma , and relationship challenges , Shambhave Wellness helps\n                            individuals build emotional boundaries, resilience, and lasting inner transformation. Read More Shambhave Wellness Shambhave Wellness is a holistic mental health and emotional wellbeing platform dedicated to helping\n                    individuals understand, restore, and sustain balance, clarity, and inner strength in their ",
+          "text_sample": "Mission and Advisory Board | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In About Shambhave Wellness Foundation Shambhave Wellness – Integrating Clinical Psychology and Subconscious Healing for Lasting Emotional\n                    Freedom. our story Founder: Dr. Amita Puri Shambhave Wellness was founded to bring deeper awareness, compassionate care,\n                            and transformative healing to mental health and emotional wellbeing. Led by Dr. Amita\n                                Puri —internationally recognized Clinical Psychologist, Psychotherapist, and\n                            Hypnotherapist with over 30 years of experience, the platform integrates clinical psychology\n                            with innovative approaches such as Subconscious Energy Healing Therapy (SEHT) , Psycho-Astro Therapy (PAT) , and Boundary Enhancement Therapy\n                                (BET) . With a special focus on narcissistic abuse recovery , anxiety , trauma , and relationship challenges , Shambhave Wellness helps\n                            individuals build emotional boundaries, resilience, and lasting inner transformation. Read More Shambhave Wellness Shambhave Wellness is a holistic mental health and emotional wellbeing platform dedicated to helping\n                    individuals understand, restore, and sustain balance, clarity, a",
           "title": "Mission and Advisory Board | Shambhave Foundation",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/about-us",
-          "words": 1289,
+          "words": 1291,
           "x_robots": ""
         },
         {
           "canonical": "https://foundation.shambhavewellness.org/projects",
-          "description": "Explore our community-driven mental health projects, senior citizen wellness circles, women empowerment workshops, and youth psychological first-aid programs.",
+          "description": "Community outreach by the foundation, including mental health support for senior women. See our projects and get in touch to take part.",
           "final_url": "https://foundation.shambhavewellness.org/projects",
-          "first_text": "Our Social Impact Projects & Initiatives | Shambhave Wellness Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course ",
+          "first_text": "Community Mental Health Projects | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer",
           "h1": [
-            "Projects"
+            "Community Mental Health Projects"
           ],
           "h2_count": 0,
           "html_kb": 169.2,
@@ -8313,15 +8249,15 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
             "https://foundation.shambhavewellness.org/project/community-outreach-elderly-women-mental-health-suppor",
             "https://foundation.shambhavewellness.org/project/mental-health-outreach-for-senior-women",
             "https://foundation.shambhavewellness.org/project/spreading-smiles-healing-hearts",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -8343,15 +8279,15 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 762,
+          "ms": 430,
           "og_image": "https://foundation.shambhavewellness.org/OGImage/shambhave-wellness-foundation.png",
-          "og_title": "Our Social Impact Projects & Initiatives | Shambhave Wellness Foundation",
+          "og_title": "Community Mental Health Projects | Shambhave Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Our Social Impact Projects & Initiatives | Shambhave Wellness Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Projects Empowering lives through compassionate action Community Outreach – Elderly Women Mental Health Suppor Mental Health Outreach for Senior Women Spreading Smiles & Healing Hearts Book an appointment About Us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Client Login Contact Us © Shambhave Wellness Foundation, All rights reserved. Privacy Policy Terms of Use Book an Appointment Home About us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Contact Us My Account +91 9315311334 Book Consultation Free Enquiry Clinical Direction Dr. Amita Puri, PhD Internationally Acclaimed Clinical Psychologist Book Your Consultation Begin your healing journey. Reserve your private 1-on-1 consultation. 1 Mode 2 Schedule 3 Investment 4 Details How would you prefer to connect? Choose your preferred session environment. (Pricing is revealed after selection). Online Video Consultation Worldwide Connect securely from any location. A confidential Google Meet link is generated and sent immediately upon booking. In-Person Clinic Visit Gurugram Clinic Private one-on-one session at our tranquil clinic space: Orchid Petals, Sector 49, Gurugram, Haryana. Direct slot booking",
-          "title": "Our Social Impact Projects & Initiatives | Shambhave Wellness Foundation",
+          "text_sample": "Community Mental Health Projects | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Community Mental Health Projects Empowering lives through compassionate action Community Outreach – Elderly Women Mental Health Suppor Mental Health Outreach for Senior Women Spreading Smiles & Healing Hearts Book an appointment About Us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Client Login Contact Us © Shambhave Wellness Foundation, All rights reserved. Privacy Policy Terms of Use Book an Appointment Home About us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Contact Us My Account +91 9315311334 Book Consultation Free Enquiry Clinical Direction Dr. Amita Puri, PhD Internationally Acclaimed Clinical Psychologist Book Your Consultation Begin your healing journey. Reserve your private 1-on-1 consultation. 1 Mode 2 Schedule 3 Investment 4 Details How would you prefer to connect? Choose your preferred session environment. (Pricing is revealed after selection). Online Video Consultation Worldwide Connect securely from any location. A confidential Google Meet link is generated and sent immediately upon booking. In-Person Clinic Visit Gurugram Clinic Private one-on-one session at our tranquil clinic space: Orchid Petals, Sector 49, Gurugram, Haryana. Direct slot ",
+          "title": "Community Mental Health Projects | Shambhave Foundation",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/projects",
           "words": 573,
@@ -8363,7 +8299,7 @@
           "final_url": "https://foundation.shambhavewellness.org/volunteers",
           "first_text": "Volunteer With Us | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Pro",
           "h1": [
-            "Volunteer"
+            "Volunteer With Shambhave Wellness Foundation"
           ],
           "h2_count": 5,
           "html_kb": 239.7,
@@ -8372,7 +8308,7 @@
           "img_srcs": [
             "https://foundation.shambhavewellness.org/assets/img/logo.svg",
             "https://foundation.shambhavewellness.org/assets/img/logo.svg",
-            "https://foundation.shambhavewellness.org/assets/img/banner/volunteer-green-hero.webp?v=1797575682",
+            "https://foundation.shambhavewellness.org/assets/img/banner/volunteer-green-hero.webp?v=1797583559",
             "https://foundation.shambhavewellness.org/assets/img/volunteer/volunteer_community_workshop.webp",
             "https://foundation.shambhavewellness.org/assets/img/volunteer/1.webp",
             "https://foundation.shambhavewellness.org/assets/img/volunteer/2.webp",
@@ -8400,13 +8336,13 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer",
-            "https://foundation.shambhavewellness.org/volunteer/aaravdeep-sindhu"
+            "https://foundation.shambhavewellness.org/volunteer/aaravdeep-sindhu",
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -8428,18 +8364,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 747,
+          "ms": 686,
           "og_image": "https://foundation.shambhavewellness.org/assets/img/volunteer/volunteer_community_hero.webp",
           "og_title": "Volunteer With Us | Shambhave Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Volunteer With Us | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Volunteer Join hands with us to make a difference. Your time, empathy, and support can help someone feel heard, valued, and healed. Together, we can build a more compassionate and emotionally resilient society. Purpose & Community Impact Why Your Time Matters Here In thousands of homes, mental distress remains unspoken due to lack of resources and deep-rooted societal stigma. As a volunteer with Shambhave Wellness Foundation, you become the human bridge between isolation and healing. Grassroots Mental Health Equity Democratizing emotional wellness by taking psychoeducation and subsidized care to underserved youth, women, and marginalized groups who cannot afford conventional therapy. Sanctuaries of Active Listening Creating compassionate, judgment-free spaces where individuals carrying trauma, loneliness, and anxiety can unburden their hearts and feel genuinely heard and understood. Personal & Professional Growth Gain hands-on experience under the mentorship of licensed clinical psychologists. Receive specialized training in trauma-informed active listening, empathy, and certified leadership. Contribution Pathways Find Your Meaningful Role Whether you have three hours a month or seek to lead community outreach on the ground, your unique voice and compassion can restore someon",
+          "text_sample": "Volunteer With Us | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Volunteer With Shambhave Wellness Foundation Join hands with us to make a difference. Your time, empathy, and support can help someone feel heard, valued, and healed. Together, we can build a more compassionate and emotionally resilient society. Purpose & Community Impact Why Your Time Matters Here In thousands of homes, mental distress remains unspoken due to lack of resources and deep-rooted societal stigma. As a volunteer with Shambhave Wellness Foundation, you become the human bridge between isolation and healing. Grassroots Mental Health Equity Democratizing emotional wellness by taking psychoeducation and subsidized care to underserved youth, women, and marginalized groups who cannot afford conventional therapy. Sanctuaries of Active Listening Creating compassionate, judgment-free spaces where individuals carrying trauma, loneliness, and anxiety can unburden their hearts and feel genuinely heard and understood. Personal & Professional Growth Gain hands-on experience under the mentorship of licensed clinical psychologists. Receive specialized training in trauma-informed active listening, empathy, and certified leadership. Contribution Pathways Find Your Meaningful Role Whether you have three hours a month or seek to lead community outreach on the ground, your unique voic",
           "title": "Volunteer With Us | Shambhave Foundation",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/volunteers",
-          "words": 1288,
+          "words": 1292,
           "x_robots": ""
         },
         {
@@ -8489,12 +8425,12 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -8516,7 +8452,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 785,
+          "ms": 685,
           "og_image": "https://foundation.shambhavewellness.org/OGImage/shambhave-wellness-foundation.png",
           "og_title": "Become a Member | Shambhave Wellness Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
@@ -8536,10 +8472,10 @@
           "final_url": "https://foundation.shambhavewellness.org/ngo",
           "first_text": "Support Our Cause | Donate to Shambhave Wellness Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volun",
           "h1": [
-            "NGO"
+            "Support Community Mental Health Care"
           ],
           "h2_count": 6,
-          "html_kb": 227.2,
+          "html_kb": 227.3,
           "img_no_alt": 0,
           "img_no_size": 36,
           "img_srcs": [
@@ -8594,12 +8530,12 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -8621,18 +8557,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 455,
+          "ms": 681,
           "og_image": "https://foundation.shambhavewellness.org/OGImage/shambhave-wellness-foundation.png",
           "og_title": "Support Our Cause | Donate to Shambhave Wellness Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Support Our Cause | Donate to Shambhave Wellness Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In You Are Not Alone ♥ A Brighter Tomorrow ♥ NGO Supporting holistic well-being, psychological healing, and community mental healthcare. Empathy & Care ♥ Stronger Together ♥ Healing Minds Empowering individuals and families to overcome trauma and embrace a hopeful future. MENTAL WELLBEING   |   STRONGER COMMUNITIES   |   INCLUSIVE TOMORROWS Empower Lives At Shambhave Wellness NGO, our mission is to make mental health, emotional healing, and holistic\n                        wellness accessible to everyone, especially underserved communities. Your support helps us\n                        extend our programs, reach more individuals, and create lasting impact. Every contribution, big\n                        or small, helps bring healing, hope, and empowerment to lives that need it most. Impact of your Contribution Employee wellness programs Provide free and subsidized counseling to those in need Community Healing Provide free and subsidized counseling to those in need Wellness Training Provide free and subsidized counseling to those in need Employee wellness programs Provide free and subsidized counseling to those in need CSR & Corporate Tie-Ups Shambhave Wellness NGO collaborates with corporations for CSR initiatives that focus on mental\n                        h",
+          "text_sample": "Support Our Cause | Donate to Shambhave Wellness Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In You Are Not Alone ♥ A Brighter Tomorrow ♥ Support Community Mental Health Care Supporting holistic well-being, psychological healing, and community mental healthcare. Empathy & Care ♥ Stronger Together ♥ Healing Minds Empowering individuals and families to overcome trauma and embrace a hopeful future. MENTAL WELLBEING   |   STRONGER COMMUNITIES   |   INCLUSIVE TOMORROWS Empower Lives At Shambhave Wellness NGO, our mission is to make mental health, emotional healing, and holistic\n                        wellness accessible to everyone, especially underserved communities. Your support helps us\n                        extend our programs, reach more individuals, and create lasting impact. Every contribution, big\n                        or small, helps bring healing, hope, and empowerment to lives that need it most. Impact of your Contribution Employee wellness programs Provide free and subsidized counseling to those in need Community Healing Provide free and subsidized counseling to those in need Wellness Training Provide free and subsidized counseling to those in need Employee wellness programs Provide free and subsidized counseling to those in need CSR & Corporate Tie-Ups Shambhave Wellness NGO collaborates with corporations for CSR initiatives that focus on",
           "title": "Support Our Cause | Donate to Shambhave Wellness Foundation",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/ngo",
-          "words": 1125,
+          "words": 1129,
           "x_robots": ""
         },
         {
@@ -8641,10 +8577,10 @@
           "final_url": "https://foundation.shambhavewellness.org/contact-us",
           "first_text": "Contact Us for Partnerships | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Memb",
           "h1": [
-            "Contact Us"
+            "Contact Shambhave Wellness Foundation"
           ],
           "h2_count": 1,
-          "html_kb": 177.1,
+          "html_kb": 177.2,
           "img_no_alt": 0,
           "img_no_size": 19,
           "img_srcs": [
@@ -8678,12 +8614,12 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -8705,18 +8641,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 748,
+          "ms": 438,
           "og_image": "https://foundation.shambhavewellness.org/OGImage/shambhave-wellness-foundation.png",
           "og_title": "Contact Us for Partnerships | Shambhave Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Contact Us for Partnerships | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Contact Us Connect with us in a safe, supportive space designed for healing and clarity. Email Shambhavewellness@gmail.com Address Orchid Petals, Sector 49, Gurugram, Haryana 122018, India Get Direction Phone No. +91 9315311334 Whatsapp Our Approach to Healing At Shambhave Wellness, we believe that true healing happens when we understand the root causes of\n                        emotional pain, subconscious patterns, and relationship dynamics that influence our thoughts,\n                        behaviours, and life experiences. Our therapeutic philosophy integrates clinical psychology with deeper subconscious and holistic\n                        healing approaches, allowing individuals to move beyond symptom management and experience lasting\n                        emotional transformation. Under the leadership of Dr. Amita Puri – internationally recognized Clinical\n                        Psychologist, pioneering Psychotherapist, and Clinical Hypnotherapist, Shambhave Wellness follows an\n                        integrative model that focuses on understanding, healing, and empowering the individual. Understanding the Mind and Subconscious Patterns Human behaviour is shaped not only by conscious thoughts but also by subconscious beliefs, emotional\n                  ",
+          "text_sample": "Contact Us for Partnerships | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Contact Shambhave Wellness Foundation Connect with us in a safe, supportive space designed for healing and clarity. Email Shambhavewellness@gmail.com Address Orchid Petals, Sector 49, Gurugram, Haryana 122018, India Get Direction Phone No. +91 9315311334 Whatsapp Our Approach to Healing At Shambhave Wellness, we believe that true healing happens when we understand the root causes of\n                        emotional pain, subconscious patterns, and relationship dynamics that influence our thoughts,\n                        behaviours, and life experiences. Our therapeutic philosophy integrates clinical psychology with deeper subconscious and holistic\n                        healing approaches, allowing individuals to move beyond symptom management and experience lasting\n                        emotional transformation. Under the leadership of Dr. Amita Puri – internationally recognized Clinical\n                        Psychologist, pioneering Psychotherapist, and Clinical Hypnotherapist, Shambhave Wellness follows an\n                        integrative model that focuses on understanding, healing, and empowering the individual. Understanding the Mind and Subconscious Patterns Human behaviour is shaped not only by conscious thoughts but also by subconscious beliefs, e",
           "title": "Contact Us for Partnerships | Shambhave Foundation",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/contact-us",
-          "words": 934,
+          "words": 936,
           "x_robots": ""
         },
         {
@@ -8757,12 +8693,12 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -8792,7 +8728,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 773,
+          "ms": 657,
           "og_image": "https://foundation.shambhavewellness.org/OGImage/shambhave-wellness-foundation.png",
           "og_title": "Frequently Asked Questions | Shambhave Wellness Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
@@ -8843,12 +8779,12 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -8870,7 +8806,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 757,
+          "ms": 650,
           "og_image": "https://foundation.shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Terms & Conditions | Shambhave Wellness Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
@@ -8921,12 +8857,12 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -8948,7 +8884,7 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 733,
+          "ms": 659,
           "og_image": "https://foundation.shambhavewellness.org/OGImage/shambhave-wellness.png",
           "og_title": "Privacy Policy | Shambhave Wellness Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
@@ -8968,10 +8904,10 @@
           "final_url": "https://foundation.shambhavewellness.org/project/community-outreach-elderly-women-mental-health-suppor",
           "first_text": "Community Outreach for Elderly Women Mental Health Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Memb",
           "h1": [
-            "Project"
+            "Community Outreach – Elderly Women Mental Health Suppor"
           ],
           "h2_count": 1,
-          "html_kb": 174.1,
+          "html_kb": 174.2,
           "img_no_alt": 0,
           "img_no_size": 19,
           "img_srcs": [
@@ -9005,14 +8941,14 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
             "https://foundation.shambhavewellness.org/project/mental-health-outreach-for-senior-women",
             "https://foundation.shambhavewellness.org/project/spreading-smiles-healing-hearts",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -9042,18 +8978,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 763,
+          "ms": 665,
           "og_image": "https://foundation.shambhavewellness.org/BackEndImage/ProjectImage/community-outreach-elderly-women-mental-health-suppor-banner.jpg",
           "og_title": "Community Outreach for Elderly Women Mental Health",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Community Outreach for Elderly Women Mental Health Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Project Community Outreach – Elderly Women Mental Health Suppor Shambhave Wellness Foundation conducted a heartfelt outreach at an old age home for single elderly women facing emotional and psychological challenges. Through Art Therapy and Movement Therapy, we created a safe space for expression, healing, and connection. The moments captured in our images and videos reflect the transformation, smiles, engagement, and a renewed sense of emotional wellbeing. Your support and donations enable us to continue bringing mental health care to those who need it the most. Join us in creating lasting impact and restoring dignity in lives that deserve care and compassion. Connect With us Name* Phone* Email* Message* Enquire\n                 Now More Projects Mental Health Outreach for Senior Women Spreading Smiles & Healing Hearts Book an appointment About Us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Client Login Contact Us © Shambhave Wellness Foundation, All rights reserved. Privacy Policy Terms of Use Book an Appointment Home About us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Contact Us My Account +91 9315311334 Book Consultation Free Enquiry Clinical Direction Dr. A",
+          "text_sample": "Community Outreach for Elderly Women Mental Health Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Community Outreach – Elderly Women Mental Health Suppor Foundation Project Shambhave Wellness Foundation conducted a heartfelt outreach at an old age home for single elderly women facing emotional and psychological challenges. Through Art Therapy and Movement Therapy, we created a safe space for expression, healing, and connection. The moments captured in our images and videos reflect the transformation, smiles, engagement, and a renewed sense of emotional wellbeing. Your support and donations enable us to continue bringing mental health care to those who need it the most. Join us in creating lasting impact and restoring dignity in lives that deserve care and compassion. Connect With us Name* Phone* Email* Message* Enquire\n                 Now More Projects Mental Health Outreach for Senior Women Spreading Smiles & Healing Hearts Book an appointment About Us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Client Login Contact Us © Shambhave Wellness Foundation, All rights reserved. Privacy Policy Terms of Use Book an Appointment Home About us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Contact Us My Account +91 9315311334 Book Consultation Free Enquiry Clinical Dire",
           "title": "Community Outreach for Elderly Women Mental Health",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/project/community-outreach-elderly-women-mental-health-suppor",
-          "words": 668,
+          "words": 669,
           "x_robots": ""
         },
         {
@@ -9062,7 +8998,7 @@
           "final_url": "https://foundation.shambhavewellness.org/project/mental-health-outreach-for-senior-women",
           "first_text": "Mental Health Outreach for Senior Women | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Vo",
           "h1": [
-            "Project"
+            "Mental Health Outreach for Senior Women"
           ],
           "h2_count": 1,
           "html_kb": 174.3,
@@ -9099,14 +9035,14 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
             "https://foundation.shambhavewellness.org/project/community-outreach-elderly-women-mental-health-suppor",
             "https://foundation.shambhavewellness.org/project/spreading-smiles-healing-hearts",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -9136,18 +9072,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 733,
+          "ms": 658,
           "og_image": "https://foundation.shambhavewellness.org/BackEndImage/ProjectImage/mental-health-outreach-for-senior-women-banner.jpg",
           "og_title": "Mental Health Outreach for Senior Women | Shambhave Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Mental Health Outreach for Senior Women | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Project Mental Health Outreach for Senior Women Shambhave Wellness Foundation extended its support to elderly women and senior citizens in an old age home, many of whom were experiencing emotional distress, isolation, and psychological challenges. Our initiative focused on creating awareness around mental health while offering immediate therapeutic support. Through guided therapy-based activities , including expressive and movement-oriented sessions, we helped participants reconnect with their emotions, release stress, and experience a sense of belonging and care. The interactions captured in our visuals reflect moments of engagement, comfort, and renewed emotional strength. Such initiatives underline the growing need for mental health support among the elderly. With your donations and continued support , we can reach more lives, provide consistent care, and build a more compassionate, emotionally aware society. Connect With us Name* Phone* Email* Message* Enquire\n                 Now More Projects Community Outreach – Elderly Women Mental Health Suppor Spreading Smiles & Healing Hearts Book an appointment About Us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Client Login Contact Us © Shambhave Wellness",
+          "text_sample": "Mental Health Outreach for Senior Women | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Mental Health Outreach for Senior Women Foundation Project Shambhave Wellness Foundation extended its support to elderly women and senior citizens in an old age home, many of whom were experiencing emotional distress, isolation, and psychological challenges. Our initiative focused on creating awareness around mental health while offering immediate therapeutic support. Through guided therapy-based activities , including expressive and movement-oriented sessions, we helped participants reconnect with their emotions, release stress, and experience a sense of belonging and care. The interactions captured in our visuals reflect moments of engagement, comfort, and renewed emotional strength. Such initiatives underline the growing need for mental health support among the elderly. With your donations and continued support , we can reach more lives, provide consistent care, and build a more compassionate, emotionally aware society. Connect With us Name* Phone* Email* Message* Enquire\n                 Now More Projects Community Outreach – Elderly Women Mental Health Suppor Spreading Smiles & Healing Hearts Book an appointment About Us Services Course Offered Volunteer Membership Projects Publications FAQs Blogs Shambhave Wellness Client Login Contact Us © Shambha",
           "title": "Mental Health Outreach for Senior Women | Shambhave Foundation",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/project/mental-health-outreach-for-senior-women",
-          "words": 698,
+          "words": 699,
           "x_robots": ""
         },
         {
@@ -9156,10 +9092,10 @@
           "final_url": "https://foundation.shambhavewellness.org/project/spreading-smiles-healing-hearts",
           "first_text": "Spreading Smiles Healing Hearts | Wellness Initiative Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer M",
           "h1": [
-            "Project"
+            "Spreading Smiles & Healing Hearts"
           ],
           "h2_count": 1,
-          "html_kb": 178.3,
+          "html_kb": 178.4,
           "img_no_alt": 0,
           "img_no_size": 19,
           "img_srcs": [
@@ -9193,14 +9129,14 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
             "https://foundation.shambhavewellness.org/project/community-outreach-elderly-women-mental-health-suppor",
             "https://foundation.shambhavewellness.org/project/mental-health-outreach-for-senior-women",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -9230,18 +9166,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 749,
+          "ms": 665,
           "og_image": "https://foundation.shambhavewellness.org/BackEndImage/ProjectImage/spreading-smiles-healing-hearts-banner.jpg",
           "og_title": "Spreading Smiles Healing Hearts | Wellness Initiative",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Spreading Smiles Healing Hearts | Wellness Initiative Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Project Spreading Smiles & Healing Hearts Shambhave Wellness Foundation’s Visit to the Old Age Home At Shambhave Wellness Foundation, we believe that emotional healing begins with connection, compassion, and human warmth. In a heartfelt community wellness initiative, Team Shambhave Wellness Foundation visited an old-age home to spend meaningful time with elderly residents and women, creating an atmosphere filled with joy, emotional support, healing, and togetherness. Led by the experienced wellness professionals and therapists of the foundation, the event was specially designed to promote emotional wellbeing, mental relaxation, social bonding, and inner happiness through expressive and interactive healing activities. A Day Filled with Healing, Joy & Human Connection The session began with warm introductions and compassionate conversations, where the elderly residents and women were encouraged to openly interact, share their feelings, and participate freely in the activities. Many of them often experience loneliness, emotional isolation, stress, anxiety, or a lack of social engagement. Our goal was to create a safe and joyful environment where every individual felt heard, valued, respected, and emotionally uplifted. The event included multiple therapeutic wellness",
+          "text_sample": "Spreading Smiles Healing Hearts | Wellness Initiative Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Spreading Smiles & Healing Hearts Foundation Project Shambhave Wellness Foundation’s Visit to the Old Age Home At Shambhave Wellness Foundation, we believe that emotional healing begins with connection, compassion, and human warmth. In a heartfelt community wellness initiative, Team Shambhave Wellness Foundation visited an old-age home to spend meaningful time with elderly residents and women, creating an atmosphere filled with joy, emotional support, healing, and togetherness. Led by the experienced wellness professionals and therapists of the foundation, the event was specially designed to promote emotional wellbeing, mental relaxation, social bonding, and inner happiness through expressive and interactive healing activities. A Day Filled with Healing, Joy & Human Connection The session began with warm introductions and compassionate conversations, where the elderly residents and women were encouraged to openly interact, share their feelings, and participate freely in the activities. Many of them often experience loneliness, emotional isolation, stress, anxiety, or a lack of social engagement. Our goal was to create a safe and joyful environment where every individual felt heard, valued, respected, and emotionally uplifted. The event included multiple therapeut",
           "title": "Spreading Smiles Healing Hearts | Wellness Initiative",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/project/spreading-smiles-healing-hearts",
-          "words": 1268,
+          "words": 1269,
           "x_robots": ""
         },
         {
@@ -9250,10 +9186,10 @@
           "final_url": "https://foundation.shambhavewellness.org/volunteer/aaravdeep-sindhu",
           "first_text": "Aaravdeep Sindhu, Volunteer | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Memb",
           "h1": [
-            "Volunteer Profile"
+            "Aaravdeep Sindhu Volunteer Profile"
           ],
           "h2_count": 1,
-          "html_kb": 181.0,
+          "html_kb": 181.1,
           "img_no_alt": 0,
           "img_no_size": 14,
           "img_srcs": [
@@ -9282,12 +9218,12 @@
             "https://foundation.shambhavewellness.org/faqs",
             "https://foundation.shambhavewellness.org/membership",
             "https://foundation.shambhavewellness.org/privacy-policy",
-            "https://foundation.shambhavewellness.org/project",
+            "https://foundation.shambhavewellness.org/projects",
             "https://foundation.shambhavewellness.org/publications",
             "https://foundation.shambhavewellness.org/service",
             "https://foundation.shambhavewellness.org/student/login",
             "https://foundation.shambhavewellness.org/terms-condition",
-            "https://foundation.shambhavewellness.org/volunteer"
+            "https://foundation.shambhavewellness.org/volunteers"
           ],
           "jsonld": [
             {
@@ -9309,18 +9245,18 @@
           ],
           "lang": "en",
           "mixed_content": 0,
-          "ms": 732,
+          "ms": 653,
           "og_image": "https://foundation.shambhavewellness.org/BackEndImage/VolunteerImage/aaravdeep-sindhu.png",
           "og_title": "Aaravdeep Sindhu, Volunteer | Shambhave Foundation",
           "preloader_alt": "Shambhave Wellness Foundation, Please wait...",
           "redirects": 0,
           "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
           "status": 200,
-          "text_sample": "Aaravdeep Sindhu, Volunteer | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Home › Volunteers › AARAVDEEP SINDHU Compassion in Action Volunteer Profile Celebrating the selfless dedication and empathy of our volunteers who help make emotional healing, mental wellness, and compassionate care accessible to all. ✓ Verified Foundation Volunteer AARAVDEEP SINDHU Active Community Volunteer Active member of Shambhave Wellness Foundation dedicated to spreading emotional resilience, active listening, and social healing. Become a Volunteer View All Volunteers Empowering Change Creating Waves of Empathy & Healing Active Community Volunteer dedicated to supporting mental health workshops, community healing sessions, and youth empowerment initiatives with Shambhave Wellness Foundation. At Shambhave Wellness Foundation, our mission to democratize psychological care and holistic well-being is powered by individuals who lead with heart. Dedicated volunteers like AARAVDEEP SINDHU give their time, compassion, and energy to foster an emotionally supportive society where no one has to struggle in silence. Whether organizing community awareness sessions, lending support during free psychological counseling camps, or facilitating peer-support circles, their presence makes a tangible, lasting difference in the lives of those navigating anxiety, trauma, and societa",
+          "text_sample": "Aaravdeep Sindhu, Volunteer | Shambhave Foundation Shambhave Wellness +91 9315311334 Book an appointment Sign In About Us Services Course Offered Volunteer Membership Projects Publications Blogs Contact Us Sign In Home › Volunteers › AARAVDEEP SINDHU Compassion in Action Aaravdeep Sindhu Volunteer Profile Celebrating the selfless dedication and empathy of our volunteers who help make emotional healing, mental wellness, and compassionate care accessible to all. ✓ Verified Foundation Volunteer AARAVDEEP SINDHU Active Community Volunteer Active member of Shambhave Wellness Foundation dedicated to spreading emotional resilience, active listening, and social healing. Become a Volunteer View All Volunteers Empowering Change Creating Waves of Empathy & Healing Active Community Volunteer dedicated to supporting mental health workshops, community healing sessions, and youth empowerment initiatives with Shambhave Wellness Foundation. At Shambhave Wellness Foundation, our mission to democratize psychological care and holistic well-being is powered by individuals who lead with heart. Dedicated volunteers like AARAVDEEP SINDHU give their time, compassion, and energy to foster an emotionally supportive society where no one has to struggle in silence. Whether organizing community awareness sessions, lending support during free psychological counseling camps, or facilitating peer-support circles, their presence makes a tangible, lasting difference in the lives of those navigating anxiety, tr",
           "title": "Aaravdeep Sindhu, Volunteer | Shambhave Foundation",
           "twitter_card": "summary_large_image",
           "url": "https://foundation.shambhavewellness.org/volunteer/aaravdeep-sindhu",
-          "words": 827,
+          "words": 829,
           "x_robots": ""
         }
       ],

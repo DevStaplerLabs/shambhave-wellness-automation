@@ -1,6 +1,6 @@
 # FAQs waiting for the clinic's approval
 
-20 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
+21 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
 
 ## https://shambhavewellness.org/service/aba-therapy
 
@@ -452,3 +452,26 @@ Open points for the clinic:
 - [ ] How does SEHT work with the subconscious? The exact steps in a session are ____.
 - [ ] What areas does SEHT cover? Session length is ____.
 - [ ] Is SEHT offered online or in person? Whether SEHT is offered in both formats is ____.
+
+## https://shambhavewellness.org/service/trauma-healing-inner-child-therapy
+
+**What is trauma healing and inner child therapy?**
+
+Trauma healing and inner child therapy is a guided approach to unresolved emotional pain from childhood experiences, past relationships or life events. At Shambhave Wellness, it centres on building a compassionate relationship with younger parts of yourself that felt unseen or unsupported. It looks at how early unmet needs can shape adult emotional patterns.
+
+**What does inner child work involve?**
+
+Inner child work uses guided therapeutic techniques to attune to the younger, vulnerable parts of yourself. The service page describes three strands: building a compassionate inner dialogue, making safe room for held grief, anger and feelings of inadequacy, and developing an internal parent who offers care and firm boundaries. This is described as a gentle, safe space.
+
+**Who might consider this kind of therapy?**
+
+People who notice patterns such as emotional volatility, self-abandonment, fear of intimacy or perfectionism may consider it. The page links such patterns to childhood needs for emotional safety, validation and attunement that went unmet. It also covers pain from past relationships or life events.
+
+**Can I attend sessions online or in person?**
+
+Yes, Dr. Amita Puri sees clients in person in Gurugram and online, for people in India and for NRIs. The site also has a page for international online therapy.
+
+Open points for the clinic:
+
+- [ ] Who might consider this kind of therapy? The age range accepted is ____.
+- [ ] Can I attend sessions online or in person? The length of each session and the usual number of sessions for this work are ____.

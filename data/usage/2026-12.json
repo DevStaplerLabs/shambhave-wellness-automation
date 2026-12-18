@@ -369,7 +369,27 @@
       "purpose": "faq_drafts",
       "request_id": "req_011Ci8jBDnvPCGpLH3ubPQ5z",
       "usd": 0.03763
+    },
+    {
+      "at": "2026-12-18T08:47:21+00:00",
+      "cache_read": 0,
+      "in": 1749,
+      "model": "claude-sonnet-5-5",
+      "out": 146,
+      "purpose": "seo_overrides",
+      "request_id": "req_011Ci8uBoDkEu7qMBKWqf95J",
+      "usd": 0.00496
+    },
+    {
+      "at": "2026-12-18T08:47:33+00:00",
+      "cache_read": 0,
+      "in": 1264,
+      "model": "claude-sonnet-5-5",
+      "out": 1526,
+      "purpose": "faq_drafts",
+      "request_id": "req_011Ci8uBww7oFwGSUBWvPNKL",
+      "usd": 0.01779
     }
   ],
-  "total_usd": 0.71827
+  "total_usd": 0.74102
 }

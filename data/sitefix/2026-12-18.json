@@ -1,0 +1,47 @@
+{
+  "branch": "seo-bot/2026-12-11",
+  "fixes": [
+    {
+      "deleted": [],
+      "files": [
+        "routes/web.php",
+        "resources/views/FrontEndPanel/ServiceDetail.blade.php",
+        "resources/views/FrontEndPanel/ServiceListing.blade.php",
+        "resources/views/FrontEndPanel/Workshops.blade.php",
+        "resources/views/FrontEndPanel/index.blade.php"
+      ],
+      "id": "service_urls",
+      "title": "One address per service page, with the site's own links pointing at it",
+      "why": "Every service opens at both `/aba-therapy` and `/service/aba-therapy`. The sitemap lists the second, but the cards and menus link to the first, so Google sees duplicates and 21 pages nothing links to. Links now use `/service/...` and the short address redirects (301) to it. Old links keep working."
+    },
+    {
+      "deleted": [],
+      "files": [
+        "resources/views/layouts/frontMaster.blade.php"
+      ],
+      "id": "preloader_text",
+      "title": "Stop every page starting with \"Please wait...\"",
+      "why": "The loading logo's alt text is the first text on every page, so search and AI tools read it before the content. The image is decoration, so an empty alt is correct."
+    },
+    {
+      "deleted": [],
+      "files": [
+        "resources/llms/wellness.txt",
+        "resources/llms/foundation.txt"
+      ],
+      "id": "llms_txt",
+      "title": "Add llms.txt for both domains",
+      "why": "Gives AI assistants a clean summary of each site and its key pages. Rebuilt from live pages daily."
+    },
+    {
+      "deleted": [],
+      "files": [
+        "resources/seo/overrides.json"
+      ],
+      "id": "seo_overrides",
+      "title": "Page titles, descriptions and canonicals (6 changes)",
+      "why": "Titles and descriptions live in the admin panel database, which the bot never touches. These overrides sit in one JSON file and win over the database text for the listed paths only. Foundation copies of clinic pages point their canonical to the clinic site. Remove a path from the file to undo it.\n\nChanged entries:\n- `foundation.shambhavewellness.org/project` title: Community Mental Health Projects | Shambhave Foundation\n- `foundation.shambhavewellness.org/project` description: Community outreach by the foundation, including mental health support for senior women. See our projects and get in touch to take part.\n- `foundation.shambhavewellness.org/project/mental-health-outreach-for-senior-women` title: Elderly Women Mental Health Outreach | Shambhave Foundation\n- `foundation.shambhavewellness.org/projects` title: Mental Health Outreach Projects | Shambhave Foundation\n- `shambhavewellness.org/course/foundational-wellness-healing-programs` title: Foundational Wellness Course, 6 Months | Shambhave Wellness\n- `shambhavewellness.org/course/youth-parenting-relationship-training` title: Youth and Parenting Training Course | Shambhave Wellness"
+    }
+  ],
+  "pr": "https://github.com/DevStaplerLabs/shambhave-wellness-backend/pull/8"
+}

@@ -550,6 +550,34 @@
       ],
       "source": "daily run",
       "status": "draft"
+    },
+    "/service/trauma-healing-inner-child-therapy": {
+      "answers": [],
+      "ask_clinic": [
+        "Who might consider this kind of therapy? The age range accepted is ____.",
+        "Can I attend sessions online or in person? The length of each session and the usual number of sessions for this work are ____."
+      ],
+      "drafted": "2026-12-18",
+      "faqs": [
+        {
+          "a": "Trauma healing and inner child therapy is a guided approach to unresolved emotional pain from childhood experiences, past relationships or life events. At Shambhave Wellness, it centres on building a compassionate relationship with younger parts of yourself that felt unseen or unsupported. It looks at how early unmet needs can shape adult emotional patterns.",
+          "q": "What is trauma healing and inner child therapy?"
+        },
+        {
+          "a": "Inner child work uses guided therapeutic techniques to attune to the younger, vulnerable parts of yourself. The service page describes three strands: building a compassionate inner dialogue, making safe room for held grief, anger and feelings of inadequacy, and developing an internal parent who offers care and firm boundaries. This is described as a gentle, safe space.",
+          "q": "What does inner child work involve?"
+        },
+        {
+          "a": "People who notice patterns such as emotional volatility, self-abandonment, fear of intimacy or perfectionism may consider it. The page links such patterns to childhood needs for emotional safety, validation and attunement that went unmet. It also covers pain from past relationships or life events.",
+          "q": "Who might consider this kind of therapy?"
+        },
+        {
+          "a": "Yes, Dr. Amita Puri sees clients in person in Gurugram and online, for people in India and for NRIs. The site also has a page for international online therapy.",
+          "q": "Can I attend sessions online or in person?"
+        }
+      ],
+      "source": "daily run",
+      "status": "draft"
     }
   }
 }
