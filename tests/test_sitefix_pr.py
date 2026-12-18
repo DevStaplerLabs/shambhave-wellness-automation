@@ -41,10 +41,11 @@ def setup(tmp_path, monkeypatch):
     return work, origin, data, calls, prs
 
 
-def _bot_branch(work, prs, change):
+def _bot_branch(work, prs, change, email="t@t"):
     g(work, "checkout", "-q", "-b", "seo-bot/2026-12-11")
     change()
-    g(work, "add", "-A"); g(work, "commit", "-qm", "bot"); g(work, "push", "-q", "origin", "seo-bot/2026-12-11")
+    g(work, "add", "-A"); g(work, "-c", f"user.email={email}", "commit", "-qm", "bot")
+    g(work, "push", "-q", "origin", "seo-bot/2026-12-11")
     g(work, "checkout", "-q", "main")
     prs.append({"number": 8, "html_url": "https://example.test/pull/8",
                 "head": {"ref": "seo-bot/2026-12-11", "repo": {"full_name": run_sitefix.REPO}}})
@@ -86,3 +87,17 @@ def test_conflict_is_left_for_a_person(setup, capsys):
     run_sitefix.main()
     assert "conflicts" in capsys.readouterr().out and g(origin, "rev-parse", "seo-bot/2026-12-11") == before
     assert [c[0] for c in calls] == ["GET"]
+
+
+def test_conflicted_bot_branch_is_rebuilt(setup, capsys):
+    work, origin, _, calls, prs = setup
+    _bot_branch(work, prs, lambda: (work / "routes/web.php").write_text("<?php // bot\n"), email=run_sitefix.BOT_EMAIL)
+    (work / "routes/web.php").write_text("<?php // person\n")
+    g(work, "commit", "-qam", "p"); g(work, "push", "-q", "origin", "main")
+    run_sitefix.main()
+    assert "rebuilt" in capsys.readouterr().out
+    b = "seo-bot/2026-12-11"
+    assert g(origin, "merge-base", "main", b).strip() == g(origin, "rev-parse", "main").strip()   # now on top of main
+    assert "person" in g(origin, "show", f"{b}:routes/web.php")                                      # base kept
+    assert 'alt=""' in g(origin, "show", f"{b}:resources/views/layouts/frontMaster.blade.php")       # fix applied again
+    assert [c[0] for c in calls] == ["GET", "PATCH"]
