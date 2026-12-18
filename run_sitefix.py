@@ -22,7 +22,8 @@ from seo.store import DATA, audit_on_or_before, read_json, today, write_json
 REPO = os.environ.get("SITE_REPO", "DevStaplerLabs/shambhave-wellness-backend")
 BASE = os.environ.get("SITE_BRANCH", "main")
 API = "https://api.github.com"
-ID = ("-c", "user.name=StaplerLabs SEO Bot", "-c", "user.email=seo-bot@users.noreply.github.com")
+BOT_EMAIL = "seo-bot@users.noreply.github.com"
+ID = ("-c", "user.name=StaplerLabs SEO Bot", "-c", f"user.email={BOT_EMAIL}")
 
 
 def gh(method, path, token, **kw):
@@ -40,6 +41,12 @@ def update_branch(repo, branch):
         git(repo, "merge", "--abort", check=False)
         return False
     return True
+
+
+def only_bot_commits(repo, branch):
+    """True when every commit on the branch that is not in the base was made by this bot."""
+    emails = git(repo, "log", "--format=%ae", f"origin/{BASE}..origin/{branch}").stdout.split()
+    return bool(emails) and set(emails) == {BOT_EMAIL}
 
 
 def combined_fixes(day, branch, fixes):
@@ -83,9 +90,18 @@ def main():
         branch = current["head"]["ref"] if current else f"seo-bot/{day}"
         if not current:
             git(repo, "checkout", "-q", "-b", branch)
-        elif not update_branch(repo, branch):
-            print(f"{current['html_url']} conflicts with {BASE}. A person needs to resolve or close it.")
-            return
+        rebuilt = old = False
+        if current and not update_branch(repo, branch):
+            if not only_bot_commits(repo, branch):
+                print(f"{current['html_url']} conflicts with {BASE} and has commits by people. "
+                      "A person needs to resolve or close it.")
+                return
+            # Only the bot wrote this branch, and every fix is worked out again from today's audit, so starting
+            # again from the base loses nothing. Before, a conflict here stopped all fixes until a person stepped in.
+            old = git(repo, "rev-parse", f"origin/{branch}").stdout.strip()
+            git(repo, "checkout", "-q", "-B", branch, f"origin/{BASE}")
+            rebuilt = True
+            print(f"{current['html_url']} conflicted with {BASE}: rebuilt from {BASE}")
         fixes = apply_fixes(repo, issues, DATA / "generated", overrides=export(load_overrides()),
                             faqs=export_faqs(load_faqs()))
         if not git(repo, "status", "--porcelain").stdout.strip():
@@ -93,11 +109,12 @@ def main():
             return
         git(repo, "add", "-A")
         git(repo, *ID, "commit", "-q", "-m", "SEO fixes: " + "; ".join(f["title"] for f in fixes))
-        p = git(repo, "push", "-q", "origin", branch, check=False)
+        push = ("push", "-q", f"--force-with-lease={branch}:{old}") if rebuilt else ("push", "-q")
+        p = git(repo, *push, "origin", branch, check=False)
         if p.returncode:
             print("Push failed:", p.stderr.replace(token or "~~", "***")[:300])
             sys.exit(1)
-        shown = combined_fixes(day, branch, fixes)
+        shown = fixes if rebuilt else combined_fixes(day, branch, fixes)
         title = f"SEO fixes {day}: " + ", ".join(f["id"] for f in shown)
         if current:
             gh("PATCH", f"/repos/{REPO}/pulls/{current['number']}", token, json={"title": title, "body": pr_body(shown, day)})
