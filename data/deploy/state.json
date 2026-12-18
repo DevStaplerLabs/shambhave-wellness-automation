@@ -235,7 +235,56 @@
         "resources/views/layouts/frontMaster.blade.php",
         "routes/web.php"
       ]
+    },
+    {
+      "at": "2026-12-18T08:41:45+00:00",
+      "deleted": [],
+      "roots": [
+        "/",
+        "/foundation.shambhavewellness.org"
+      ],
+      "sha": "4b5296f742703bb938096b20eb0ea3ada4a93773",
+      "skipped": [
+        "database/migrations/2026_09_17_000002_create_and_seed_mst_coursedata.php"
+      ],
+      "uploaded": [
+        "app/Http/Controllers/ProjectController.php",
+        "app/Http/Controllers/SitemapController.php",
+        "app/Http/Controllers/VolunteerController.php",
+        "resources/llms/wellness.txt",
+        "resources/seo/overrides.json",
+        "resources/views/BackEndPanel/AddUpdOther.blade.php",
+        "resources/views/BackEndPanel/AddUpdPhoto.blade.php",
+        "resources/views/BackEndPanel/AddUpdProject.blade.php",
+        "resources/views/BackEndPanel/AddUpdPublication.blade.php",
+        "resources/views/BackEndPanel/AddUpdStaticPage.blade.php",
+        "resources/views/BackEndPanel/AddUpdStory.blade.php",
+        "resources/views/BackEndPanel/AddUpdTeam.blade.php",
+        "resources/views/BackEndPanel/AddUpdTestimonial.blade.php",
+        "resources/views/BackEndPanel/AddUpdVideo.blade.php",
+        "resources/views/FrontEndPanel/AboutUs.blade.php",
+        "resources/views/FrontEndPanel/BlogListing.blade.php",
+        "resources/views/FrontEndPanel/ContactUs.blade.php",
+        "resources/views/FrontEndPanel/CourseDetail.blade.php",
+        "resources/views/FrontEndPanel/CourseListing.blade.php",
+        "resources/views/FrontEndPanel/FoundationHome.blade.php",
+        "resources/views/FrontEndPanel/NGO.blade.php",
+        "resources/views/FrontEndPanel/PrivacyPolicy.blade.php",
+        "resources/views/FrontEndPanel/ProjectDetail.blade.php",
+        "resources/views/FrontEndPanel/ProjectListing.blade.php",
+        "resources/views/FrontEndPanel/Publications.blade.php",
+        "resources/views/FrontEndPanel/ServiceListing.blade.php",
+        "resources/views/FrontEndPanel/SomethingWentWrong.blade.php",
+        "resources/views/FrontEndPanel/TermsPolicyCondition.blade.php",
+        "resources/views/FrontEndPanel/ThankYou.blade.php",
+        "resources/views/FrontEndPanel/VolunteerDetail.blade.php",
+        "resources/views/FrontEndPanel/VolunteerListing.blade.php",
+        "resources/views/FrontEndPanel/Workshops.blade.php",
+        "resources/views/FrontEndPanel/index.blade.php",
+        "resources/views/layouts/frontMaster.blade.php",
+        "routes/web.php"
+      ]
     }
   ],
-  "last_sha": "2b97af9f3f569754e25028e4fa51faae2b6a133a"
+  "last_sha": "4b5296f742703bb938096b20eb0ea3ada4a93773"
 }
