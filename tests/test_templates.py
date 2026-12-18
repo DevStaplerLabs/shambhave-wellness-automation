@@ -81,3 +81,9 @@ def test_titles_follow_a_redirect():
     assert out["h"]["/projects"] == {"title": "A"} and "/project" not in out["h"] and out["h"]["/project/x"]
     assert out["h"]["/service"] == {"title": "D"}                  # text already set for the new address wins
     assert "/project" in o["h"]                                    # the saved data is not changed
+
+
+def test_redirect_keeps_old_description_when_new_path_has_a_title():
+    o = {"f.org": {"/project": {"title": "Old", "description": "Kept"}, "/projects": {"title": "New"}}}
+    out = sitefix.follow_redirects(o, "Route::redirect('/project', '/projects', 301);\n")
+    assert out == {"f.org": {"/projects": {"title": "New", "description": "Kept"}}}

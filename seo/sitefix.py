@@ -225,12 +225,14 @@ def fix_host_redirects(repo, rules):
 
 
 def follow_redirects(overrides, web):
-    """When the site now redirects a path (Route::redirect('/project', '/projects', 301)), its text moves with it."""
+    """When the site now redirects a path (Route::redirect('/project', '/projects', 301)), its text moves with it.
+    If the new path already has text of its own, that wins field by field and the old path fills the gaps, so a
+    newer title never costs the page its description."""
     out = {h: dict(paths) for h, paths in overrides.items()}
     for old, new in re.findall(r"^Route::redirect\('(/[^'{]+)', '(/[^'{]+)', 301\);", web, re.M):
         for paths in out.values():
-            if old in paths and new not in paths:
-                paths[new] = paths.pop(old)
+            if old in paths:
+                paths[new] = {**paths.pop(old), **paths.get(new, {})}
     return out
 
 
