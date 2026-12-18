@@ -1,6 +1,6 @@
 # FAQs waiting for the clinic's approval
 
-17 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
+20 page(s). Nothing here is on the website. Please correct anything that is wrong, fill in the open points, then tell StaplerLabs which pages are approved.
 
 ## https://shambhavewellness.org/service/aba-therapy
 
@@ -341,6 +341,29 @@ Open points for the clinic:
 
 - [ ] How does a session work, and can I do it online? The assessment tools used, the length of each session and the number of sessions are ____.
 
+## https://shambhavewellness.org/service/psycho-astro-therapy-pat
+
+**What is Psycho Astro Therapy (PAT)?**
+
+Psycho Astro Therapy is a modality developed by Dr. Amita Puri that brings together Carl Jung's archetypal psychology and natal astrology. It uses planetary placements as a mirror for subconscious patterns and recurring emotional cycles. It is offered at Shambhave Wellness, the clinical psychology practice in Gurugram.
+
+**Does PAT make predictions about my future?**
+
+No, PAT does not offer fatalistic predictions. The service page states that the natal chart is used as a reflective tool, not a forecast. It is used to look at subconscious complexes, repeating emotional cycles and the psychological meaning of major life transitions, so that the person can understand their own patterns.
+
+**What topics can a PAT session look at?**
+
+The page lists four areas: Jungian natal archetype mapping, planetary cycles and life transitions such as Saturn returns and nodal shifts, karmic pattern work, and dharma and soul purpose. These are described as the pillars of the approach.
+
+**Is PAT available online or in person?**
+
+Shambhave Wellness holds sessions in person in Gurugram and online for clients in India and NRIs. The website also has a section for international online therapy. You can call the clinic on +91 9315311334 to check.
+
+Open points for the clinic:
+
+- [ ] What topics can a PAT session look at? Session length and structure are ____.
+- [ ] Is PAT available online or in person? Whether PAT specifically is offered in both formats is ____.
+
 ## https://shambhavewellness.org/service/relationship-counseling
 
 **What is couples therapy at Shambhave Wellness?**
@@ -385,3 +408,47 @@ Use the Book an appointment button or call +91 9315311334. The clinic is in Guru
 Open points for the clinic:
 
 - [ ] How do I start marriage counselling at Shambhave Wellness? Whether both partners need to attend the first session, and session length, is ____.
+
+## https://shambhavewellness.org/service/sound-healing-therapy
+
+**What is sound healing therapy?**
+
+Sound healing therapy uses the vibrations of sound instruments, such as hand hammered Himalayan singing bowls, crystal bowls and gongs. The service page describes its aim as calming the mind, easing stress and deepening meditation. It is offered at Shambhave Wellness, the practice of Dr. Amita Puri in Gurugram.
+
+**Which instruments are used in a session?**
+
+The page names hand hammered Himalayan singing bowls, crystal alchemy bowls and resonant gongs. The clinic describes its approach as sound immersion, where the person rests while the instruments are played. Whether other instruments are used is mentioned only as "other instruments" on the page.
+
+**Can I book sound healing therapy online or in person?**
+
+Shambhave Wellness sees clients in person in Gurugram and online for India and NRIs. The page describes a sound immersion setting at the clinic. You can call +91 9315311334 to ask about the format.
+
+Open points for the clinic:
+
+- [ ] Which instruments are used in a session? Session length is ____.
+- [ ] Who can attend sound healing therapy? The age range and any advance checks are ____.
+- [ ] Can I book sound healing therapy online or in person? Whether sound healing is available online, or only in person, is ____.
+
+## https://shambhavewellness.org/service/subconscious-energy-healing-therapy-seht
+
+**What is Subconscious Energy Healing Therapy (SEHT)?**
+
+SEHT is an integrative approach that works with the subconscious mind and energetic patterns that influence emotions, behaviour and life experiences. The page says it bridges clinical psychology with deeper subconscious work. It is offered at Shambhave Wellness, the clinical psychology practice of Dr. Amita Puri in Gurugram.
+
+**How does SEHT work with the subconscious?**
+
+SEHT works with the layers of the mind below conscious thought. The page says many emotional blocks, phobias and repeating relationship dynamics are rooted there. It describes guided theta state visualisation, subconscious pattern work and energy alignment as part of the approach.
+
+**What areas does SEHT cover?**
+
+The page lists four dimensions: subconscious pattern clearing, including generational scripts and limiting beliefs, somatic energy alignment, deep meditative integration through guided visualisation, and spiritual and emotional wholeness. These describe the focus of the approach and are not promises of any result.
+
+**Is SEHT offered online or in person?**
+
+Shambhave Wellness holds sessions in person in Gurugram and online for clients in India and NRIs. The website also has a section for international online therapy. You can call the clinic on +91 9315311334 to confirm before booking.
+
+Open points for the clinic:
+
+- [ ] How does SEHT work with the subconscious? The exact steps in a session are ____.
+- [ ] What areas does SEHT cover? Session length is ____.
+- [ ] Is SEHT offered online or in person? Whether SEHT is offered in both formats is ____.
