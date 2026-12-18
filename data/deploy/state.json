@@ -351,7 +351,22 @@
         "resources/views/FrontEndPanel/BlogListing.blade.php",
         "routes/web.php"
       ]
+    },
+    {
+      "at": "2026-12-18T17:32:47+00:00",
+      "deleted": [],
+      "roots": [
+        "/",
+        "/foundation.shambhavewellness.org"
+      ],
+      "sha": "0058d45bba00438da364ba655a32d950958cf713",
+      "skipped": [],
+      "uploaded": [
+        "public/assets/sass/blog/blog.css",
+        "public/assets/sass/blog/blog.sass",
+        "resources/views/FrontEndPanel/BlogDetail.blade.php"
+      ]
     }
   ],
-  "last_sha": "271dbc8718b25ec374dd2945984dec880ab199d8"
+  "last_sha": "0058d45bba00438da364ba655a32d950958cf713"
 }
