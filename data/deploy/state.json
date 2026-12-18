@@ -335,7 +335,23 @@
         "resources/llms/foundation.txt",
         "resources/llms/wellness.txt"
       ]
+    },
+    {
+      "at": "2026-12-18T16:50:14+00:00",
+      "deleted": [],
+      "roots": [
+        "/",
+        "/foundation.shambhavewellness.org"
+      ],
+      "sha": "271dbc8718b25ec374dd2945984dec880ab199d8",
+      "skipped": [],
+      "uploaded": [
+        "app/Http/Controllers/SitemapController.php",
+        "resources/views/FrontEndPanel/BlogDetail.blade.php",
+        "resources/views/FrontEndPanel/BlogListing.blade.php",
+        "routes/web.php"
+      ]
     }
   ],
-  "last_sha": "02bcb48e075660c59c9d5782dccee8c89ef3ee5b"
+  "last_sha": "271dbc8718b25ec374dd2945984dec880ab199d8"
 }
