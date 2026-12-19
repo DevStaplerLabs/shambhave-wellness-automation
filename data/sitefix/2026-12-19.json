@@ -1,0 +1,25 @@
+{
+  "branch": "seo-bot/2026-12-19",
+  "fixes": [
+    {
+      "deleted": [],
+      "files": [
+        "resources/llms/wellness.txt",
+        "resources/llms/foundation.txt"
+      ],
+      "id": "llms_txt",
+      "title": "Add llms.txt for both domains",
+      "why": "Gives AI assistants a clean summary of each site and its key pages. Rebuilt from live pages daily."
+    },
+    {
+      "deleted": [],
+      "files": [
+        "resources/seo/overrides.json"
+      ],
+      "id": "seo_overrides",
+      "title": "Page titles, descriptions and canonicals (12 changes)",
+      "why": "Titles and descriptions live in the admin panel database, which the bot never touches. These overrides sit in one JSON file and win over the database text for the listed paths only. Foundation copies of clinic pages point their canonical to the clinic site. Remove a path from the file to undo it.\n\nChanged entries:\n- `foundation.shambhavewellness.org/blog/anxiety-vs-stress-understanding-the-difference-and-finding-relief` title: Anxiety vs Stress: Key Differences | Shambhave Foundation\n- `foundation.shambhavewellness.org/blog/anxiety-vs-stress-understanding-the-difference-and-finding-relief` description: For readers unsure if it is stress or anxiety. See how they differ, their signs and causes, and when to talk to a professional.\n- `foundation.shambhavewellness.org/blog/breaking-the-stigma-around-therapy-5-myths-we-need-to-stop-believing` title: Therapy Myths and Stigma in India | Shambhave Foundation\n- `foundation.shambhavewellness.org/blog/breaking-the-stigma-around-therapy-5-myths-we-need-to-stop-believing` description: For anyone hesitant about seeking therapy. Five common myths explained in plain words. Read it and share it with someone who needs it.\n- `foundation.shambhavewellness.org/blog/healing-childhood-trauma-how-therapy-helps-break-generational-patterns` title: Childhood Trauma and Family Patterns | Shambhave Foundation\n- `foundation.shambhavewellness.org/blog/healing-childhood-trauma-how-therapy-helps-break-generational-patterns` description: For adults who see old family patterns in their relationships or parenting. Learn how trauma therapy and family counselling can help. Read the article.\n- `foundation.shambhavewellness.org/blog/healthy-self-confidence-building-a-positive-relationship-with-yourself` title: Healthy Self Confidence vs Narcissism | Shambhave Foundation\n- `foundation.shambhavewellness.org/blog/how-narcissistic-abuse-affects-memory-and-decision-making` title: Narcissistic Abuse and Memory | Shambhave Foundation\n- `foundation.shambhavewellness.org/blog/how-therapy-helps-build-emotional-resilience` title: Therapy and Emotional Resilience | Shambhave Foundation\n- `foundation.shambhavewellness.org/blog/how-to-teach-children-about-healthy-boundaries` title: Teaching Children Healthy Boundaries | Shambhave Foundation\n- `foundation.shambhavewellness.org/blog/learning-to-say-no-how-therapy-can-support-healthy-boundaries` title: Setting Boundaries and Saying No | Shambhave Foundation\n- `foundation.shambhavewellness.org/blog/learning-to-say-no-how-therapy-can-support-healthy-boundaries` description: For people who find it hard to say no. See how therapy can support healthy boundaries in relationships. Read the article."
+    }
+  ],
+  "pr": "https://github.com/DevStaplerLabs/shambhave-wellness-backend/pull/15"
+}
